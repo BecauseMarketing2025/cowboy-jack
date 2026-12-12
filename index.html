@@ -833,6 +833,59 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  .s3 .mcard{margin:24px 4px 0;transform:rotate(1deg);min-height:218px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;align-self:stretch;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#intro{display:none}.lt{opacity:1}}
+
+/* Junior Deputies rewards */
+nav .loginb.rbk{background:#fff;color:#16203A;box-shadow:inset 0 0 0 2px var(--line);padding:0 14px 0 5px;font-weight:700}
+nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;border-width:2px}
+@media(max-width:1180px){nav .loginb.rbk{padding:0;width:48px}}
+@media(max-width:600px){nav .loginb.rbk .rbav{--sz:36px!important}}
+.tvbadge{position:absolute;left:80.1%;top:30.4%;width:14%;aspect-ratio:1;z-index:3;border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.tvbadge:hover{box-shadow:0 0 0 3px #FFF6,0 0 22px #FFC53D}
+.tvbadge:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tvbadge.pick{animation:tvpick .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tvpick{0%{transform:none}30%{transform:scale(1.25) rotate(-25deg);box-shadow:0 0 0 6px #FFC53D,0 0 40px #FFC53D}100%{transform:rotate(360deg)}}
+.tvcrit{position:absolute;left:79.1%;top:29.4%;width:16%;aspect-ratio:1;z-index:4;border-radius:50%;background:#fff;border:4px solid #FFC53D;box-shadow:0 0 0 3px #16203A,0 0 30px #FFC53D;display:grid;place-items:center;pointer-events:none;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.7,.4,1)}
+.tvcrit img{width:84%;height:84%;object-fit:contain;border-radius:50%}
+.tvcrit.on{transform:scale(1.2);animation:tvwig 1.1s ease-in-out .35s infinite}
+@keyframes tvwig{0%,100%{transform:scale(1.2) rotate(0)}30%{transform:scale(1.32) rotate(-10deg)}60%{transform:scale(1.25) rotate(9deg)}}
+.tvrb{background:#0B1530;border-radius:16px;padding:10px 12px;display:grid;gap:8px}
+.tvrb a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.tvrb b{display:block;font-family:var(--fd);font-weight:600;font-size:16px;line-height:1.15}
+.tvrb small{display:block;font-size:12px;font-weight:700;color:var(--sun)}
+.tvrbin{font-size:26px}
+.tvrbbar{height:8px;border-radius:999px;background:#ffffff22;overflow:hidden}
+.tvrbbar i{display:block;height:100%;background:var(--sun);border-radius:999px}
+.tvrbm{font-size:13px;font-weight:700;color:#C9D4F0;display:grid;gap:6px}
+.tvrbm:empty{display:none}
+.tvrbp{display:block;height:5px;border-radius:999px;background:#ffffff18;overflow:hidden}
+.tvrbp i{display:block;height:100%;width:0;background:#2E9E5B;transition:width 1s linear}
+.tvq{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:#0B1530cc;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.tvq.on{opacity:1;visibility:visible;transition:opacity .25s}
+.tvqb{position:relative;width:min(560px,100%);background:#fff;color:#16203A;border-radius:30px;padding:26px 22px 22px;text-align:center;box-shadow:0 30px 70px #0008;transform:scale(.7);transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.tvq.on .tvqb{transform:none}
+.tvqb .tvqj{position:absolute;left:-18px;top:-96px;width:110px;height:auto;filter:drop-shadow(0 8px 12px #0005)}
+.tvqb h3{font-size:clamp(22px,3.4vw,28px);margin:0 0 16px 60px;text-align:left}
+.tvqo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tvqo button{border:3px solid var(--line);background:#F3F6FB;border-radius:22px;padding:10px 6px;display:grid;justify-items:center;gap:6px;font-family:var(--fd);font-weight:600;font-size:16px;color:#16203A;cursor:pointer;transition:transform .15s,border-color .2s}
+.tvqo button:hover{transform:translateY(-4px);border-color:var(--sky)}
+.tvqo img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;background:#fff}
+.tvqo button.ok{border-color:#2E9E5B;background:#E3F6E8}
+.tvqo button.no{border-color:#E5412D;background:#FFE9E5;animation:tvno .4s}
+@keyframes tvno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tvqr{margin-top:14px;font-family:var(--fd);font-weight:600;font-size:20px;min-height:28px}
+.tvqr .btn{margin-top:10px}
+@media(max-width:600px){.tvqb .tvqj{width:84px;top:-70px;left:-6px}.tvqb h3{margin-left:56px;font-size:20px}.tvqo{gap:8px}.tvqo button{font-size:14px;border-radius:16px}}
+.bingo{position:relative}
+.blk{position:absolute;inset:0;z-index:2;border-radius:28px;background:#ffffffb8;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:grid;place-items:center;text-align:center;padding:20px}
+.blk div{max-width:320px}
+.blk b{display:block;font-family:var(--fd);font-size:24px;margin:6px 0}
+.blk p{margin:0 0 14px;color:var(--soft)}
+.dl a.dlk{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:74px;min-height:32px;border-radius:999px;background:#FFF1C9;color:#8A5A00;font-weight:800;font-size:13px;text-decoration:none;padding:0 12px}
+#cartx{display:grid;gap:6px;margin-bottom:8px;font-size:15px}
+#cartx div{display:flex;justify-content:space-between;gap:10px}
+#cartx .pk{color:#1F8A4C;font-weight:800}
+#cartx .nudge{display:block;background:#FFF6DC;border-radius:12px;padding:8px 10px;font-size:14px}
+#cartx .nudge a{font-weight:800}
 </style>
 </head>
 <body>
@@ -867,7 +920,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  <div class="links" id="mlinks"><button data-m="watch" aria-expanded="false">Episodes</button><button data-m="parents" aria-expanded="false">For parents</button><button data-m="shop" aria-expanded="false">Shop</button><button data-m="free" aria-expanded="false">Free stuff</button><button data-m="app" aria-expanded="false">App</button><button data-m="partners" aria-expanded="false">Partner with us</button></div>
  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
  <a class="btn b1 sub" href="https://www.youtube.com/@CowboyJackShow?sub_confirmation=1" target="_blank" rel="noopener">Subscribe<span class="sfree"> free</span></a>
- <a class="loginb" href="admin.html" aria-label="Team login" title="Team login"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Log in</span></a>
+ <a class="loginb" href="rewards.html" aria-label="Family log in" title="Family log in: Jack's Junior Deputies"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Log in</span></a>
  <button class="cartb" id="cartb" aria-label="Open cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><b id="cartn">0</b></button>
 </nav>
 
@@ -1164,7 +1217,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
   <div><span class="logo big"><img src="r/logo.webp" alt="Cowboy Jack"></span><p style="margin-top:12px">Educational field trips for kids, filmed across Texas and beyond since 2021.</p></div>
   <div><h4>Watch</h4><a href="https://www.youtube.com/@CowboyJackShow" target="_blank" rel="noopener">YouTube</a><a href="#watch">Episode explorer</a><a href="#where">Streaming platforms</a><a href="#adv">Animated shorts</a></div>
   <div><h4>Families</h4><a href="#free">Free printables</a><a href="#shop">Shop</a><a href="#club">Saturday club</a><a href="#tour">Live tour</a></div>
-  <div><h4>Follow</h4><a href="https://www.instagram.com/cowboyjackshow" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/cowboyjackshow" target="_blank" rel="noopener">Facebook</a><a href="#partners">Partner with us</a><a href="admin.html">Team login</a></div>
+  <div><h4>Follow</h4><a href="https://www.instagram.com/cowboyjackshow" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/cowboyjackshow" target="_blank" rel="noopener">Facebook</a><a href="#partners">Partner with us</a><a href="rewards.html">Junior Deputies</a><a href="admin.html">Team login</a></div>
   <div class="kfkcol"><a class="kfkf" href="#kfk"><img src="r/kfk-badge.webp" alt="Kontent for Kids Creator Network member badge"><span>Member of the Kontent for Kids creator network</span></a></div>
  </div>
  <div class="fine">Concept redesign prepared by Because Marketing, December 2026. This is a pitch mockup, not the live site. Merch, prices, printables and forms are placeholders; view counts are rounded figures from YouTube.</div>
@@ -1174,12 +1227,13 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
 <aside id="drawer" aria-label="Cart">
  <header><h3 style="margin:0">Your saddlebag</h3><button class="x" id="dx" aria-label="Close cart">×</button></header>
  <div id="lines"></div>
- <footer><div class="tot"><span>Subtotal</span><span id="sub">$0</span></div><button class="btn b1" id="chk" style="width:100%;justify-content:center">Checkout</button><div class="note" id="chkmsg">Concept store: checkout is not connected.</div></footer>
+ <footer><div id="cartx"></div><div class="tot"><span>Total</span><span id="sub">$0</span></div><button class="btn b1" id="chk" style="width:100%;justify-content:center">Checkout</button><div class="note" id="chkmsg">Concept store: checkout is not connected.</div></footer>
 </aside>
-<div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvwrap"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvstatic" id="tvstatic"><canvas id="tvnoise" width="160" height="120"></canvas><span class="tvosd" id="tvosd">CH 03</span></div><div class="tvvosd" id="tvvosd"><span>VOL</span><i></i></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""><button class="tvvol" id="tvvup" style="top:46.2%" aria-label="Volume up" title="Volume up"></button><button class="tvvol" id="tvvdn" style="top:54.1%" aria-label="Volume down" title="Volume down"></button></div><aside class="tvside" aria-label="Up next"><div class="tvsh"><h4>Up next</h4><label class="tvauto"><input type="checkbox" id="tvauto" checked> Autoplay</label></div><button class="tvnext" id="tvnext"></button><h5>More field trips</h5><div class="tvlist" id="tvlist"></div></aside><button class="tvx" id="tvx" aria-label="Close video">×</button></div><img class="tvhand" id="tvhand" src="r/remote-hand.webp" alt=""></div>
+<div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvwrap"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvstatic" id="tvstatic"><canvas id="tvnoise" width="160" height="120"></canvas><span class="tvosd" id="tvosd">CH 03</span></div><div class="tvvosd" id="tvvosd"><span>VOL</span><i></i></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""><button class="tvvol" id="tvvup" style="top:46.2%" aria-label="Volume up" title="Volume up"></button><button class="tvvol" id="tvvdn" style="top:54.1%" aria-label="Volume down" title="Volume down"></button><button class="tvbadge" id="tvbadge" aria-label="Sheriff's pick: play a surprise episode" title="Sheriff's pick!"></button><span class="tvcrit" id="tvcrit" aria-hidden="true"><img alt=""></span></div><aside class="tvside" aria-label="Up next"><div class="tvrb" id="tvrb"></div><div class="tvsh"><h4>Up next</h4><label class="tvauto"><input type="checkbox" id="tvauto" checked> Autoplay</label></div><button class="tvnext" id="tvnext"></button><h5>More field trips</h5><div class="tvlist" id="tvlist"></div></aside><button class="tvx" id="tvx" aria-label="Close video">×</button><div class="tvq" id="tvq" role="dialog" aria-modal="true" aria-label="Spot the critter"></div></div><img class="tvhand" id="tvhand" src="r/remote-hand.webp" alt=""></div>
 <div class="mscrim" id="mscrim"></div><div id="mega" aria-label="Site menu"><div class="mtabs" id="mtabs"></div><div class="mg" id="mg"></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Episode details"><div class="box"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
 
+<script src="rewards.js"></script>
 <script>
 {
 const CATS={
@@ -1423,7 +1477,10 @@ let cart=[];try{cart=JSON.parse(localStorage.getItem('cj-cart2')||'[]').filter(l
 const drawer=document.getElementById('drawer');
 const drawC=()=>{document.getElementById('cartn').textContent=cart.reduce((a,l)=>a+l.q,0);
  document.getElementById('lines').innerHTML=cart.length?cart.map((l,i)=>{const p=PR.find(x=>x.id===l.id);return `<div class="ln"><span class="lnimg">${pimg(p)}</span><div><b>${p.n}</b><div style="font-size:14px;color:var(--soft)">${p.sz[l.s]} · $${p.p}</div></div><div class="q"><button data-dq="${i}" aria-label="Fewer">−</button><b>${l.q}</b><button data-iq="${i}" aria-label="More">+</button></div></div>`}).join(''):'<div style="padding:24px 0;text-align:center;color:var(--soft)"><img src="r/jk-angry.webp" alt="" style="width:120px;height:auto;display:block;margin:0 auto 12px"><p style="margin:0">Your saddlebag is empty. Go grab a hat, partner.</p></div>';
- document.getElementById('sub').textContent='$'+cart.reduce((a,l)=>a+l.q*PR.find(x=>x.id===l.id).p,0);
+ const st=cart.reduce((a,l)=>a+l.q*PR.find(x=>x.id===l.id).p,0),pk=window.RB&&RB.perks(),mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
+ const off=pk&&pk.off?Math.round(st*pk.off)/100:0,shp=!cart.length||(pk&&pk.ship)?0:RB.SHIP,lvn=pk?RB.LV[pk.lv].n:'';
+ document.getElementById('cartx').innerHTML=cart.length?`<div><span>Subtotal</span><span>${mo(st)}</span></div>${off?`<div class="pk"><span>${esc(lvn)} perk (${pk.off}% off)</span><span>−${mo(off)}</span></div>`:''}<div${pk&&pk.ship?' class="pk"':''}><span>Shipping${pk&&pk.ship?' ('+esc(lvn)+' perk)':''}</span><span>${shp?mo(shp):'FREE'}</span></div>${!pk?`<span class="nudge">Junior Deputies families save up to 20% plus free shipping. <a href="rewards.html">Log in</a></span>`:''}`:'';
+ document.getElementById('sub').textContent=mo(st-off+shp);
  try{localStorage.setItem('cj-cart2',JSON.stringify(cart))}catch(e){}};
 drawC();
 const openD=()=>{drawer.classList.add('on');scrim.classList.add('on')};
@@ -1450,6 +1507,9 @@ bgrid.onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=card16
  bmsg.textContent=w?'BINGO! Yeehaw, little explorer!':n?n+' spotted. Keep looking!':'Tap what you spot on your next drive.';
  if(w)bgrid.animate([{transform:'rotate(0)'},{transform:'rotate(-2deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:500})};
 document.getElementById('shuf').onclick=deal;deal();
+const lockB=()=>{const bx=document.querySelector('.bingo'),old=bx.querySelector('.blk');old&&old.remove();if(!window.RB||RB.has('bingo'))return;
+ const u=RB.U.find(x=>x.k==='bingo'),d=document.createElement('div');d.className='blk';
+ d.innerHTML=`<div>${RB.badge(u.lv,70,true)}<b>Bingo unlocks at ${esc(RB.LV[u.lv].n)}</b><p>${RB.authed()?'Watch a few more episodes to unlock it.':'Junior Deputies earn games, printables and shop savings by watching Cowboy Jack.'}</p><a class="btn b1" href="rewards.html${RB.authed()?'#kid':''}">${RB.authed()?'See my stars':'Join free'}</a></div>`;bx.appendChild(d)};lockB();
 
 // downloads
 const D=[
@@ -1458,8 +1518,9 @@ const D=[
  ['#FFB4A6','<rect x="12" y="16" width="30" height="40" rx="5" fill="#fff" transform="rotate(-8 27 36)"/><rect x="30" y="16" width="30" height="40" rx="5" fill="#fff" transform="rotate(8 45 36)"/><path d="M42 30h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#E5412D"/>','Community helper cards','Flashcards for firefighters, dentists, mechanics and more.'],
  ['#B7EBC0','<rect x="14" y="12" width="44" height="50" rx="6" fill="#fff"/><path d="M22 24h28M22 34h28M22 44h18" stroke="#3E9E55" stroke-width="4" stroke-linecap="round"/>','Teacher and parent guides','Talk-about-it questions and a mini activity for each field trip.']
 ];
-document.getElementById('dl').innerHTML=`<div class="ash"><div><h3>Free printables</h3><small>Made for families and classrooms</small></div><a href="#club">See All</a></div>`+D.map(([c,i,h,p])=>`<div class="row"><span class="ico"><svg viewBox="0 0 72 72"><rect width="72" height="72" fill="${c}"/>${i}</svg></span><span><h4>${h}</h4><p>${p}</p></span><span class="getw"><button data-dl="${h}" aria-label="Get ${h} free">GET</button><small>Free PDF</small></span></div>`).join('');
-document.getElementById('dl').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.textContent='SENT';b.disabled=true;document.getElementById('club').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('cmail').focus({preventScroll:true}),600)};
+const DK=['passport','coloring','helpers',null];
+const drawDL=()=>{document.getElementById('dl').innerHTML=`<div class="ash"><div><h3>Free printables</h3><small>Made for families and classrooms</small></div><a href="#club">See All</a></div>`+D.map(([c,i,h,p],j)=>{const k=DK[j],u=k&&window.RB&&RB.U.find(x=>x.k===k),ok=!k||!window.RB||RB.has(k);return`<div class="row"><span class="ico"><svg viewBox="0 0 72 72"><rect width="72" height="72" fill="${c}"/>${i}</svg></span><span><h4>${h}</h4><p>${p}</p></span><span class="getw">${ok?`<button data-dl="${h}" data-k="${k||''}" aria-label="Get ${h}">GET</button><small>${k?'Unlocked':'Free PDF'}</small>`:`<a class="dlk" href="rewards.html" aria-label="${h} unlocks at ${RB.LV[u.lv].n}">🔒 Lv ${u.lv+1}</a><small>${RB.authed()?esc(RB.LV[u.lv].n):'Members'}</small>`}</span></div>`}).join('')};drawDL();
+document.getElementById('dl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){b.textContent='GOT IT';b.disabled=true;RB.toast('Downloading '+esc(b.dataset.dl)+' (demo)');return}b.textContent='SENT';b.disabled=true;document.getElementById('club').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('cmail').focus({preventScroll:true}),600)};
 
 
 // app mockup
@@ -1640,6 +1701,39 @@ if(paused)setPause(true);show(0);
 {const m=document.getElementById('tvm'),vid=document.getElementById('tvvid'),tt=document.getElementById('tvt'),yl=document.getElementById('tvyt'),nx=document.getElementById('tvnext'),ls=document.getElementById('tvlist'),au=document.getElementById('tvauto');
  const BY=Object.fromEntries(V.map(v=>[v.id,v]));const POOL=V.filter(v=>TH.has(v.id));
  let last=null,cur=null,queue=[],player=null,apiP=null,cdT=null;
+ // Junior Deputies: count real watch time, pop a critter on the sheriff badge, then a 3-picture check
+ const rbBox=document.getElementById('tvrb'),crit=document.getElementById('tvcrit'),qz=document.getElementById('tvq'),bdg=document.getElementById('tvbadge');
+ let ses=null,tick=null;
+ const ding=()=>{try{const A=window.AudioContext||window.webkitAudioContext,a=new A(),t=a.currentTime;[784,1047,1319].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.12,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.35);o.connect(g).connect(a.destination);o.start(t+i*.09);o.stop(t+i*.09+.4)});setTimeout(()=>a.close(),900)}catch(e){}};
+ const rbBar=()=>{if(!window.RB){rbBox.style.display='none';return}const k=RB.kid();
+  if(!k){rbBox.innerHTML=`<a href="rewards.html"><span class="tvrbin">⭐</span><span><b>Earn sheriff stars!</b><small>${RB.authed()?'Pick who\'s watching to collect stars.':'Log in to collect stars for every episode.'}</small></span></a>`;return}
+  const l=RB.lvOf(k.stars),nx=RB.next(k),left=RB.capLeft(k);
+  const msg=!cur?'':ses&&ses.done?(ses.res||''):RB.credited(cur)?'Stars already earned for this one today.':!left?'All of today\'s stars are earned! Time for a real-life field trip.':ses&&ses.shown?'You saw it! Keep watching to earn your stars.':'Watch for a critter on the sheriff badge!';
+  rbBox.innerHTML=`<a href="rewards.html#kid">${RB.avatar(k,44)}<span><b>${esc(k.name)} · ${k.stars} ⭐</b><small>${esc(RB.LV[l].n)}${nx?' · '+nx.need+' to '+esc(RB.LV[nx.lv].n):''}</small></span></a>${nx?`<div class="tvrbbar"><i style="width:${Math.max(4,nx.pct*100)}%"></i></div>`:''}<div class="tvrbm">${msg}${ses&&!ses.done?`<i class="tvrbp" title="Watch progress"><i style="width:${ses.need?Math.min(100,ses.w/ses.need*100):0}%"></i></i>`:''}</div>`};
+ const rbStart=id=>{ses=null;crit.classList.remove('on');qz.classList.remove('on');
+  if(window.RB&&RB.kid()&&RB.capLeft()>0&&!RB.credited(id)){const dm=RB.s.demo;ses={id,w:0,need:dm?30:0,at:dm?6+Math.random()*12:0,shown:false,done:false,c:RB.CR[Math.random()*RB.CR.length|0]}}
+  rbBar()};
+ const showCrit=()=>{ses.shown=true;crit.firstElementChild.src=ses.c.img;crit.classList.add('on');ding();rbBar();setTimeout(()=>crit.classList.remove('on'),5000)};
+ const rbTick=()=>{if(!ses||ses.done||document.hidden||qz.classList.contains('on'))return;
+  const api=player&&player.getPlayerState;if(api&&player.getPlayerState()!==1)return; // without the API (blocked), count time the TV is open
+  if(!ses.need){const d=api&&player.getDuration?player.getDuration():0;if(api&&!d)return;const D=d||600;ses.need=Math.max(30,D*.8);ses.at=D*(.2+Math.random()*.5)}
+  ses.w++;if(!ses.shown&&ses.w>=ses.at)showCrit();
+  if(ses.shown&&ses.w>=ses.need&&!crit.classList.contains('on'))ask();
+  const pb=rbBox.querySelector('.tvrbp i');if(pb)pb.style.width=Math.min(100,ses.w/ses.need*100)+'%'};
+ const ask=()=>{if(!ses||ses.done)return;try{player&&player.pauseVideo&&!ses.ended&&player.pauseVideo()}catch(e){}
+  const o=[ses.c,...RB.CR.filter(c=>c.k!==ses.c.k).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+  qz.innerHTML=`<div class="tvqb"><img class="tvqj" src="r/jk-think.webp" alt=""><h3>Which critter popped up on the sheriff badge?</h3><div class="tvqo">${o.map(c=>`<button data-c="${c.k}"><img src="${c.img}" alt=""><span>${esc(c.n)}</span></button>`).join('')}</div><div class="tvqr" aria-live="polite"></div></div>`;
+  qz.classList.add('on');setTimeout(()=>{const b=qz.querySelector('button');b&&b.focus()},80)};
+ const resume=()=>{qz.classList.remove('on');rbBar();if(ses&&ses.ended)countdown();else try{player&&player.playVideo&&player.playVideo()}catch(e){}};
+ qz.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(e.target.closest('.tvqgo')){resume();return}if(!b||!ses||ses.done)return;ses.done=true;
+  const r=qz.querySelector('.tvqr'),k=RB.kid();qz.querySelectorAll('button[data-c]').forEach(x=>{x.disabled=true;if(x.dataset.c===ses.c.k)x.classList.add('ok')});
+  if(b.dataset.c===ses.c.k){const a=RB.award(ses.id,(BY[ses.id]&&BY[ses.id].t)||tt.textContent);
+   ses.res=a.ok?`Yeehaw! +${RB.PER_EP} stars for spotting the ${esc(ses.c.n.toLowerCase())}.`:'Nice spotting!';r.innerHTML=`⭐ ${ses.res}`;ding();rbNav();
+   setTimeout(()=>{resume();if(a.ok&&a.to>a.from)RB.celebrate(a.to,k&&k.name)},1500)}
+  else{b.classList.add('no');ses.res='Oops! That wasn\'t it. Keep watching to try again next episode.';r.innerHTML=`${ses.res}<br><button class="btn b1 tvqgo">Keep watching</button>`}});
+ bdg.onclick=()=>{if(crit.classList.contains('on')){RB.toast('You spotted it! Remember it for the end.');return}
+  const opts=POOL.filter(v=>v.id!==cur);if(!opts.length)return;const pk=opts[Math.random()*opts.length|0];
+  bdg.classList.remove('pick');void bdg.offsetWidth;bdg.classList.add('pick');zap(pk.id);setTimeout(()=>{document.getElementById('tvosd').textContent='★ SHERIFF\'S PICK'},10)};
  const cov=id=>TH.has(id)?`r/th/${id}.webp`:'r/f-jurassic-px.webp';
  const api=()=>apiP||(apiP=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res();const pv=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{pv&&pv();res()};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=rej;document.head.appendChild(sc);setTimeout(()=>rej('timeout'),6000)}));
  const org=location.origin&&location.origin!=='null'&&/^https?:/.test(location.origin)?location.origin:'';
@@ -1656,12 +1750,12 @@ if(paused)setPause(true);show(0);
   const go=()=>{st.classList.add('on');noise();setTimeout(()=>play(id),120);setTimeout(()=>{run=false;st.classList.remove('on')},rm?250:850)};
   if(rm){go();return}
   hand.classList.add('up');setTimeout(()=>{hand.classList.add('press');go()},380);setTimeout(()=>hand.classList.remove('press'),520);setTimeout(()=>hand.classList.remove('up'),1250)};
- const play=(id,title,href)=>{stopCd();cur=id;const v=BY[id];tt.textContent=title||(v&&v.t)||'Cowboy Jack';yl.href=href||('https://www.youtube.com/watch?v='+id);buildQueue(id);side();
+ const play=(id,title,href)=>{stopCd();cur=id;rbStart(id);const v=BY[id];tt.textContent=title||(v&&v.t)||'Cowboy Jack';yl.href=href||('https://www.youtube.com/watch?v='+id);buildQueue(id);side();
   if(player&&player.loadVideoById){player.loadVideoById(id);return}
   vid.innerHTML='<div id="tvyt-p"></div>';
-  api().then(()=>{player=new YT.Player('tvyt-p',{videoId:id,host:'https://www.youtube.com',playerVars:Object.assign({autoplay:1,rel:0,playsinline:1,modestbranding:1},org?{origin:org}:{}),events:{onStateChange:e=>{if(e.data===0)countdown();if(e.data===1)stopCd()}}})}).catch(()=>{player=null;plain(id)})};
- const open=(id,title,href)=>{last=document.activeElement;m.classList.add('on');document.documentElement.style.overflow='hidden';play(id,title,href);setTimeout(()=>document.getElementById('tvx').focus(),50)};
- const close=()=>{stopCd();m.classList.remove('on');document.getElementById('tvhand').classList.remove('up','press');document.documentElement.style.overflow='';try{player&&player.destroy&&player.destroy()}catch(e){}player=null;setTimeout(()=>{if(!m.classList.contains('on'))vid.innerHTML=''},300);last&&last.focus&&last.focus()};
+  api().then(()=>{player=new YT.Player('tvyt-p',{videoId:id,host:'https://www.youtube.com',playerVars:Object.assign({autoplay:1,rel:0,playsinline:1,modestbranding:1},org?{origin:org}:{}),events:{onStateChange:e=>{if(e.data===0){if(ses&&ses.shown&&!ses.done){ses.ended=true;ask()}else countdown()}if(e.data===1)stopCd()}}})}).catch(()=>{player=null;plain(id)})};
+ const open=(id,title,href)=>{last=document.activeElement;m.classList.add('on');clearInterval(tick);tick=setInterval(rbTick,1000);document.documentElement.style.overflow='hidden';play(id,title,href);setTimeout(()=>document.getElementById('tvx').focus(),50)};
+ const close=()=>{stopCd();clearInterval(tick);tick=null;ses=null;crit.classList.remove('on');qz.classList.remove('on');m.classList.remove('on');rbRefresh();document.getElementById('tvhand').classList.remove('up','press');document.documentElement.style.overflow='';try{player&&player.destroy&&player.destroy()}catch(e){}player=null;setTimeout(()=>{if(!m.classList.contains('on'))vid.innerHTML=''},300);last&&last.focus&&last.focus()};
  const vo=document.getElementById('tvvosd');let voT=null;
  const vol=d=>{const b=document.getElementById(d>0?'tvvup':'tvvdn');b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140);
   let v=50;if(player&&player.getVolume){if(player.isMuted&&player.isMuted())player.unMute();v=Math.max(0,Math.min(100,(player.getVolume()||0)+d*10));player.setVolume(v)}
@@ -1675,6 +1769,13 @@ if(paused)setPause(true);show(0);
   const txt=a.textContent.trim();open(id,(BY[id]&&BY[id].t)||lab||(txt&&!/watch|youtube|series|parent|meet/i.test(txt)?txt:''),a.href)},true);
  document.getElementById('tvx').onclick=close;m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('tvwrap'))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()})}
+// Junior Deputies nav chip + refresh when coming back to the page
+const rbNav=()=>{if(!window.RB)return;RB.load();const a=document.querySelector('nav .loginb'),k=RB.kid();
+ if(k){a.classList.add('rbk');a.href='rewards.html#kid';a.setAttribute('aria-label',k.name+': '+k.stars+' stars');a.title=k.name+' · '+RB.LV[RB.lvOf(k.stars)].n;a.innerHTML=RB.avatar(k,38)+'<span>'+k.stars+' ⭐</span>'}
+ else{a.classList.remove('rbk');a.href=RB.authed()?'rewards.html#who':'rewards.html';a.setAttribute('aria-label',RB.authed()?"Who's watching?":'Family log in');a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>'+(RB.authed()?'Who\'s watching?':'Log in')+'</span>'}};
+window.rbRefresh=()=>{rbNav();drawDL();lockB();drawC()};rbNav();
+addEventListener('pageshow',e=>{if(e.persisted)rbRefresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)rbRefresh()});
+
 // intro
 const intro=document.getElementById('intro');
 const endIntro=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');setTimeout(()=>intro.remove(),800)};

@@ -166,6 +166,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
    <button role="tab" data-p="mr">Merch</button>
    <button role="tab" data-p="pt">Partnerships</button>
    <button role="tab" data-p="ev">Events</button>
+   <button role="tab" data-p="rw">Junior Deputies</button>
   </nav>
   <div class="foot">Signed in as demo<br><a href="#" id="out">Sign out</a> · <a href="index.html">View site</a></div>
  </aside>
@@ -223,6 +224,19 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
    <div class="top"><div><h2>Events and tour</h2><div class="sub">Live tour sales and "Bring Jack to my town" requests</div></div></div>
    <div class="card" style="margin-bottom:16px"><h3>Big Field Trip Tour 2027</h3><p class="cap">Tickets sold vs. capacity (sample dates)</p><div id="tix"></div></div>
    <div class="card"><h3>Appearance requests</h3><p class="cap">From the "Request a stop" form</p><div class="tscroll"><table id="evt"></table></div></div>
+  </section>
+  <!-- REWARDS -->
+  <section class="panel" id="rw">
+   <div class="top"><div><h2>Jack's Junior Deputies</h2><div class="sub">Kids rewards program · last 30 days</div></div><div class="r"><a class="siteb" href="rewards.html">Open program page</a></div></div>
+   <div class="grid kpis" id="rk"></div>
+   <div class="grid two">
+    <div class="card"><h3>Kids by level</h3><p class="cap">Active kid profiles today</p><div id="rlv"></div></div>
+    <div class="card"><h3>Does it pay for itself?</h3><p class="cap">Last 30 days, member orders only</p><table id="rec"></table></div>
+   </div>
+   <div class="grid half" style="margin-top:16px">
+    <div class="card"><h3>Critter check</h3><p class="cap">Picture check results after an episode</p><div id="rcr"></div></div>
+    <div class="card"><h3>Most-earned episodes</h3><p class="cap">Episodes credited with stars</p><div id="rep"></div></div>
+   </div>
   </section>
   <p class="note">Concept dashboard by Because Marketing. Sign-in is a front-end demo with a shared sample password; a real version would use proper accounts and connect to YouTube, Shopify and the other platforms' reporting.</p>
  </main>
@@ -328,6 +342,15 @@ function ytChart(){const v=[1.9,2.0,2.1,1.8,2.2,2.3,2.1,2.2,2.4,2.3,2.5,2.4],W=M
 /* ---- merch ---- */
 $('#mk').innerHTML=[['Revenue, 30 days',usd(3380)],['Orders','142'],['Avg order',usd(23.8)],['Top seller','Trucker Cap']].map(([l,v])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
 const TOP=[['Embroidered Trucker Cap',48],['Cowboy Jack Tee',41],['Plush Throw Blanket',22],['Adventure Backpack',19],['Thumbs-Up Mug',17],['Sticker Sheet',36],['Field Trip Notebook',14]].sort((a,b)=>b[1]-a[1]);
+// junior deputies (sample data)
+{const hb=(n,v,mx,c,lab)=>`<div class="hbar"><span>${n}</span><div class="t"><div class="f" style="width:${Math.max(1.5,v/mx*100)}%${c?';background:'+c:''}"></div></div><b>${lab||v.toLocaleString()}</b></div>`;
+ $('#rk').innerHTML=[['Family accounts','3,412','▲ 640 this month'],['Kid profiles','5,180','1.5 per family'],['Episodes credited','38,180','▲ 22% vs last month'],['Critter check pass rate','91%','Wrong answers earn nothing'],['Member merch orders','612','38% of all orders'],['Perk cost','$2,174','10.6% of member sales']].map(([l,v,d])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d"><span class="up">${d}</span></div></div>`).join('');
+ const LVK=[['Greenhorn',1940],['Trail Buddy',1310],['Ranch Hand',890],['Wrangler',560],['Trail Boss',330],['Junior Sheriff',150]];
+ $('#rlv').innerHTML=LVK.map(([n,v])=>hb(n,v,1940)).join('');
+ $('#rec').innerHTML=`<tr><th>Line</th><th class="n">Amount</th></tr>`+[['Member merch sales','$20,480'],['Level discounts given','−$1,486'],['Free shipping covered','−$688'],['Product and fulfillment cost','−$9,010'],['<b>Gross profit after perks</b>','<b>$9,296</b>'],['Parent emails collected','640 new']].map(([a,b])=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+ $('#rcr').innerHTML=[['Right on the first try',38180,'var(--series-4)'],['Wrong answer',3780,'var(--series-2)'],['Daily limit reached',2450,'var(--series-3)']].map(([n,v,c])=>hb(n,v,38180,c)).join('');
+ const EPS=[['Ambulance Tour for Kids',3120],['Dentist for Kids',2480],['Snow Cone Truck Tour',2210],['Sandcastle Lesson',1890],['Bowling for Kids',1620]];
+ $('#rep').innerHTML=EPS.map(([n,v])=>hb(n,v,3120)).join('');}
 $('#top').innerHTML=TOP.map(([n,u])=>`<div class="hbar"><span>${n}</span><div class="t"><div class="f" style="width:${u/TOP[0][1]*100}%"></div></div><b>${u}</b></div>`).join('');
 const ORD=[['#1142','Dec 12','Trucker Cap, Tee','$46','Paid'],['#1141','Dec 12','Plush Blanket','$44','Paid'],['#1140','Dec 11','Sticker Sheet ×3','$18','Shipped'],['#1139','Dec 11','Backpack','$38','Shipped'],['#1138','Dec 10','Mug, Pen','$21','Shipped'],['#1137','Dec 10','Tee ×2','$44','Delivered']];
 $('#ord').innerHTML=`<tr><th>Order</th><th class="hide-sm">Date</th><th>Items</th><th class="n">Total</th><th>Status</th></tr>`+ORD.map(o=>`<tr><td>${o[0]}</td><td class="hide-sm">${o[1]}</td><td>${o[2]}</td><td class="n">${o[3]}</td><td><span class="pill ${o[4]==='Paid'?'p-new':o[4]==='Shipped'?'p-talk':'p-won'}">${o[4]}</span></td></tr>`).join('');
