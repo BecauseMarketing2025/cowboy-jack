@@ -1114,6 +1114,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
   <h2>The Field Trip Outfitters</h2>
   <p class="lede dt">Gear for little explorers, designed to be worn on the next real-life adventure. Every order helps keep new episodes coming.</p><p class="lede mo">Gear for little explorers. Swipe to browse.</p>
   <div id="prods"></div>
+  <div style="text-align:center;margin-top:26px"><a class="btn b1" href="shop.html">Shop all 16 items</a></div>
  </div>
 </section>
 
@@ -1227,7 +1228,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 <aside id="drawer" aria-label="Cart">
  <header><h3 style="margin:0">Your saddlebag</h3><button class="x" id="dx" aria-label="Close cart">×</button></header>
  <div id="lines"></div>
- <footer><div id="cartx"></div><div class="tot"><span>Total</span><span id="sub">$0</span></div><button class="btn b1" id="chk" style="width:100%;justify-content:center">Checkout</button><div class="note" id="chkmsg">Concept store: checkout is not connected.</div></footer>
+ <footer><div id="cartx"></div><div class="tot"><span>Total</span><span id="sub">$0</span></div><button class="btn b1" id="chk" style="width:100%;justify-content:center">Checkout</button><div class="note" id="chkmsg">Concept store: checkout is a demo.</div></footer>
 </aside>
 <div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvwrap"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvstatic" id="tvstatic"><canvas id="tvnoise" width="160" height="120"></canvas><span class="tvosd" id="tvosd">CH 03</span></div><div class="tvvosd" id="tvvosd"><span>VOL</span><i></i></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""><button class="tvvol" id="tvvup" style="top:46.2%" aria-label="Volume up" title="Volume up"></button><button class="tvvol" id="tvvdn" style="top:54.1%" aria-label="Volume down" title="Volume down"></button><button class="tvbadge" id="tvbadge" aria-label="Sheriff's pick: play a surprise episode" title="Sheriff's pick!"></button><span class="tvcrit" id="tvcrit" aria-hidden="true"><img alt=""></span></div><aside class="tvside" aria-label="Up next"><div class="tvrb" id="tvrb"></div><div class="tvsh"><h4>Up next</h4><label class="tvauto"><input type="checkbox" id="tvauto" checked> Autoplay</label></div><button class="tvnext" id="tvnext"></button><h5>More field trips</h5><div class="tvlist" id="tvlist"></div></aside><button class="tvx" id="tvx" aria-label="Close video">×</button><div class="tvq" id="tvq" role="dialog" aria-modal="true" aria-label="Spot the critter"></div></div><img class="tvhand" id="tvhand" src="r/remote-hand.webp" alt=""></div>
 <div class="mscrim" id="mscrim"></div><div id="mega" aria-label="Site menu"><div class="mtabs" id="mtabs"></div><div class="mg" id="mg"></div></div>
@@ -1493,7 +1494,7 @@ document.getElementById('lines').onclick=e=>{const b=e.target.closest('button');
  if(b.dataset.iq)cart[+b.dataset.iq].q++;if(b.dataset.dq){const i=+b.dataset.dq;cart[i].q--;if(!cart[i].q)cart.splice(i,1)}drawC()};
 document.getElementById('cartb').onclick=openD;document.getElementById('dx').onclick=closeD;
 scrim.onclick=()=>{closeD();closeM()};
-document.getElementById('chk').onclick=()=>{document.getElementById('chkmsg').textContent='This is a concept store, so nothing was charged. In the live site this button would go to Shopify checkout.'};
+document.getElementById('chk').onclick=()=>{if(!cart.length){document.getElementById('chkmsg').textContent='Your saddlebag is empty.';return}location.href='shop.html#checkout'};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeD();closeM()}});
 
 // bingo
@@ -1574,7 +1575,7 @@ const MEGA={
   {img:'jk-print',t:'Free printables',s:'Passport, coloring, guides',f:()=>go('#free')},
   {img:'animals',th:'H8ZXZ4Twedw',t:'Saturday club',s:'One friendly email a week',f:()=>go('#club')}],
   side:()=>`<img class="hero" src="r/jk-wave.webp" alt="" style="width:40%"><h4>“The Texas Mr. Rogers”</h4><p>That’s what the Houston Chronicle called him.</p><button class="btn b3" data-go="#parents">Read more</button>`},
- shop:{h:'The Field Trip Outfitters (concept)',tiles:PR.slice(0,8).map(p=>({img:p.img,t:p.n,s:'$'+p.p,add:p.id,pid:p.id,f:()=>go('#shop')})),
+ shop:{h:'The Field Trip Outfitters (concept)',tiles:PR.slice(0,8).map(p=>({img:p.img,t:p.n,s:'$'+p.p,add:p.id,pid:p.id,f:()=>{location.href='shop.html#'+p.id}})),
   side:()=>{const p=PR[0];return `<div class="mprev" id="mprev" data-id="${p.id}"><div class="mpimg"><img src="r/${p.img}.webp" alt=""></div><h4>${esc(p.n)}</h4><div class="mpp">$${p.p}</div><button class="btn b3" data-add="${p.id}">Add to saddlebag</button></div>`}},
  free:{h:'Free for families and classrooms',tiles:[
   {img:'trucks',th:'mo4wye1WuD4',t:'Truck spotting bingo',s:'Play it right on the page',f:()=>go('#free')},

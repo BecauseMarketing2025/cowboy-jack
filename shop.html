@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop · The Field Trip Outfitters (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9EE;--paper:#fff;--ink:#16203A;--soft:#5B6683;--line:#EDE3CF;--sky:#2F9BEA;--sun:#FFC53D;--barn:#E5412D;--grass:#2E9E5B;--fd:Fredoka,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--barn);color:#fff;font-family:var(--fd);font-weight:600;font-size:17px;box-shadow:0 5px 0 #A82D1E;text-decoration:none;white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #A82D1E}
+.btn.b2{background:#fff;color:var(--ink);box-shadow:0 4px 0 #E2D6BD,inset 0 0 0 2px var(--line)}
+.btn.b3{background:var(--sky);box-shadow:0 5px 0 #1B6FB3}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.mock{display:inline-block;background:var(--sun);color:#16203A;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:#FFF9EEf2;border-bottom:2px solid var(--line);backdrop-filter:blur(8px)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:76px}
+header.top .lg img{height:58px;width:auto;display:block;filter:drop-shadow(0 3px 3px #0002)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font-family:var(--fd);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.pill:hover{border-color:var(--sky)}
+.sp{flex:1}
+.me{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px 0 5px;border-radius:999px;background:#fff;border:2px solid var(--line);text-decoration:none;font-weight:800}
+.cartb{position:relative;width:50px;height:50px;border-radius:50%;border:0;background:var(--sun);display:grid;place-items:center;flex:none}
+.cartb b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:999px;background:var(--barn);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
+
+/* hero + perk */
+.hero{padding:34px 0 10px}
+.hero .row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.hero p{color:var(--soft);margin:8px 0 0;font-size:18px}
+.perk{margin-top:22px;border-radius:26px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#16203A,#2A3A63);color:#fff}
+.perk .pt{flex:1;min-width:220px}
+.perk h3{font-size:22px}
+.perk h3 em{font-style:normal;color:var(--sun)}
+.perk p{margin:2px 0 0;color:#C9D4E8;font-size:15px}
+.perk .tiers{display:flex;gap:6px;flex-wrap:wrap}
+.perk .tiers span{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;background:#ffffff14;color:#C9D4E8}
+.perk .tiers span.on{background:var(--sun);color:#16203A}
+.perk .tiers span.got{background:#ffffff2a;color:#fff}
+
+/* layout */
+.shopg>main{min-width:0}
+body{overflow-x:clip}
+.shopg{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding-top:26px;padding-bottom:60px}
+aside.flt{position:sticky;top:96px;align-self:start;background:#fff;border:2px solid var(--line);border-radius:24px;padding:18px}
+.flt h3{font-size:18px;margin:14px 0 8px}
+.flt h3:first-child{margin-top:0}
+.flt label.o{display:flex;align-items:center;gap:10px;min-height:38px;font-weight:700;cursor:pointer}
+.flt label.o input{width:20px;height:20px;accent-color:var(--barn)}
+.flt label.o small{margin-left:auto;color:var(--soft);font-weight:800}
+.flt .clr{background:none;border:0;color:var(--barn);font-weight:800;text-decoration:underline;padding:6px 0;margin-top:8px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.srch{flex:1;min-width:200px;position:relative}
+.srch input{width:100%;min-height:48px;border-radius:999px;border:2px solid var(--line);padding:0 16px 0 44px;background:#fff}
+.srch svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.bar select{min-height:48px;border-radius:999px;border:2px solid var(--line);padding:0 14px;background:#fff;font-weight:700}
+.fbtn{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{min-height:40px;border-radius:999px;border:2px solid var(--line);background:#fff;padding:0 14px;font-family:var(--fd);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cnt{color:var(--soft);font-weight:800;font-size:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .im{position:relative;aspect-ratio:1;background:#F6F1E6;border:0;padding:0;display:block;width:100%}
+.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.rib{position:absolute;top:10px;left:10px;background:var(--barn);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h4{font-size:17px}
+.card h4 button{all:unset;cursor:pointer}
+.card h4 button:focus-visible{outline:3px solid var(--sun)}
+.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr b{font-family:var(--fd);font-size:22px}
+.pr s{color:var(--soft);font-weight:700}
+.pr .mem{font-size:12px;font-weight:800;color:var(--grass);background:#E3F6E8;border-radius:999px;padding:2px 8px}
+.card .meta{font-size:13px;color:var(--soft);font-weight:700}
+.card .add{margin-top:auto;min-height:42px;font-size:15px;box-shadow:0 3px 0 #A82D1E}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--soft)}
+.empty img{width:140px;height:auto}
+
+/* product modal */
+.md{position:fixed;inset:0;z-index:90;background:#16203Aaa;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.md.on{opacity:1;visibility:visible;transition:opacity .2s}
+.mbox{width:min(880px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:28px;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.mbox .mi{background:#F6F1E6}
+.mbox .mi img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1}
+.mbox .mt{padding:26px;display:flex;flex-direction:column;gap:12px}
+.mbox h2{font-size:30px}
+.mbox p{margin:0;color:var(--soft)}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt button{min-height:42px;border-radius:999px;border:2px solid var(--line);background:#fff;padding:0 14px;font-weight:800}
+.opt button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.qty{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:3px}
+.qty button{width:38px;height:38px;border-radius:50%;border:0;background:#F6F1E6;font-size:20px;font-weight:800}
+.qty b{min-width:26px;text-align:center}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#16203Acc;color:#fff;font-size:24px;line-height:1;z-index:2}
+.lbl{font-weight:800;font-size:14px}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:#16203A88;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:#fff;z-index:85;transform:translateX(105%);transition:transform .4s cubic-bezier(.3,1.2,.5,1);display:flex;flex-direction:column}
+#drawer.on{transform:none}
+#drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:2px solid var(--line)}
+#drawer header .x{position:static;background:#F6F1E6;color:var(--ink)}
+#lines{flex:1;overflow:auto;padding:10px 20px}
+.ln{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.ln small{display:block;color:var(--soft);font-weight:700}
+.ln .q{display:flex;align-items:center;gap:6px}
+.ln .q button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800}
+#drawer footer{padding:16px 20px;border-top:2px solid var(--line);display:grid;gap:8px}
+.sum{display:grid;gap:6px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum .pk{color:var(--grass);font-weight:800}
+.sum .tot{font-family:var(--fd);font-weight:700;font-size:22px;border-top:2px solid var(--line);padding-top:8px;margin-top:2px}
+.nudge{background:#FFF6DC;border-radius:14px;padding:10px 12px;font-size:14px}
+.nudge a{font-weight:800}
+.nxt{font-size:13px;font-weight:800;color:var(--soft)}
+
+/* checkout */
+.co{display:none;padding:26px 0 60px}
+.co.on{display:block}
+body.cko .shopv{display:none}
+.cog{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.steps{display:flex;gap:8px;margin:10px 0 18px;flex-wrap:wrap}
+.steps span{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--soft);font-size:14px}
+.steps span i{width:26px;height:26px;border-radius:50%;background:#EDE3CF;display:grid;place-items:center;font-style:normal;font-family:var(--fd)}
+.steps span.on{color:var(--ink)}
+.steps span.on i{background:var(--barn);color:#fff}
+.steps span.dn i{background:var(--grass);color:#fff}
+.box{background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px;margin-bottom:16px}
+.box h3{font-size:22px;margin-bottom:12px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg .w{grid-column:1/-1}
+.fg label{display:grid;gap:4px;font-weight:800;font-size:14px}
+.fg input,.fg select{min-height:48px;border-radius:14px;border:2px solid var(--line);padding:0 14px;background:#fff}
+.fg input:focus,.fg select:focus{outline:3px solid var(--sun);border-color:var(--sun)}
+.ship label{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-weight:700}
+.ship label:has(input:checked){border-color:var(--sky);background:#EEF8FF}
+.ship input{width:20px;height:20px;accent-color:var(--sky)}
+.ship b{margin-left:auto}
+.ship small{display:block;color:var(--soft);font-weight:600}
+.pay{display:grid;gap:10px}
+.pay .demo{border:2px dashed #E8B53A;background:#FFFBEF;border-radius:16px;padding:12px 14px;font-size:14px}
+.err{color:#C53030;font-weight:800;font-size:14px;min-height:20px}
+.osum{position:sticky;top:96px}
+.osum .ln{grid-template-columns:52px 1fr auto}
+.osum .ln img{width:52px;height:52px}
+.done{text-align:center;padding:30px 10px}
+.done img{width:180px;height:auto}
+.done h2{font-size:clamp(30px,4vw,42px);margin:10px 0}
+.done p{color:var(--soft);max-width:520px;margin:0 auto 10px}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,250%);visibility:hidden;z-index:99;background:#16203A;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 32px);text-align:center}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+footer.ft{background:#16203A;color:#C9D4E8;padding:28px 0;font-size:14px}
+footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+@media(max-width:900px){
+ .shopg{grid-template-columns:1fr}
+ aside.flt{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;border-radius:24px 24px 0 0;max-height:80vh;overflow:auto;transform:translateY(105%);transition:transform .35s;box-shadow:0 -10px 40px #0003}
+ aside.flt.on{transform:none}
+ .fbtn{display:inline-flex}
+ .cog{grid-template-columns:1fr}
+ .osum{position:static;order:-1}
+ .mbox{grid-template-columns:1fr}
+ .mbox .mi img{aspect-ratio:4/3}
+}
+@media(max-width:600px){
+ header.top .wrap{min-height:64px;gap:8px}
+ header.top .lg img{height:46px}
+ .pill .dt,.me .dt{display:none}
+ .me{padding:0 4px;min-height:46px}
+ .hero{padding-top:20px}
+ .hero p{font-size:16px}
+ .perk{padding:14px;border-radius:20px}
+ .perk h3{font-size:19px}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .card{border-radius:18px}
+ .card .bd{padding:10px}
+ .card h4{font-size:15px}
+ .pr b{font-size:19px}
+ .card .meta{display:none}
+ .card .add{font-size:14px;padding:0 10px;min-height:40px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 4px;scrollbar-width:none}
+ .chips button{flex:none}
+ .bar select{flex:1;min-width:0}
+ .srch{flex:1 1 100%;min-width:0}
+ .fbtn{flex:1}
+ .fg{grid-template-columns:1fr}
+ .box{padding:16px;border-radius:20px}
+ .mbox .mt{padding:18px}
+ .mbox h2{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="lg" href="index.html" aria-label="Cowboy Jack home"><img src="r/logo-sm.webp" alt=""></a>
+ <a class="pill" href="index.html" aria-label="Back to the website"><span aria-hidden="true">←</span><span class="dt"> Website</span></a>
+ <span class="sp"></span>
+ <span id="me"></span>
+ <button class="cartb" id="cartb" aria-label="Open cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><b id="cartn">0</b></button>
+</div></header>
+
+<div class="shopv">
+ <section class="hero"><div class="wrap">
+  <div class="row"><div><span class="mock">Concept store · mockup products and prices</span><h1 style="margin-top:10px">The Field Trip Outfitters</h1><p>Gear for little explorers. Every order helps keep new episodes coming.</p></div></div>
+  <div class="perk" id="perk"></div>
+ </div></section>
+ <div class="wrap shopg">
+  <aside class="flt" id="flt" aria-label="Filters">
+   <h3>Category</h3><div id="fcat"></div>
+   <h3>Made for</h3><div id="ffor"></div>
+   <h3>Price</h3><div id="fpr"></div>
+   <button class="clr" id="clr">Clear all filters</button>
+   <button class="btn" id="fdone" style="width:100%;margin-top:10px" hidden>Show results</button>
+  </aside>
+  <main>
+   <div class="bar">
+    <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search caps, mugs, backpacks..." aria-label="Search products"></div>
+    <button class="btn b2 fbtn" id="fbtn">Filters</button>
+    <select id="sort" aria-label="Sort products"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name: A to Z</option></select>
+   </div>
+   <div class="chips" id="chips" role="group" aria-label="Quick category filter"></div>
+   <div class="cnt" id="cnt" aria-live="polite"></div>
+   <div class="grid" id="grid"></div>
+  </main>
+ </div>
+</div>
+
+<section class="co" id="co"><div class="wrap">
+ <a class="pill" href="#" id="back">← Keep shopping</a>
+ <h1 style="margin-top:16px;font-size:clamp(30px,4vw,44px)">Checkout</h1>
+ <div class="steps" id="steps"><span data-s="1"><i>1</i>Shipping</span><span data-s="2"><i>2</i>Delivery</span><span data-s="3"><i>3</i>Payment</span></div>
+ <div class="cog">
+  <div id="costeps">
+   <form class="box" id="s1" novalidate>
+    <h3>Where should we ship it?</h3>
+    <div class="fg">
+     <label class="w">Email<input type="email" id="em" autocomplete="email" required></label>
+     <label>First name<input type="text" id="fn" autocomplete="given-name" required></label>
+     <label>Last name<input type="text" id="lnm" autocomplete="family-name" required></label>
+     <label class="w">Street address<input type="text" id="ad" autocomplete="address-line1" required></label>
+     <label>City<input type="text" id="ct" autocomplete="address-level2" required></label>
+     <label>State<select id="stt" autocomplete="address-level1"><option>TX</option><option>AL</option><option>AZ</option><option>CA</option><option>CO</option><option>FL</option><option>GA</option><option>IL</option><option>LA</option><option>NC</option><option>NY</option><option>OH</option><option>OK</option><option>TN</option><option>WA</option></select></label>
+     <label>ZIP<input type="text" id="zp" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></label>
+    </div>
+    <div class="err" id="e1" role="alert"></div>
+    <button class="btn" type="submit">Continue to delivery</button>
+   </form>
+   <form class="box" id="s2" hidden>
+    <h3>How fast?</h3>
+    <div class="ship" id="shipo"></div>
+    <button class="btn" type="submit">Continue to payment</button>
+   </form>
+   <form class="box" id="s3" hidden>
+    <h3>Payment</h3>
+    <div class="pay">
+     <div class="demo"><b>Concept store.</b> No card is taken here and nothing is charged. In the live store this step hands off to Shopify's secure checkout (cards, Shop Pay, Apple Pay).</div>
+     <label style="display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14px"><input type="checkbox" id="gift" style="width:20px;height:20px;margin-top:2px"> This is a gift. Leave prices off the packing slip.</label>
+    </div>
+    <button class="btn" type="submit" id="place" style="margin-top:14px">Place demo order</button>
+   </form>
+   <div class="box done" id="s4" hidden></div>
+  </div>
+  <aside class="box osum" id="osum"></aside>
+ </div>
+</div></section>
+
+<footer class="ft"><div class="wrap"><span>© 2026 Cowboy Jack. Concept store: products, prices and checkout are mockups.</span><a href="index.html">Back to the website</a></div></footer>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-label="Product details"><div class="mbox" id="mbox"></div></div>
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-label="Cart"><header><h3>Your saddlebag</h3><button class="x" id="dx" aria-label="Close cart">×</button></header><div id="lines"></div><footer id="dfoot"></footer></aside>
+<div id="toast" role="status"></div>
+
+<script src="rewards.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=RB.esc;
+const mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
+// catalog: same products and prices as the homepage shelf, plus categories for filtering
+const PR=[
+ {id:'cap',n:'Embroidered Trucker Cap',p:24,r:'Bestseller pick',img:'m-cap',sz:['Kids','Adult'],cat:'Apparel',for:'Everyone',d:'A mesh-back trucker cap with Jack\'s badge logo stitched on the front. Snapback fit.'},
+ {id:'tee',n:'Cowboy Jack Tee',p:22,r:'New',img:'m-tee',sz:['2T to 4T','Kids S to L','Adult'],cat:'Apparel',for:'Everyone',d:'Soft cotton tee in sizes from toddler to grown-up, so the whole crew can match.'},
+ {id:'backpack',n:'Adventure Backpack',p:38,r:'Back to school',img:'m-backpack',sz:['Kids'],cat:'Bags & lunch',for:'Kids',d:'Kid-sized backpack with padded straps and room for a lunchbox and a field trip notebook.'},
+ {id:'lunchbox',n:'Western Lunchbox',p:20,img:'m-lunchbox',sz:['One size'],cat:'Bags & lunch',for:'Kids',d:'Insulated lunchbox with a wipe-clean lining.'},
+ {id:'stickers',n:'Sticker Sheet (12 stickers)',p:6,img:'m-stickers',sz:['Sheet'],cat:'School & art',for:'Kids',d:'Twelve stickers of Jack and his favorite field trip spots.'},
+ {id:'notebook',n:'Field Trip Notebook',p:12,img:'m-notebook',sz:['Spiral, 80 pages'],cat:'School & art',for:'Kids',d:'A spiral notebook for drawing what you saw on your own field trips.'},
+ {id:'pen',n:'Cowboy Jack Pen',p:5,img:'m-pen',sz:['Blue ink'],cat:'School & art',for:'Everyone',d:'A chunky pen that\'s easy for little hands to hold.'},
+ {id:'keychain',n:'Thumbs-Up Keychain',p:9,img:'m-keychain',sz:['One size'],cat:'Toys & play',for:'Everyone',d:'Clip it on a backpack and take Jack on every trip.'},
+ {id:'mug',n:'Thumbs-Up Mug',p:16,r:'For grown-ups',img:'m-mug',sz:['11 oz','15 oz'],cat:'Home',for:'Grown-ups',d:'A ceramic mug for the grown-up driving to the next field trip.'},
+ {id:'frisbee',n:'Flying Disc',p:12,img:'m-frisbee',sz:['10 inch'],cat:'Toys & play',for:'Kids',d:'A soft-edge flying disc for backyard and park adventures.'},
+ {id:'pillow',n:'Sunburst Pillow',p:28,img:'m-pillow',sz:['16 inch','18 inch'],cat:'Home',for:'Kids',d:'A cozy pillow for movie nights with Cowboy Jack.'},
+ {id:'blanket',n:'Plush Throw Blanket',p:44,r:'Cozy pick',img:'m-blanket',sz:['50 x 60 in'],cat:'Home',for:'Everyone',d:'A plush throw that\'s big enough for two to share on the couch.'},
+ {id:'socks',n:'Lone Star Socks',p:12,img:'m-socks',sz:['Kids','Adult'],cat:'Apparel',for:'Everyone',d:'Crew socks with a lone star pattern.'},
+ {id:'boxers',n:'Desert Adventure Boxer Briefs',p:18,img:'m-boxers',sz:['Kids S','Kids M','Kids L'],cat:'Apparel',for:'Kids',d:'Soft, tag-free boxer briefs with a desert adventure print.'},
+ {id:'tabcase',n:'Rugged Tablet Case',p:36,r:'Kid-proof',img:'m-tabcase',sz:['iPad 10.9 in','iPad mini'],cat:'Tech',for:'Kids',d:'A thick, drop-friendly tablet case with a handle and stand.'},
+ {id:'phonecase',n:'Lasso Phone Case',p:28,img:'m-phonecase',sz:['iPhone 16','iPhone 16 Pro'],cat:'Tech',for:'Grown-ups',d:'A slim phone case with Jack\'s lasso design.'}
+];
+const BYID=Object.fromEntries(PR.map(p=>[p.id,p]));
+const CATS=[...new Set(PR.map(p=>p.cat))],FORS=['Kids','Grown-ups','Everyone'],PRICES=[['u10','Under $10',p=>p<10],['10-25','$10 to $25',p=>p>=10&&p<=25],['o25','Over $25',p=>p>25]];
+const F={cat:new Set(),fr:new Set(),pr:new Set(),q:'',sort:'feat'};
+// cart shared with the homepage
+let cart=[];try{cart=JSON.parse(localStorage.getItem('cj-cart2')||'[]').filter(l=>BYID[l.id]&&BYID[l.id].sz[l.s])}catch(e){}
+const saveC=()=>{try{localStorage.setItem('cj-cart2',JSON.stringify(cart))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+let shipSpeed='std';
+const totals=()=>{const pk=RB.perks(),st=cart.reduce((a,l)=>a+l.q*BYID[l.id].p,0),off=pk&&pk.off?Math.round(st*pk.off)/100:0;
+ const base=!cart.length?0:(pk&&pk.ship?0:RB.SHIP),ship=shipSpeed==='exp'&&cart.length?base+6:base;
+ return{pk,st,off,ship,base,tot:st-off+ship,lvn:pk?RB.LV[pk.lv].n:''}};
+const sumHTML=t=>`<div><span>Subtotal</span><span>${mo(t.st)}</span></div>${t.off?`<div class="pk"><span>${esc(t.lvn)} perk (${t.pk.off}% off)</span><span>−${mo(t.off)}</span></div>`:''}<div${t.pk&&t.pk.ship&&shipSpeed==='std'?' class="pk"':''}><span>Shipping${shipSpeed==='exp'?' (express)':''}${t.pk&&t.pk.ship?' · '+esc(t.lvn)+' perk':''}</span><span>${t.ship?mo(t.ship):'FREE'}</span></div><div class="tot"><span>Total</span><span>${mo(t.tot)}</span></div>`;
+// header + perk banner
+function head(){RB.load();const k=RB.kid(),me=$('#me');
+ me.innerHTML=k?`<a class="me" href="rewards.html#kid" aria-label="${esc(k.name)}: ${k.stars} stars">${RB.avatar(k,38)}<span class="dt">${k.stars} ⭐</span></a>`:RB.authed()?`<a class="pill" href="rewards.html#who">Who's watching?</a>`:`<a class="pill" href="rewards.html#login">Log in<span class="dt">&nbsp;for perks</span></a>`;
+ const pk=RB.perks(),fam=RB.authed()?RB.s.kids:[];const best=fam.length?fam.reduce((a,b)=>b.stars>a.stars?b:a):null;
+ const tiers=RB.LV.slice(1).map((l,j)=>{const i=j+1;return`<span class="${pk&&pk.lv===i?'on':pk&&pk.lv>i?'got':''}">${RB.badge(i,18,!(pk&&pk.lv>=i))}${l.off}%${l.ship?' + free ship':''}</span>`}).join('');
+ if(pk){const nx=best?RB.next(best):null,l=RB.LV[pk.lv];
+  $('#perk').innerHTML=`${RB.badge(pk.lv,58)}<div class="pt"><h3>Your family is <em>${esc(l.n)}</em>: ${l.off||l.ship?[l.off?l.off+'% off':'',l.ship?'free shipping':''].filter(Boolean).join(' + '):'no shop perk yet'}</h3><p>${l.off||l.ship?'Applied automatically to every item and at checkout.':'Shop perks start at Trail Buddy, about 3 episodes in.'}${nx?` ${esc(best.name)} is ${nx.eps} episode${nx.eps>1?'s':''} from ${esc(RB.LV[nx.lv].n)} (${RB.LV[nx.lv].off}% off${RB.LV[nx.lv].ship?' + free shipping':''}).`:''}</p></div><div class="tiers">${tiers}</div>`}
+ else $('#perk').innerHTML=`${RB.badge(5,58,true)}<div class="pt"><h3>Junior Deputies save up to <em>20% + free shipping</em></h3><p>Kids earn sheriff stars for every episode they watch. Higher levels mean bigger savings for the whole family.</p></div><div class="tiers">${tiers}</div><a class="btn" href="rewards.html#login">${RB.authed()?'Pick who\'s watching':'Log in or join free'}</a>`;
+}
+// filters
+const opt=(name,val,label,n)=>`<label class="o"><input type="checkbox" data-g="${name}" value="${esc(val)}"> ${esc(label)}<small>${n}</small></label>`;
+$('#fcat').innerHTML=CATS.map(c=>opt('cat',c,c,PR.filter(p=>p.cat===c).length)).join('');
+$('#ffor').innerHTML=FORS.map(c=>opt('fr',c,c==='Everyone'?'The whole family':c,PR.filter(p=>p.for===c).length)).join('');
+$('#fpr').innerHTML=PRICES.map(([k,l,f])=>opt('pr',k,l,PR.filter(p=>f(p.p)).length)).join('');
+const chips=()=>{$('#chips').innerHTML=`<button data-c="" aria-pressed="${!F.cat.size}">All</button>`+CATS.map(c=>`<button data-c="${esc(c)}" aria-pressed="${F.cat.size===1&&F.cat.has(c)}">${esc(c)}</button>`).join('')};
+const syncChecks=()=>document.querySelectorAll('#flt input[data-g]').forEach(i=>i.checked=F[i.dataset.g].has(i.value));
+function draw(){chips();syncChecks();const pk=RB.perks(),q=F.q.trim().toLowerCase();
+ let L=PR.filter(p=>(!F.cat.size||F.cat.has(p.cat))&&(!F.fr.size||F.fr.has(p.for)||(p.for==='Everyone'&&F.fr.size))&&(!F.pr.size||PRICES.some(([k,,f])=>F.pr.has(k)&&f(p.p)))&&(!q||(p.n+' '+p.cat+' '+p.d).toLowerCase().includes(q)));
+ if(F.sort==='lo')L.sort((a,b)=>a.p-b.p);if(F.sort==='hi')L.sort((a,b)=>b.p-a.p);if(F.sort==='az')L.sort((a,b)=>a.n.localeCompare(b.n));
+ $('#cnt').textContent=L.length+' of '+PR.length+' items';
+ $('#grid').innerHTML=L.length?L.map(p=>{const mp=pk&&pk.off?p.p*(1-pk.off/100):0;return`<article class="card"><button class="im" data-v="${p.id}" aria-label="View ${esc(p.n)}">${p.r?`<span class="rib">${esc(p.r)}</span>`:''}<img src="r/${p.img}.webp" alt="" loading="lazy"></button><div class="bd"><h4><button data-v="${p.id}">${esc(p.n)}</button></h4><div class="pr">${mp?`<b>${mo(mp)}</b><s>${mo(p.p)}</s><span class="mem">${pk.off}% member price</span>`:`<b>${mo(p.p)}</b>`}</div><div class="meta">${esc(p.cat)} · ${p.sz.length>1?p.sz.length+' sizes':esc(p.sz[0])}</div><button class="btn add" data-q="${p.id}">Add to saddlebag</button></div></article>`}).join('')
+  :`<div class="empty"><img src="r/jk-think.webp" alt=""><p>No gear matches those filters.</p><button class="btn b2" id="clr2">Clear filters</button></div>`;
+}
+$('#flt').addEventListener('change',e=>{const i=e.target.closest('input[data-g]');if(!i)return;F[i.dataset.g][i.checked?'add':'delete'](i.value);draw()});
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.cat.clear();if(b.dataset.c)F.cat.add(b.dataset.c);draw()};
+const clear=()=>{F.cat.clear();F.fr.clear();F.pr.clear();F.q='';$('#q').value='';draw()};
+$('#clr').onclick=clear;
+$('#q').oninput=e=>{F.q=e.target.value;draw()};
+$('#sort').onchange=e=>{F.sort=e.target.value;draw()};
+const flt=$('#flt');$('#fbtn').onclick=()=>{flt.classList.add('on');$('#fdone').hidden=false;$('#scrim').classList.add('on')};
+$('#fdone').onclick=()=>{flt.classList.remove('on');$('#scrim').classList.remove('on')};
+// product modal
+const md=$('#md');let mv=null,lastF=null;
+function view(id){const p=BYID[id];if(!p)return;mv={id,s:0,q:1};lastF=document.activeElement;drawM();md.classList.add('on');setTimeout(()=>$('#mbox .x').focus(),40)}
+function drawM(){const p=BYID[mv.id],pk=RB.perks(),mp=pk&&pk.off?p.p*(1-pk.off/100):0;
+ $('#mbox').innerHTML=`<button class="x" aria-label="Close">×</button><div class="mi"><img src="r/${p.img}.webp" alt="${esc(p.n)}"></div><div class="mt"><span class="mock" style="align-self:flex-start">${esc(p.cat)}</span><h2>${esc(p.n)}</h2><div class="pr">${mp?`<b>${mo(mp)}</b><s>${mo(p.p)}</s><span class="mem">${esc(RB.LV[pk.lv].n)} price</span>`:`<b>${mo(p.p)}</b>`}</div><p>${esc(p.d)}</p>
+ <div><div class="lbl">${p.sz.length>1?'Size':'Option'}</div><div class="opt">${p.sz.map((z,i)=>`<button data-s="${i}" aria-pressed="${i===mv.s}">${esc(z)}</button>`).join('')}</div></div>
+ <div><div class="lbl">Quantity</div><div class="qty"><button data-dq aria-label="Fewer">−</button><b>${mv.q}</b><button data-iq aria-label="More">+</button></div></div>
+ <button class="btn" data-addm>Add to saddlebag · ${mo((mp||p.p)*mv.q)}</button>${!pk?`<p style="font-size:14px">Junior Deputies families save up to 20%. <a href="rewards.html#login" style="font-weight:800">Log in</a></p>`:''}</div>`}
+$('#mbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('x')){closeM();return}
+ if(b.dataset.s!==undefined){mv.s=+b.dataset.s;drawM();return}
+ if(b.hasAttribute('data-iq')){mv.q=Math.min(20,mv.q+1);drawM();return}
+ if(b.hasAttribute('data-dq')){mv.q=Math.max(1,mv.q-1);drawM();return}
+ if(b.hasAttribute('data-addm')){add(mv.id,mv.s,mv.q);closeM();openD()}};
+const closeM=()=>{md.classList.remove('on');lastF&&lastF.focus&&lastF.focus()};
+md.onclick=e=>{if(e.target===md)closeM()};
+// cart
+function add(id,s,q){const ex=cart.find(l=>l.id===id&&l.s===s);ex?ex.q+=q:cart.push({id,c:0,s,q});saveC();drawC();$('#cartb').animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(-12deg)'},{transform:'scale(1)'}],{duration:450})}
+function drawC(){const t=totals();$('#cartn').textContent=cart.reduce((a,l)=>a+l.q,0);
+ $('#lines').innerHTML=cart.length?cart.map((l,i)=>{const p=BYID[l.id];return`<div class="ln"><img src="r/${p.img}.webp" alt=""><div><b>${esc(p.n)}</b><small>${esc(p.sz[l.s])} · ${mo(p.p)}</small></div><div class="q"><button data-dq="${i}" aria-label="Fewer">−</button><b>${l.q}</b><button data-iq="${i}" aria-label="More">+</button></div></div>`}).join('')
+  :`<div style="padding:30px 0;text-align:center;color:var(--soft)"><img src="r/jk-angry.webp" alt="" style="width:110px;height:auto;display:block;margin:0 auto 10px"><p>Your saddlebag is empty. Go grab a hat, partner.</p></div>`;
+ $('#dfoot').innerHTML=cart.length?`<div class="sum">${sumHTML(t)}</div>${!t.pk?`<div class="nudge">Junior Deputies families save up to 20% plus free shipping. <a href="rewards.html#login">Log in</a></div>`:''}<button class="btn" id="tock" style="width:100%">Checkout</button>`:'';
+ const ck=$('#tock');if(ck)ck.onclick=()=>{closeD();startCo()};
+ if(document.body.classList.contains('cko'))drawSum()}
+$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.iq)cart[+b.dataset.iq].q++;if(b.dataset.dq){const i=+b.dataset.dq;cart[i].q--;if(!cart[i].q)cart.splice(i,1)}saveC();drawC()};
+const openD=()=>{$('#drawer').classList.add('on');$('#scrim').classList.add('on')};
+const closeD=()=>{$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')};
+$('#cartb').onclick=openD;$('#dx').onclick=closeD;
+$('#scrim').onclick=()=>{closeD();flt.classList.remove('on')};
+$('#grid').onclick=e=>{const v=e.target.closest('[data-v]');if(v){view(v.dataset.v);return}const a=e.target.closest('[data-q]');if(a){add(a.dataset.q,0,1);toast('Added to your saddlebag');return}if(e.target.id==='clr2')clear()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(md.classList.contains('on'))closeM();else closeD()}});
+// checkout
+let step=1;
+function startCo(){if(!cart.length){toast('Your saddlebag is empty');return}document.body.classList.add('cko');$('#co').classList.add('on');if(location.hash!=='#checkout')history.pushState(null,'','#checkout');go(1);scrollTo(0,0)}
+function endCo(){document.body.classList.remove('cko');$('#co').classList.remove('on');if(location.hash==='#checkout')history.pushState(null,'',location.pathname);scrollTo(0,0)}
+function go(n){step=n;['s1','s2','s3','s4'].forEach((id,i)=>$('#'+id).hidden=i+1!==n);
+ document.querySelectorAll('#steps span').forEach(s=>{const k=+s.dataset.s;s.className=k===n?'on':k<n?'dn':''});$('#steps').hidden=n===4;$('#osum').hidden=n===4;
+ if(n===2)drawShip();drawSum();const f=$('#s'+n+' input,#s'+n+' button');f&&f.focus({preventScroll:true})}
+function drawShip(){const pk=RB.perks(),free=pk&&pk.ship;
+ $('#shipo').innerHTML=`<label><input type="radio" name="sp" value="std" ${shipSpeed==='std'?'checked':''}><span>Standard<small>5 to 7 business days</small></span><b>${free?'FREE':mo(RB.SHIP)}</b></label><label><input type="radio" name="sp" value="exp" ${shipSpeed==='exp'?'checked':''}><span>Express<small>2 to 3 business days${free?' · perk covers standard, you pay the $6 difference':''}</small></span><b>${mo((free?0:RB.SHIP)+6)}</b></label>`}
+$('#shipo').onchange=e=>{shipSpeed=e.target.value;drawSum()};
+function drawSum(){const t=totals();$('#osum').innerHTML=`<h3>Order summary</h3>${cart.map(l=>{const p=BYID[l.id];return`<div class="ln"><img src="r/${p.img}.webp" alt=""><div><b>${esc(p.n)}</b><small>${esc(p.sz[l.s])} · qty ${l.q}</small></div><b>${mo(p.p*l.q)}</b></div>`}).join('')}<div class="sum" style="margin-top:12px">${sumHTML(t)}</div>${t.pk?`<p class="nxt" style="margin:10px 0 0">${esc(t.lvn)} perks applied for your family.</p>`:`<div class="nudge" style="margin-top:10px">Junior Deputies families save up to 20% plus free shipping. <a href="rewards.html#login">Log in</a></div>`}<p class="nxt" style="margin:8px 0 0">Sales tax is calculated by Shopify in the live store.</p>`}
+$('#s1').onsubmit=e=>{e.preventDefault();const v=id=>$('#'+id).value.trim();
+ const er=!/^\S+@\S+\.\S+$/.test(v('em'))?'Add a valid email.':!v('fn')||!v('lnm')?'Add a first and last name.':!v('ad')||!v('ct')?'Add a street address and city.':!/^\d{5}$/.test(v('zp'))?'Add a 5-digit ZIP code.':'';
+ $('#e1').textContent=er;if(!er)go(2)};
+$('#s2').onsubmit=e=>{e.preventDefault();go(3)};
+$('#s3').onsubmit=e=>{e.preventDefault();const t=totals(),k=RB.kid(),n='CJ-'+(10000+Math.floor(Math.random()*89999));
+ const items=cart.reduce((a,l)=>a+l.q,0);
+ $('#s4').innerHTML=`<img src="r/jack-jump.webp" alt=""><span class="mock">Demo order · nothing was charged</span><h2>Yeehaw! Order ${n} is in.</h2><p>${items} item${items>1?'s':''} for ${mo(t.tot)}${t.off||t.pk&&t.pk.ship?`, and your ${esc(t.lvn)} perks saved you ${mo(t.off+(t.pk.ship?RB.SHIP:0))}`:''}. A receipt would go to ${esc($('#em').value.trim())}.</p>${k?`<p>${esc(k.name)}, keep watching to earn stars and bigger savings!</p>`:''}<p style="margin-top:18px"><a class="btn" href="index.html#watch">Watch an episode</a> <a class="btn b2" href="shop.html">Keep shopping</a></p>`;
+ cart=[];saveC();drawC();go(4);scrollTo(0,0)};
+$('#back').onclick=e=>{e.preventDefault();endCo()};
+addEventListener('popstate',()=>{if(location.hash==='#checkout')startCo();else if(document.body.classList.contains('cko'))endCo()});
+// refresh when coming back from the rewards page
+const refresh=()=>{head();draw();drawC()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){RB.load();refresh()}});
+addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+refresh();
+const h=location.hash.slice(1);if(h==='checkout')startCo();else if(BYID[h])view(h);
+}
+</script>
+</body>
+</html>
