@@ -660,6 +660,99 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  .tev .btn{justify-content:center}
  .tcta .btn{justify-content:center}
 }
+/* phone redesign */
+.mo{display:none}
+@media(max-width:600px){
+ .dt{display:none!important}
+ p.mo,div.mo{display:block}span.mo{display:inline}
+ .band{padding-block:48px}
+ h2{font-size:30px;line-height:1.1}
+ .lede{font-size:16px}
+ /* hero: visual first, one screen */
+ #hero,#hero .slide{min-height:0}
+ #hero .txt{padding:22px 16px 86px;gap:18px;align-content:start}
+ #hero .txt>.fep,#hero .txt>.collage{order:-1}
+ #hero h1{font-size:32px;margin:0 0 6px}
+ .s2 h2{font-size:28px;margin:0 0 6px}
+ #hero p{font-size:16px;margin:0}
+ #hero .ctas{flex-wrap:nowrap;gap:10px;margin-top:16px}
+ #hero .ctas .btn{flex:1 1 0;min-width:0;justify-content:center;min-height:48px;font-size:15px;padding:0 10px;white-space:nowrap}
+ #hero .txt>.fep{max-width:none;padding:10px 10px 12px;border-radius:22px;margin-top:20px}
+ .fep .tag{top:-12px;left:16px;font-size:13px}
+ .fep b{font-size:17px;margin:8px 4px 0}
+ .fep small{font-size:13px;margin:0 4px}
+ .fep .play{width:58px;height:58px;margin:-29px 0 0 -29px}
+ .fep .egg,.fep .peek{display:none}
+ .fep .dsit{width:74px;top:-58px;right:14px}
+ .collage{max-width:none;justify-self:stretch;aspect-ratio:1/.6}
+ .collage .c1{width:72%;top:2%}
+ .collage .c2{width:52%;top:38%;right:2%}
+ .collage .c3{display:none}
+ .collage img.kick-jack{width:26%;right:-2%;bottom:-6%}
+ .collage a{border-width:4px;border-radius:14px}
+ .partnerrow{flex-direction:row;align-items:center;gap:10px;margin-bottom:8px}
+ .plogo{height:42px}
+ .mcard{margin:0 12px 84px;padding:16px 18px 18px}
+ .mcard h2{font-size:26px}
+ .sctl{bottom:16px}
+ /* spotlight */
+ #spot h3{margin-top:32px!important}
+ #spot h2{margin:8px 0 4px}
+ /* watch */
+ #watch .head{margin-bottom:14px;gap:12px}
+ .sitjack{width:72px}
+ /* parents */
+ #parents .grid{gap:22px}
+ .famcard{padding-top:58px}
+ .fam{height:230px}
+ .trust,.fmt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:6px 16px 16px;scroll-padding-inline:16px;scrollbar-width:none}
+ .trust::-webkit-scrollbar,.fmt::-webkit-scrollbar,#prods::-webkit-scrollbar{display:none}
+ .trust>div,.fmt>div{flex:0 0 80%;scroll-snap-align:start}
+ .trust{margin-top:26px}
+ #parents h3{margin-top:30px!important}
+ /* kfk */
+ .kfkin{grid-template-columns:72px minmax(0,1fr)!important;align-items:center;gap:14px}
+ .kfkb{width:72px}
+ .kfkp{grid-column:1/-1;display:flex!important;flex-wrap:wrap;gap:8px}
+ .kfkp li{font-size:13px}
+ /* shop: two-row swipe shelf */
+ #prods{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 18px;scroll-padding-inline:16px;scrollbar-width:none}
+ #prods .prod{scroll-snap-align:start}
+ /* app */
+ .feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+ .feat div{grid-template-columns:1fr;justify-items:start;padding:12px;gap:6px}
+ .feat img{width:40px;height:40px}
+ .feat h4{font-size:15px}
+ .feat p{display:none}
+ .stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .store{font-size:16px;padding:6px 12px;min-height:50px}
+ .stores .btn{grid-column:1/-1;justify-content:center}
+ .phone{width:min(240px,64vw)}
+ #app .grid{gap:28px}
+ /* partners */
+ .thinkjack{width:84px}
+ .fmt{margin:22px -16px 30px}
+ .fmt div{padding:18px}
+ .fmt h4{font-size:19px}.fmt p{font-size:15px}
+ /* tour */
+ .tev{grid-template-columns:52px minmax(0,1fr) auto!important;gap:10px;padding:10px 12px}
+ .tev .btn{grid-column:auto!important;min-height:40px;padding:0 12px;font-size:13px}
+ .tev h4{font-size:15px}.tev p{font-size:13px}
+ .tev .td b{font-size:22px}
+ .tcta{padding:14px}
+ /* footer */
+ footer.site .wrap{grid-template-columns:1fr 1fr!important;gap:22px 16px}
+ footer.site .wrap>:first-child{grid-column:1/-1}
+ footer.site .wrap>:last-child{grid-column:1/-1}
+ footer.site .logo.big img{width:130px}
+ .trust div{flex-direction:column!important;gap:8px}
+ #partners .wrap{position:relative}
+ .thinkjack{position:absolute!important;right:6px;top:-26px;width:76px!important;margin:0!important}
+ #partners .kick,#partners h2{padding-right:78px}
+ .phone{width:min(270px,70vw)}
+ .inq label{margin-bottom:4px}
+ .phone .scrn header{font-size:17px;white-space:nowrap}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#intro{display:none}.lt{opacity:1}}
 </style>
 </head>
@@ -720,10 +813,10 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
   
  </svg>
  <div class="txt"><div>
-  <div class="quote"><i>Houston Chronicle</i> called him “the Texas Mr. Rogers”</div>
+  <div class="quote dt"><i>Houston Chronicle</i> called him “the Texas Mr. Rogers”</div>
   <h1>Field trips for little explorers</h1>
-  <p>Cowboy Jack takes little explorers inside ambulances, bakeries, train depots and farms. Clear words, real places, no junk. Made by a real Texas dad.</p>
-  <div class="ctas"><a class="btn b3" href="#watch">Find an episode</a><a class="btn b2" href="https://www.youtube.com/watch?v=3GZGWBFGQWA" target="_blank" rel="noopener">Parents, meet Jack</a></div>
+  <p class="dt">Cowboy Jack takes little explorers inside ambulances, bakeries, train depots and farms. Clear words, real places, no junk. Made by a real Texas dad.</p><p class="mo">Real places, clear words, no junk. Made by a Texas dad.</p>
+  <div class="ctas"><a class="btn b3" href="#watch">Find an episode</a><a class="btn b2" href="https://www.youtube.com/watch?v=3GZGWBFGQWA" target="_blank" rel="noopener"><span class="dt">Parents, meet Jack</span><span class="mo">Meet Jack</span></a></div>
  </div>
  <div class="fep">
   <span class="tag">New episode</span>
@@ -744,8 +837,8 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
   <div class="txt"><div>
    <div class="partnerrow"><span class="tag">Brand spotlight</span><img class="plogo" src="r/ncsp-logo.webp" alt="North Carolina Sweetpotatoes, NC SweetPotato Commission"></div>
    <h2>Sweetpotatoes, from the field to the kitchen</h2>
-   <p>Cowboy Jack went to North Carolina with the NC SweetPotato Commission: tractors, sorting machines, farm scientists and a family cook-off. Families learned where food comes from, and the brand got a story kids actually watched to the end.</p>
-   <div class="ctas"><a class="btn b3" href="#partners">Partner with Cowboy Jack</a><a class="btn b2" href="https://www.youtube.com/watch?v=KUT5m23SnII" target="_blank" rel="noopener">Watch the series</a></div>
+   <p class="dt">Cowboy Jack went to North Carolina with the NC SweetPotato Commission: tractors, sorting machines, farm scientists and a family cook-off. Families learned where food comes from, and the brand got a story kids actually watched to the end.</p><p class="mo">A farm-to-kitchen series kids watched to the end.</p>
+   <div class="ctas"><a class="btn b3" href="#partners"><span class="dt">Partner with Cowboy Jack</span><span class="mo">Partner with us</span></a><a class="btn b2" href="https://www.youtube.com/watch?v=KUT5m23SnII" target="_blank" rel="noopener"><span class="dt">Watch the series</span><span class="mo">Watch series</span></a></div>
   </div>
   <div class="collage">
    <a href="https://www.youtube.com/watch?v=KUT5m23SnII" target="_blank" rel="noopener" class="c1"><img src="r/s2-cook.webp" alt="Cooking NC sweetpotatoes with JoCo Grows"><span>261K views</span></a>
@@ -795,7 +888,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
    <div>
     <span class="badge">Most-watched field trip</span>
     <h2>Ambulance Tour for Kids</h2>
-    <p>The most-watched episode on the channel. Jack climbs aboard a real ambulance, meets the crew and shows exactly what every button, light and siren does, so the scary stuff becomes the cool stuff.</p>
+    <p class="dt">The most-watched episode on the channel. Jack climbs aboard a real ambulance, meets the crew and shows exactly what every button, light and siren does, so the scary stuff becomes the cool stuff.</p><p class="mo">Jack shows kids what every button, light and siren does.</p>
     <p><b>11M views · 28 minutes</b></p>
     <a class="btn b1" href="https://www.youtube.com/watch?v=lX8qMv1VUfk" target="_blank" rel="noopener">Watch on YouTube</a>
    </div>
@@ -809,7 +902,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
 <section id="watch" class="band">
  <div class="wrap">
   <div class="head">
-   <div><div class="kick">The episode explorer</div><h2>Pick tonight’s field trip</h2><p class="lede">Filter by what your kid is obsessed with this week, then sort by most loved, newest, or how much time you have before bath.</p></div>
+   <div><div class="kick">The episode explorer</div><h2>Pick tonight’s field trip</h2><p class="lede dt">Filter by what your kid is obsessed with this week, then sort by most loved, newest, or how much time you have before bath.</p><p class="lede mo">Pick a topic, a length, or let Jack surprise you.</p></div>
    <div class="sitwrap"><img class="sitjack" src="r/jk-sit.webp" alt=""><button class="btn b3" id="surprise">Surprise me</button></div>
   </div>
   <div class="chips" id="chips" role="toolbar" aria-label="Topics"></div>
@@ -859,8 +952,8 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
    <div>
     <div class="kick">For moms, dads, grandparents and teachers</div>
     <h2>Screen time you can actually feel good about</h2>
-    <p class="lede">Cowboy Jack is John Havard, a Texas dad who started filming field trips because he wanted homegrown educational videos for his own little cowboy and cowgirl. His wife Andrea shoots and edits. Every episode is a real place, real people and real answers to “how does that work?”</p>
-    <a class="btn b1" href="https://www.youtube.com/watch?v=3GZGWBFGQWA" target="_blank" rel="noopener">Watch the 3-minute parent intro</a>
+    <p class="lede dt">Cowboy Jack is John Havard, a Texas dad who started filming field trips because he wanted homegrown educational videos for his own little cowboy and cowgirl. His wife Andrea shoots and edits. Every episode is a real place, real people and real answers to “how does that work?”</p><p class="lede mo">Made by John Havard, a Texas dad, and filmed by his wife Andrea. Real places, real people, real answers.</p>
+    <a class="btn b1" href="https://www.youtube.com/watch?v=3GZGWBFGQWA" target="_blank" rel="noopener"><span class="dt">Watch the 3-minute parent intro</span><span class="mo">Watch the 3-min parent intro</span></a>
    </div>
    <div class="famcard rv" aria-hidden="true"><span class="famtag">Made by a real Texas family</span><div class="fam"><img class="famseq" id="famseq" src="r/fam/f16.webp" alt=""></div></div>
   </div>
@@ -876,7 +969,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
   <div class="kfkt">
    <div class="kfkk">Proud member <span class="mock">Proposed network</span></div>
    <h3>Part of the Kontent for Kids network</h3>
-   <p>Kontent for Kids is a network of YouTube creators who have made the same promise Jack has: real places, real learning, and nothing made just to grab clicks. Every member channel signs the pledge and earns this badge, so parents can spot a channel they can trust at a glance.</p>
+   <p class="dt">Kontent for Kids is a network of YouTube creators who have made the same promise Jack has: real places, real learning, and nothing made just to grab clicks. Every member channel signs the pledge and earns this badge, so parents can spot a channel they can trust at a glance.</p><p class="mo">Creators who pledge real learning and nothing made just to grab clicks.</p>
   </div>
   <ul class="kfkp"><li>Real learning in every video</li><li>No shock thumbnails or shouting</li><li>No toy-ad overload</li></ul>
  </div>
@@ -886,7 +979,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  <div class="wrap">
   <span class="mock">Concept store · mockup merch and prices</span>
   <h2>The Field Trip Outfitters</h2>
-  <p class="lede">Gear for little explorers, designed to be worn on the next real-life adventure. Every order helps keep new episodes coming.</p>
+  <p class="lede dt">Gear for little explorers, designed to be worn on the next real-life adventure. Every order helps keep new episodes coming.</p><p class="lede mo">Gear for little explorers. Swipe to browse.</p>
   <div id="prods"></div>
  </div>
 </section>
@@ -895,7 +988,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  <div class="wrap">
   <div class="kick">Free for families and classrooms</div>
   <h2>Keep the adventure going off-screen</h2>
-  <p class="lede">Printables that turn every episode into car-ride games, coloring time and great dinner-table questions.</p>
+  <p class="lede dt">Printables that turn every episode into car-ride games, coloring time and great dinner-table questions.</p><p class="lede mo">Car-ride games, coloring pages and dinner-table questions.</p>
   <div class="grid" style="margin-top:30px">
    <div class="bingo rv">
     <header><h3>Truck spotting bingo</h3><button class="btn b2" id="shuf" style="min-height:44px;font-size:16px">New card</button></header>
@@ -912,7 +1005,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
   <div>
    <span class="mock" style="background:#16203A">Concept · coming soon</span>
    <h2>The Cowboy Jack app</h2>
-   <p class="lede">Every field trip in your pocket, plus games and crafts that keep little hands busy long after the episode ends. Built for kids 2 to 7, with grown-ups in charge.</p>
+   <p class="lede dt">Every field trip in your pocket, plus games and crafts that keep little hands busy long after the episode ends. Built for kids 2 to 7, with grown-ups in charge.</p><p class="lede mo">Every field trip in your pocket, plus games and crafts. Ages 2 to 7.</p>
    <div class="feat" id="feat"></div>
    <div class="stores"><span class="store"><small>Coming soon to</small>iPhone and iPad</span><span class="store"><small>Coming soon to</small>Android</span><a class="btn b1" href="#club">Get early access</a></div>
    <div class="safe"><span>No ads to kids</span><span>Parent lock on settings</span><span>Works offline</span></div>
@@ -932,12 +1025,12 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
   <img class="thinkjack" src="r/jk-think.webp" alt="">
   <div class="kick" style="color:var(--sun)">Brand partnerships</div>
   <h2>Bring your brand on a field trip</h2>
-  <p class="lede">Families already trust Jack to show them how the world works. Partner episodes put your farm, attraction, product or cause in front of parents and kids in a way that feels like a visit, not an ad.</p>
+  <p class="lede dt">Families already trust Jack to show them how the world works. Partner episodes put your farm, attraction, product or cause in front of parents and kids in a way that feels like a visit, not an ad.</p><p class="lede mo">Put your farm, attraction or product in front of families, in a way that feels like a visit, not an ad.</p>
   <div class="fmt" id="fmt"></div>
   <div class="case">
    <div>
     <h3>Case study: the NC Sweetpotato series</h3>
-    <p>A multi-episode run with North Carolina sweetpotato partners: farms, scientists, sorting machines and a cooking day with JoCo Grows.</p>
+    <p class="dt">A multi-episode run with North Carolina sweetpotato partners: farms, scientists, sorting machines and a cooking day with JoCo Grows.</p>
     <div class="big" id="casetot"></div>
     <div style="opacity:.92">views across these four episodes so far (YouTube, Dec 2026)</div>
     <div class="bars" id="bars"></div>
@@ -957,7 +1050,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
 
 <section id="tour" class="band" aria-labelledby="tourh">
  <div class="wrap">
-  <div class="head"><div><div class="kick">Cowboy Jack Live</div><h2 id="tourh">The Big Field Trip Tour</h2><p>Jack brings the field trip to the biggest stages in America: trucks, music, a giant sing-along and a meet-and-greet for every little explorer.</p></div><span class="mock">Concept tour, sample dates</span></div>
+  <div class="head"><div><div class="kick">Cowboy Jack Live</div><h2 id="tourh">The Big Field Trip Tour</h2><p class="dt">Jack brings the field trip to the biggest stages in America: trucks, music, a giant sing-along and a meet-and-greet for every little explorer.</p><p class="mo">Trucks, music and a giant sing-along at big stadiums.</p></div><span class="mock">Concept tour, sample dates</span></div>
   <div class="tgrid">
    <div class="tmap">
     <span class="ttag">2027 stops</span>
