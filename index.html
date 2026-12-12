@@ -663,7 +663,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
 .tvlist button:hover,.tvlist button:focus-visible{background:#ffffff14}
 .tvlist img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
 .tvlist small{display:block;color:#9FB0D6;font-weight:600;font-size:12px;margin-top:2px}
-.tvx{position:absolute;right:16px;top:16px;z-index:3;width:48px;height:48px;border-radius:50%;border:3px solid #16203A;background:var(--sun);color:#16203A;font-size:28px;line-height:1;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 0 #C8901A}
+.tvx{position:fixed;right:16px;top:16px;z-index:4;width:48px;height:48px;border-radius:50%;border:3px solid #16203A;background:var(--sun);color:#16203A;font-size:28px;line-height:1;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 0 #C8901A}
 @media(max-width:900px){
  .tvwrap{flex-direction:column;justify-content:flex-start;padding:64px 0 24px;gap:6px}
  .tvbox{width:min(96vw,70vh)}
@@ -675,6 +675,18 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  .tvnext img{height:100%}
  .tvx{right:12px;top:10px}
 }
+.tvstatic{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;background:#222}
+.tvstatic.on{opacity:1}
+.tvstatic canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;filter:contrast(1.3)}
+.tvstatic::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,#0000 0 2px,#0006 2px 4px)}
+.tvstatic::after{content:"";position:absolute;left:0;right:0;height:22%;z-index:1;background:linear-gradient(#fff0,#fff3,#fff0);animation:tvroll .5s linear infinite}
+@keyframes tvroll{from{top:-25%}to{top:100%}}
+.tvosd{position:absolute;right:9%;top:9%;z-index:2;font:700 clamp(16px,2.6vw,34px)/1 ui-monospace,Menlo,Consolas,monospace;color:#7CFF6B;text-shadow:0 0 6px #7CFF6B,2px 2px 0 #000;letter-spacing:.06em}
+.tvhand{position:fixed;left:0;bottom:0;z-index:5;width:clamp(240px,34vw,560px);pointer-events:none;transform:translate(-30%,105%) rotate(8deg);transition:transform .38s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 20px 30px #0008)}
+.tvhand.up{transform:translate(0,8%) rotate(-4deg)}
+.tvhand.press{transform:translate(1%,10%) rotate(-5deg) scale(.98);transition-duration:.12s}
+@media(max-width:900px){.tvhand{width:min(62vw,320px)}}
+@media(prefers-reduced-motion:reduce){.tvhand{display:none}.tvstatic::after{animation:none}}
 /* phone polish */
 @media(max-width:600px){#intro .ijack{left:30%;width:112%;bottom:-112%}}
 @media(max-width:600px){
@@ -1157,7 +1169,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  <div id="lines"></div>
  <footer><div class="tot"><span>Subtotal</span><span id="sub">$0</span></div><button class="btn b1" id="chk" style="width:100%;justify-content:center">Checkout</button><div class="note" id="chkmsg">Concept store: checkout is not connected.</div></footer>
 </aside>
-<div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvwrap"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""></div><aside class="tvside" aria-label="Up next"><div class="tvsh"><h4>Up next</h4><label class="tvauto"><input type="checkbox" id="tvauto" checked> Autoplay</label></div><button class="tvnext" id="tvnext"></button><h5>More field trips</h5><div class="tvlist" id="tvlist"></div></aside><button class="tvx" id="tvx" aria-label="Close video">×</button></div></div>
+<div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvwrap"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvstatic" id="tvstatic"><canvas id="tvnoise" width="160" height="120"></canvas><span class="tvosd" id="tvosd">CH 03</span></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""></div><aside class="tvside" aria-label="Up next"><div class="tvsh"><h4>Up next</h4><label class="tvauto"><input type="checkbox" id="tvauto" checked> Autoplay</label></div><button class="tvnext" id="tvnext"></button><h5>More field trips</h5><div class="tvlist" id="tvlist"></div></aside><button class="tvx" id="tvx" aria-label="Close video">×</button></div><img class="tvhand" id="tvhand" src="r/remote-hand.webp" alt=""></div>
 <div class="mscrim" id="mscrim"></div><div id="mega" aria-label="Site menu"><div class="mtabs" id="mtabs"></div><div class="mg" id="mg"></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Episode details"><div class="box"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
 
@@ -1627,17 +1639,23 @@ if(paused)setPause(true);show(0);
  const plain=id=>{vid.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1${org?'&origin='+encodeURIComponent(org):''}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`};
  const buildQueue=id=>{const v=BY[id];const rest=POOL.filter(x=>x.id!==id);rest.sort((a,b)=>((v&&b.c===v.c)-(v&&a.c===v.c))||b.v-a.v);queue=rest};
  const side=()=>{const n=queue[0];if(!n){nx.style.display='none';return}nx.style.display='';
-  nx.innerHTML=`<i class="cd" id="tvcd"></i><img src="${cov(n.id)}" alt=""><span>${esc(n.t)}<small>${au.checked?'Plays next automatically':'Tap to play next'}</small></span>`;nx.onclick=()=>play(n.id);
+  nx.innerHTML=`<i class="cd" id="tvcd"></i><img src="${cov(n.id)}" alt=""><span>${esc(n.t)}<small>${au.checked?'Plays next automatically':'Tap to play next'}</small></span>`;nx.onclick=()=>zap(n.id);
   ls.innerHTML=queue.slice(1,13).map(v=>`<button data-id="${v.id}"><img src="${cov(v.id)}" alt="" loading="lazy"><span>${esc(v.t)}<small>${fv(v.v)} views</small></span></button>`).join('')};
  const stopCd=()=>{clearInterval(cdT);cdT=null;const c=document.getElementById('tvcd');if(c)c.style.width='0'};
- const countdown=()=>{if(!au.checked||!queue[0])return;let t=0;const c=document.getElementById('tvcd');stopCd();cdT=setInterval(()=>{t+=100;if(c)c.style.width=(t/5000*100)+'%';if(t>=5000){stopCd();play(queue[0].id)}},100)};
+ const countdown=()=>{if(!au.checked||!queue[0])return;let t=0;const c=document.getElementById('tvcd');stopCd();cdT=setInterval(()=>{t+=100;if(c)c.style.width=(t/5000*100)+'%';if(t>=5000){stopCd();zap(queue[0].id)}},100)};
+ const zap=(id)=>{const st=document.getElementById('tvstatic'),cv=document.getElementById('tvnoise'),cx=cv.getContext('2d'),hand=document.getElementById('tvhand'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const k=V.findIndex(v=>v.id===id);document.getElementById('tvosd').textContent='CH '+String((k<0?3:k+2)%100).padStart(2,'0');
+  let run=true;const img=cx.createImageData(160,120);const noise=()=>{if(!run)return;const d=img.data;for(let i=0;i<d.length;i+=4){const g=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=g;d[i+3]=255}cx.putImageData(img,0,0);requestAnimationFrame(noise)};
+  const go=()=>{st.classList.add('on');noise();setTimeout(()=>play(id),120);setTimeout(()=>{run=false;st.classList.remove('on')},rm?250:850)};
+  if(rm){go();return}
+  hand.classList.add('up');setTimeout(()=>{hand.classList.add('press');go()},380);setTimeout(()=>hand.classList.remove('press'),520);setTimeout(()=>hand.classList.remove('up'),1250)};
  const play=(id,title,href)=>{stopCd();cur=id;const v=BY[id];tt.textContent=title||(v&&v.t)||'Cowboy Jack';yl.href=href||('https://www.youtube.com/watch?v='+id);buildQueue(id);side();
   if(player&&player.loadVideoById){player.loadVideoById(id);return}
   vid.innerHTML='<div id="tvyt-p"></div>';
   api().then(()=>{player=new YT.Player('tvyt-p',{videoId:id,host:'https://www.youtube.com',playerVars:Object.assign({autoplay:1,rel:0,playsinline:1,modestbranding:1},org?{origin:org}:{}),events:{onStateChange:e=>{if(e.data===0)countdown();if(e.data===1)stopCd()}}})}).catch(()=>{player=null;plain(id)})};
  const open=(id,title,href)=>{last=document.activeElement;m.classList.add('on');document.documentElement.style.overflow='hidden';play(id,title,href);setTimeout(()=>document.getElementById('tvx').focus(),50)};
- const close=()=>{stopCd();m.classList.remove('on');document.documentElement.style.overflow='';try{player&&player.destroy&&player.destroy()}catch(e){}player=null;setTimeout(()=>{if(!m.classList.contains('on'))vid.innerHTML=''},300);last&&last.focus&&last.focus()};
- ls.onclick=e=>{const b=e.target.closest('button[data-id]');if(b)play(b.dataset.id)};
+ const close=()=>{stopCd();m.classList.remove('on');document.getElementById('tvhand').classList.remove('up','press');document.documentElement.style.overflow='';try{player&&player.destroy&&player.destroy()}catch(e){}player=null;setTimeout(()=>{if(!m.classList.contains('on'))vid.innerHTML=''},300);last&&last.focus&&last.focus()};
+ ls.onclick=e=>{const b=e.target.closest('button[data-id]');if(b)zap(b.dataset.id)};
  au.onchange=()=>{if(!au.checked)stopCd();side()};
  document.addEventListener('click',e=>{const a=e.target.closest('a[href*="youtube.com/watch?v="]');if(!a||a.id==='tvyt'||e.metaKey||e.ctrlKey||e.shiftKey)return;
   const id=new URL(a.href).searchParams.get('v');if(!id)return;e.preventDefault();
