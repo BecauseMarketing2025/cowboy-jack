@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer}
 .demo{display:inline-block;background:var(--sun);color:#16203A;font-weight:800;font-size:12px;border-radius:999px;padding:2px 10px;letter-spacing:.02em}
 
 /* login */
-#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,#8FD3F5 0,#2F9BEA 60%,#1E6FB8 100%)}
+#login{min-height:100vh;display:grid;place-items:center;align-content:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,#8FD3F5 0,#2F9BEA 60%,#1E6FB8 100%)}
 .lbox{width:100%;max-width:400px;background:#fff;border-radius:28px;padding:28px 26px 24px;box-shadow:0 24px 60px #0B3F7088;text-align:center}
 .lbox img{width:150px;height:auto;margin:-8px auto 6px;display:block}
 .lbox h1{font-size:26px;margin-bottom:4px}
@@ -39,7 +39,10 @@ button{font:inherit;cursor:pointer}
 .hint{margin-top:14px;background:#FFF6DC;border:2px dashed #E8B53A;border-radius:14px;padding:10px 12px;font-size:13px;text-align:left}
 .hint code{font-weight:800}
 .lerr{color:var(--crit);font-weight:700;font-size:14px;min-height:20px}
-.back{display:inline-block;margin-top:14px;color:#fff;font-weight:700}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 18px;border-radius:999px;background:#ffffff26;border:2px solid #ffffff88;color:#fff;font-weight:800;text-decoration:none}
+.back:hover{background:#ffffff40}
+.siteb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:14px;text-decoration:none;box-shadow:inset 0 0 0 2px var(--line);white-space:nowrap}
+.siteb:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 
 /* app shell */
 #app{display:none;min-height:100vh;grid-template-columns:240px minmax(0,1fr)}
@@ -151,7 +154,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </form>
   <div class="hint"><b>Demo login</b> (concept only, not secure):<br>Email <code>demo@cowboyjack.show</code><br>Password <code>yeehaw2027</code></div>
  </div>
- <a class="back" href="index.html">← Back to the site</a>
+ <a class="back" href="index.html">← Back to the Cowboy Jack website</a>
 </section>
 
 <div id="app">
@@ -167,6 +170,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="foot">Signed in as demo<br><a href="#" id="out">Sign out</a> · <a href="index.html">View site</a></div>
  </aside>
  <main>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><a class="siteb" href="index.html">← Back to website</a><a class="siteb" href="#" id="out2">Sign out</a></div>
   <div class="banner"><b>Demo data.</b> YouTube subscribers and lifetime views are real public figures (Dec 2026). Everything else is made-up sample data to show what the dashboard would track.</div>
 
   <!-- OVERVIEW -->
@@ -239,7 +243,7 @@ $('#lf').onsubmit=e=>{e.preventDefault();
  const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value;
  if(u==='demo@cowboyjack.show'&&p==='yeehaw2027'){sessionStorage.setItem(KEY,'1');show()}
  else $('#lerr').textContent='That email and password don’t match the demo login below.'};
-$('#out').onclick=e=>{e.preventDefault();sessionStorage.removeItem(KEY);location.reload()};
+$('#out').onclick=e=>{e.preventDefault();sessionStorage.removeItem(KEY);location.reload()};$('#out2').onclick=$('#out').onclick;
 
 /* ---- nav ---- */
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
