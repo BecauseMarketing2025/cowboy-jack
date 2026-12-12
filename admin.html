@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cowboy Jack HQ · Admin (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#F3F6FB;--surface:#fff;--ink:#16203A;--soft:#5B6683;--line:#E3E8F2;
+ --sky:#2F9BEA;--sun:#FFC53D;--barn:#E5412D;
+ --fd:Fredoka,system-ui,sans-serif;
+ --series-1:#2F7FD8;--series-2:#E5412D;--series-3:#E8A317;--series-4:#2E9E5B;
+ --good:#1F8A4C;--warn:#B7791F;--crit:#C53030;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:var(--fd);margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--barn);color:#fff;font-family:var(--fd);font-weight:600;font-size:16px;box-shadow:0 4px 0 #A82D1E;text-decoration:none}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.demo{display:inline-block;background:var(--sun);color:#16203A;font-weight:800;font-size:12px;border-radius:999px;padding:2px 10px;letter-spacing:.02em}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,#8FD3F5 0,#2F9BEA 60%,#1E6FB8 100%)}
+.lbox{width:100%;max-width:400px;background:#fff;border-radius:28px;padding:28px 26px 24px;box-shadow:0 24px 60px #0B3F7088;text-align:center}
+.lbox img{width:150px;height:auto;margin:-8px auto 6px;display:block}
+.lbox h1{font-size:26px;margin-bottom:4px}
+.lbox p{color:var(--soft);margin:0 0 16px}
+.lbox form{display:grid;gap:10px;text-align:left}
+.lbox label{font-weight:700;font-size:14px;display:grid;gap:4px}
+.lbox input{min-height:46px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font:inherit}
+.lbox input:focus{outline:3px solid var(--sun);border-color:var(--sun)}
+.lbox .btn{width:100%;margin-top:6px}
+.hint{margin-top:14px;background:#FFF6DC;border:2px dashed #E8B53A;border-radius:14px;padding:10px 12px;font-size:13px;text-align:left}
+.hint code{font-weight:800}
+.lerr{color:var(--crit);font-weight:700;font-size:14px;min-height:20px}
+.back{display:inline-block;margin-top:14px;color:#fff;font-weight:700}
+
+/* app shell */
+#app{display:none;min-height:100vh;grid-template-columns:240px minmax(0,1fr)}
+#app.on{display:grid}
+aside.side{background:var(--ink);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+aside.side img{width:120px;margin:0 6px 14px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:#C9D4F0;font-family:var(--fd);font-weight:600;font-size:16px;text-align:left}
+.nav button[aria-selected=true]{background:#ffffff18;color:#fff;box-shadow:inset 3px 0 0 var(--sun)}
+.nav button:hover{background:#ffffff10}
+.side .foot{margin-top:auto;font-size:13px;color:#9FB0D6;padding:0 8px}
+.side .foot a{color:#fff}
+main{padding:22px clamp(16px,3vw,36px) 48px;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.top h2{font-size:28px}
+.top .sub{color:var(--soft);font-size:14px}
+.top .r{display:flex;gap:10px;align-items:center}
+.seg{display:inline-flex;background:#fff;border-radius:999px;padding:4px;box-shadow:inset 0 0 0 2px var(--line)}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:36px;padding:0 14px;font-weight:800;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.banner{background:#FFF6DC;border:2px solid #F1D27A;border-radius:14px;padding:8px 14px;font-size:14px;margin-bottom:18px}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));margin-bottom:16px}
+.card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:0 2px 0 var(--line),0 8px 24px #16203A0D;min-width:0}
+.card h3{font-size:18px;margin-bottom:2px}
+.card .cap{color:var(--soft);font-size:13px;margin:0 0 12px}
+.kpi .l{color:var(--soft);font-weight:700;font-size:13px}
+.kpi .v{font-family:var(--fd);font-weight:700;font-size:30px;line-height:1.1;margin:4px 0 2px}
+.kpi .d{font-size:13px;font-weight:800}
+.up{color:var(--good)}.dn{color:var(--crit)}
+.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.half{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* charts */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .grid line{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--soft);font-size:12px;font-family:Nunito,system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;font-size:13px;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.4;min-width:150px;opacity:0;transform:translate(-50%,0);transition:opacity .12s;z-index:5;white-space:nowrap}
+.tip b{font-family:var(--fd);font-weight:600}
+.tip .row{display:flex;justify-content:space-between;gap:14px}
+.tip i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:6px}
+details.tbl{margin-top:10px;font-size:13px}
+details.tbl summary{cursor:pointer;font-weight:800;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:800;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tscroll{overflow-x:auto;margin:0 -4px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-new{background:#E4F0FD;color:#1D5FA8}
+.p-talk{background:#FFF1D6;color:#8A5A00}
+.p-sent{background:#EEE8FD;color:#5B3FBF}
+.p-won{background:#DFF5E7;color:#1F7A45}
+.p-lost{background:#F1F3F7;color:#5B6683}
+.plat{display:flex;align-items:center;gap:10px;font-weight:800}
+.plat i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-family:var(--fd)}
+.spark{width:90px;height:26px}
+.hbar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;align-items:center;gap:10px;margin:8px 0;font-size:14px;position:relative}
+.hbar .t{height:14px;background:#EEF2F8;border-radius:4px;overflow:hidden}
+.hbar .f{height:100%;background:var(--series-1);border-radius:0 4px 4px 0}
+.hbar b{text-align:right;font-variant-numeric:tabular-nums}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.funnel div{border-radius:14px;padding:12px;background:#F6F8FC}
+.funnel b{display:block;font-family:var(--fd);font-size:24px}
+.funnel span{font-size:12px;color:var(--soft);font-weight:700}
+.note{color:var(--soft);font-size:12px;margin-top:22px}
+
+@media(max-width:900px){
+ #app.on{grid-template-columns:minmax(0,1fr)}
+ aside.side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:center;padding:8px 10px;gap:8px;overflow-x:auto;scrollbar-width:none}
+ aside.side::-webkit-scrollbar{display:none}
+ aside.side img{width:56px;margin:0}
+ .nav{display:flex;gap:4px}
+ .nav button{width:auto;white-space:nowrap;min-height:40px;padding:0 12px;font-size:14px}
+ .nav button[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--sun)}
+ .side .foot{display:none}
+ .two,.half{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ main{padding:16px 12px 40px}
+ .top h2{font-size:24px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .kpi{padding:14px}
+ .kpi .v{font-size:24px}
+ .hbar{grid-template-columns:110px minmax(0,1fr) 54px;font-size:13px}
+ .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hide-sm{display:none}
+ td,th{padding:8px 6px}
+}
+</style>
+</head>
+<body>
+
+<section id="login" aria-label="Sign in">
+ <div class="lbox">
+  <img src="r/logo.webp" alt="Cowboy Jack">
+  <h1>Cowboy Jack HQ</h1>
+  <p>Team dashboard <span class="demo">DEMO</span></p>
+  <form id="lf" autocomplete="off">
+   <label>Email<input id="lu" type="email" required autocomplete="off"></label>
+   <label>Password<input id="lp" type="password" required autocomplete="off"></label>
+   <div class="lerr" id="lerr" aria-live="polite"></div>
+   <button class="btn" type="submit">Sign in</button>
+  </form>
+  <div class="hint"><b>Demo login</b> (concept only, not secure):<br>Email <code>demo@cowboyjack.show</code><br>Password <code>yeehaw2027</code></div>
+ </div>
+ <a class="back" href="index.html">← Back to the site</a>
+</section>
+
+<div id="app">
+ <aside class="side">
+  <img src="r/logo-sm.webp" alt="Cowboy Jack" onerror="this.src='r/logo.webp'">
+  <nav class="nav" role="tablist" aria-label="Dashboard sections" id="nav">
+   <button role="tab" aria-selected="true" data-p="ov">Overview</button>
+   <button role="tab" data-p="pl">Platforms</button>
+   <button role="tab" data-p="mr">Merch</button>
+   <button role="tab" data-p="pt">Partnerships</button>
+   <button role="tab" data-p="ev">Events</button>
+  </nav>
+  <div class="foot">Signed in as demo<br><a href="#" id="out">Sign out</a> · <a href="index.html">View site</a></div>
+ </aside>
+ <main>
+  <div class="banner"><b>Demo data.</b> YouTube subscribers and lifetime views are real public figures (Dec 2026). Everything else is made-up sample data to show what the dashboard would track.</div>
+
+  <!-- OVERVIEW -->
+  <section class="panel on" id="ov">
+   <div class="top"><div><h2>Howdy, partner</h2><div class="sub">All platforms, all revenue, one place</div></div>
+    <div class="r"><div class="seg" id="rng"><button aria-pressed="false" data-n="6">6 mo</button><button aria-pressed="true" data-n="12">12 mo</button></div></div></div>
+   <div class="grid kpis" id="kpis"></div>
+   <div class="grid two">
+    <div class="card"><h3>Money earned</h3><p class="cap">Monthly revenue by source, USD</p>
+     <div class="legend" id="revleg"></div>
+     <div class="chart" id="rev"></div>
+     <details class="tbl"><summary>View as table</summary><div class="tscroll"><table id="revtbl"></table></div></details>
+    </div>
+    <div class="card"><h3>Partnership payout</h3><p class="cap">Last 12 months, per the deal: baseline, costs, then 50/50</p>
+     <table id="pay"></table>
+    </div>
+   </div>
+   <div class="grid half" style="margin-top:16px">
+    <div class="card"><h3>New requests</h3><p class="cap">Waiting on a reply</p><table id="inbox"></table></div>
+    <div class="card"><h3>Audience by platform</h3><p class="cap">Followers today</p><div id="aud"></div></div>
+   </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section class="panel" id="pl">
+   <div class="top"><div><h2>Platforms</h2><div class="sub">Followers, views and watch time across every channel</div></div></div>
+   <div class="card"><div class="tscroll"><table id="plt"></table></div></div>
+   <div class="card" style="margin-top:16px"><h3>YouTube views per month</h3><p class="cap">Millions of views, all videos</p><div class="chart" id="ytv"></div></div>
+  </section>
+
+  <!-- MERCH -->
+  <section class="panel" id="mr">
+   <div class="top"><div><h2>Merch store</h2><div class="sub">Field Trip Outfitters · last 30 days</div></div></div>
+   <div class="grid kpis" id="mk"></div>
+   <div class="grid two">
+    <div class="card"><h3>Top sellers</h3><p class="cap">Units sold, last 30 days</p><div id="top"></div></div>
+    <div class="card"><h3>Recent orders</h3><p class="cap">Newest first</p><div class="tscroll"><table id="ord"></table></div></div>
+   </div>
+  </section>
+
+  <!-- PARTNERSHIPS -->
+  <section class="panel" id="pt">
+   <div class="top"><div><h2>Brand partnerships</h2><div class="sub">Inquiries from the partner form and outreach</div></div></div>
+   <div class="card" style="margin-bottom:16px"><h3>Pipeline</h3><p class="cap">Deals by stage, with estimated value</p><div class="funnel" id="fun"></div></div>
+   <div class="card"><div class="tscroll"><table id="ptt"></table></div></div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="panel" id="ev">
+   <div class="top"><div><h2>Events and tour</h2><div class="sub">Live tour sales and "Bring Jack to my town" requests</div></div></div>
+   <div class="card" style="margin-bottom:16px"><h3>Big Field Trip Tour 2027</h3><p class="cap">Tickets sold vs. capacity (sample dates)</p><div id="tix"></div></div>
+   <div class="card"><h3>Appearance requests</h3><p class="cap">From the "Request a stop" form</p><div class="tscroll"><table id="evt"></table></div></div>
+  </section>
+  <p class="note">Concept dashboard by Because Marketing. Sign-in is a front-end demo with a shared sample password; a real version would use proper accounts and connect to YouTube, Shopify and the other platforms' reporting.</p>
+ </main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e8?0:1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(n>=1e5?0:1).replace(/\.0$/,'')+'K':String(n);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---- login (demo only) ---- */
+const KEY='cj-admin-demo';
+const show=()=>{$('#login').style.display='none';$('#app').classList.add('on');draw()};
+if(sessionStorage.getItem(KEY)==='1')show();
+$('#lf').onsubmit=e=>{e.preventDefault();
+ const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value;
+ if(u==='demo@cowboyjack.show'&&p==='yeehaw2027'){sessionStorage.setItem(KEY,'1');show()}
+ else $('#lerr').textContent='That email and password don’t match the demo login below.'};
+$('#out').onclick=e=>{e.preventDefault();sessionStorage.removeItem(KEY);location.reload()};
+
+/* ---- nav ---- */
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));scrollTo(0,0);if(b.dataset.p==='pl')ytChart()};
+
+/* ---- sample data ---- */
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const S=[ // revenue sources, fixed color order
+ {k:'yt',n:'YouTube ads',c:'var(--series-1)',v:[1820,1690,1910,1760,1840,1980,2050,1930,2010,2140,2260,2480]},
+ {k:'bd',n:'Brand deals',c:'var(--series-2)',v:[0,0,2500,0,0,4000,0,3000,0,0,6000,3500]},
+ {k:'mc',n:'Merch',c:'var(--series-3)',v:[0,0,0,0,0,0,0,0,480,1260,2140,3380]},
+ {k:'st',n:'Streaming & licensing',c:'var(--series-4)',v:[420,450,430,510,540,560,610,590,640,700,720,780]}];
+let N=12;addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{if($('#app').classList.contains('on'))draw()},200)});
+
+/* ---- stacked bar chart ---- */
+function revChart(){
+ const el=$('#rev'),off=12-N,W=Math.max(320,el.clientWidth||640),H=W<500?240:260,pl=44,pr=8,pt=10,pb=28;
+ const tot=i=>S.reduce((a,s)=>a+s.v[i],0);
+ const max=Math.ceil(Math.max(...M.map((_,i)=>tot(i)))/2000)*2000;
+ const iw=(W-pl-pr)/N,bw=Math.min(36,iw*.62),y=v=>pt+(H-pt-pb)*(1-v/max);
+ let g='<g class="grid">';for(let t=0;t<=max;t+=2000){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t?'$'+t/1000+'K':'$0'}</text>`}g+='</g>';
+ let b='';
+ for(let j=0;j<N;j++){const i=off+j,x=pl+iw*j+(iw-bw)/2;let acc=0;const segs=S.filter(s=>s.v[i]>0);
+  segs.forEach((s,si)=>{const y0=y(acc),y1=y(acc+s.v[i]);acc+=s.v[i];const top=si===segs.length-1;const h=Math.max(0,y0-y1-(si?2:0));
+   b+=top?`<path d="M${x},${y0-(si?2:0)}V${y0-(si?2:0)-h+4}q0,-4 4,-4h${bw-8}q4,0 4,4V${y0-(si?2:0)}z" fill="${s.c}"/>`:`<rect x="${x}" y="${y0-(si?2:0)-h}" width="${bw}" height="${h}" fill="${s.c}"/>`});
+  b+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${M[i]}</text>`;
+  b+=`<rect class="hit" data-i="${i}" x="${pl+iw*j}" y="${pt}" width="${iw}" height="${H-pt-pb}" fill="transparent"/>`}
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stacked bar chart of monthly revenue by source">${g}${b}</svg><div class="tip" id="rtip"></div>`;
+ const tip=$('#rtip');
+ el.querySelectorAll('.hit').forEach(h=>{const on=()=>{const i=+h.dataset.i,r=h.getBoundingClientRect(),c=el.getBoundingClientRect();
+  tip.innerHTML=`<b>${M[i]} 2026</b>`+S.slice().reverse().map(s=>`<div class="row"><span><i style="background:${s.c}"></i>${s.n}</span><span>${usd(s.v[i])}</span></div>`).join('')+`<div class="row" style="border-top:1px solid #ffffff33;margin-top:4px;padding-top:4px"><span>Total</span><b>${usd(tot(i))}</b></div>`;
+  tip.style.opacity=1;const hw=tip.offsetWidth/2+4;let lx=r.left-c.left+r.width/2;lx=Math.max(hw,Math.min(c.width-hw,lx));tip.style.left=lx+"px";tip.style.top="6px";tip.style.opacity=1;h.setAttribute('fill','#16203A0A')};
+  h.addEventListener('pointerenter',on);h.addEventListener('click',on);h.addEventListener('pointerleave',()=>{tip.style.opacity=0;h.setAttribute('fill','transparent')})});
+ $('#revleg').innerHTML=S.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('');
+ $('#revtbl').innerHTML=`<tr><th>Month</th>${S.map(s=>`<th class="n">${s.n}</th>`).join('')}<th class="n">Total</th></tr>`+M.slice(off).map((m,j)=>{const i=off+j;return `<tr><td>${m}</td>${S.map(s=>`<td class="n">${usd(s.v[i])}</td>`).join('')}<td class="n"><b>${usd(tot(i))}</b></td></tr>`}).join('');
+ return {tot,off}}
+
+function draw(){
+ const {tot,off}=revChart();
+ const sum=a=>a.reduce((x,y)=>x+y,0),rng=[...Array(N).keys()].map(j=>off+j),total=sum(rng.map(tot));
+ const prev=N===12?null:sum([...Array(6).keys()].map(tot));
+ $('#kpis').innerHTML=[
+  ['Revenue, last '+N+' mo',usd(total),prev?`<span class="up">▲ ${Math.round((total/prev-1)*100)}% vs prior 6 mo</span>`:'<span class="up">▲ 41% vs 2025</span>'],
+  ['YouTube subscribers','239K','<span class="up">▲ 2.1K this month</span>'],
+  ['Lifetime YouTube views','320M+','<span class="up">▲ 2.4M this month</span>'],
+  ['Merch revenue, Dec',usd(3380),'<span class="up">▲ 58% vs Nov</span>'],
+  ['Open partner inquiries','7','<span>3 new this week</span>'],
+  ['Event requests','9','<span>4 waiting on reply</span>']
+ ].map(([l,v,d])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+ const y12=sum(M.map((_,i)=>tot(i))),costs=4200,base=24000,after=Math.max(0,y12-base-costs);
+ $('#pay').innerHTML=[['Gross revenue',usd(y12)],['John’s baseline (12 × $2,000)','−'+usd(base)],['Approved hard costs repaid','−'+usd(costs)],['Growth to split',usd(after)],['John’s 50%',usd(after/2)],['Because Marketing 50%',usd(after/2)],['<b>John’s total</b>','<b>'+usd(base+after/2)+'</b>']].map(([a,b])=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+}
+document.getElementById('rng').onclick=e=>{const b=e.target.closest('button');if(!b)return;N=+b.dataset.n;document.querySelectorAll('#rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+
+/* ---- platforms ---- */
+const PL=[
+ ['YouTube','#E5412D','YT',239000,'2.4M','61K hrs',[1.9,2.0,2.1,1.8,2.2,2.3,2.1,2.2,2.4,2.3,2.5,2.4],'Real subs (Dec 2026)'],
+ ['Facebook','#2F7FD8','FB',41200,'380K','—',[2,2.1,2.4,2.2,2.6,2.9,3,3.1,3.3,3.6,3.5,3.8],''],
+ ['TikTok','#16203A','TT',18400,'910K','—',[1,1.4,1.2,2,2.6,2.2,3.1,3.4,3.2,4.1,4.6,5],''],
+ ['Instagram','#C13584','IG',12700,'214K','—',[1,1.2,1.3,1.4,1.6,1.8,1.7,2,2.2,2.3,2.6,2.8],''],
+ ['Prime Video','#1F6FB2','PV',null,'—','8.2K hrs',[3,3.1,3.3,3.2,3.5,3.6,3.8,3.9,4,4.2,4.4,4.6],''],
+ ['Tubi / Pluto','#6A4CE2','TP',null,'—','12.6K hrs',[2,2.3,2.6,2.9,3.1,3.4,3.6,3.8,4.1,4.3,4.4,4.8],''],
+ ['Apple TV / Hoopla / Yippee','#2E9E5B','AH',null,'—','3.1K hrs',[1,1.1,1.2,1.2,1.3,1.4,1.5,1.5,1.6,1.7,1.7,1.8],''],
+ ['Saturday Club email','#E8A317','EM',3860,'48% open','—',[1,1.3,1.7,2,2.4,2.9,3.1,3.4,3.6,3.9,4.2,4.6],''],
+ ['App waitlist','#2F9BEA','AP',1240,'—','—',[0,0,0,0,0,0,0,1,2,3,4,5],'']];
+const sp=(a,c)=>{const mx=Math.max(...a),mn=Math.min(...a),w=90,h=26;const pts=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-3-(v-mn)/((mx-mn)||1)*(h-6)).toFixed(1)}`).join(' ');return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`};
+const ico=(n,c,a)=>`<span class="plat"><i style="background:${c}">${a}</i>${n}</span>`;
+$('#plt').innerHTML=`<tr><th>Platform</th><th class="n">Followers</th><th class="n">Views, 30 days</th><th class="n hide-sm">Watch time, 30 days</th><th class="hide-sm">12-mo trend</th></tr>`+PL.map(p=>`<tr><td>${ico(p[0],p[1],p[2])}${p[7]?`<div style="font-size:11px;color:var(--soft);margin-left:40px">${p[7]}</div>`:''}</td><td class="n">${p[3]?fmt(p[3]):'—'}</td><td class="n">${p[4]}</td><td class="n hide-sm">${p[5]}</td><td class="hide-sm">${sp(p[6],'#2F7FD8')}</td></tr>`).join('');
+$('#aud').innerHTML=PL.filter(p=>p[3]).map(p=>`<div class="hbar"><span>${esc(p[0])}</span><div class="t"><div class="f" style="width:${Math.max(1.5,p[3]/239000*100)}%"></div></div><b>${fmt(p[3])}</b></div>`).join('');
+// yt monthly views (single series line)
+function ytChart(){const v=[1.9,2.0,2.1,1.8,2.2,2.3,2.1,2.2,2.4,2.3,2.5,2.4],W=Math.max(320,$('#ytv').clientWidth||640),H=220,pl=40,pr=14,pt=12,pb=26,mx=3,x=i=>pl+i*(W-pl-pr)/11,y=d=>pt+(H-pt-pb)*(1-d/mx);
+ let g='<g class="grid">';for(let t=0;t<=mx;t++)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}M</text>`;g+='</g>';
+ const pts=v.map((d,i)=>`${x(i)},${y(d)}`).join(' ');
+ const el=$('#ytv');el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of monthly YouTube views">${g}<polyline points="${pts}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>${M.map((m,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`).join('')}<line id="yx" y1="${pt}" y2="${H-pb}" stroke="#16203A55" stroke-width="1" opacity="0"/><circle id="yd" r="5" fill="var(--series-1)" stroke="#fff" stroke-width="2" opacity="0"/><rect id="yh" x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent"/></svg><div class="tip" id="ytip"></div>`;
+ const svg=el.querySelector('svg'),tip=$('#ytip'),xl=$('#yx'),dt=$('#yd');
+ const mv=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(11,Math.round((sx-pl)/((W-pl-pr)/11))));
+  xl.setAttribute('x1',x(i));xl.setAttribute('x2',x(i));xl.setAttribute('opacity',1);dt.setAttribute('cx',x(i));dt.setAttribute('cy',y(v[i]));dt.setAttribute('opacity',1);
+  tip.innerHTML=`<b>${M[i]} 2026</b><div class="row"><span>Views</span><span>${v[i]}M</span></div>`;tip.style.opacity=1;const hw=tip.offsetWidth/2+4;tip.style.left=Math.max(hw,Math.min(r.width-hw,x(i)/W*r.width))+'px';tip.style.top=(y(v[i])/H*r.height+14)+"px";tip.style.opacity=1};
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;xl.setAttribute('opacity',0);dt.setAttribute('opacity',0)})}
+
+/* ---- merch ---- */
+$('#mk').innerHTML=[['Revenue, 30 days',usd(3380)],['Orders','142'],['Avg order',usd(23.8)],['Top seller','Trucker Cap']].map(([l,v])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+const TOP=[['Embroidered Trucker Cap',48],['Cowboy Jack Tee',41],['Plush Throw Blanket',22],['Adventure Backpack',19],['Thumbs-Up Mug',17],['Sticker Sheet',36],['Field Trip Notebook',14]].sort((a,b)=>b[1]-a[1]);
+$('#top').innerHTML=TOP.map(([n,u])=>`<div class="hbar"><span>${n}</span><div class="t"><div class="f" style="width:${u/TOP[0][1]*100}%"></div></div><b>${u}</b></div>`).join('');
+const ORD=[['#1142','Dec 12','Trucker Cap, Tee','$46','Paid'],['#1141','Dec 12','Plush Blanket','$44','Paid'],['#1140','Dec 11','Sticker Sheet ×3','$18','Shipped'],['#1139','Dec 11','Backpack','$38','Shipped'],['#1138','Dec 10','Mug, Pen','$21','Shipped'],['#1137','Dec 10','Tee ×2','$44','Delivered']];
+$('#ord').innerHTML=`<tr><th>Order</th><th class="hide-sm">Date</th><th>Items</th><th class="n">Total</th><th>Status</th></tr>`+ORD.map(o=>`<tr><td>${o[0]}</td><td class="hide-sm">${o[1]}</td><td>${o[2]}</td><td class="n">${o[3]}</td><td><span class="pill ${o[4]==='Paid'?'p-new':o[4]==='Shipped'?'p-talk':'p-won'}">${o[4]}</span></td></tr>`).join('');
+
+/* ---- partnerships ---- */
+const ST={new:['New','p-new'],talk:['In talks','p-talk'],sent:['Proposal sent','p-sent'],won:['Signed','p-won'],lost:['Passed','p-lost']};
+const PT=[['Gulf Coast Dairy Co-op','Sponsored field trip','Dec 11','new',6000],['Hill Country Science Museum','Location tour','Dec 10','new',4500],['Prairie Pedal Tractors','Product + Shorts','Dec 9','new',3000],['Bayou Aquarium','Location tour','Dec 4','talk',5000],['Lone Star Fire Academy','Series (3 episodes)','Nov 28','sent',12000],['Sunny Acres Orchards','Sponsored field trip','Nov 20','talk',6000],['Big Rig Toy Co.','Licensing / printables','Nov 14','sent',8000],['NC SweetPotato Commission','Series renewal','Oct 30','won',14000],['Space City Bakery','Sponsored field trip','Oct 2','lost',3500]];
+const stage=k=>PT.filter(p=>p[3]===k);
+$('#fun').innerHTML=[['new','New'],['talk','In talks'],['sent','Proposal sent'],['won','Signed']].map(([k,l])=>`<div><span>${l}</span><b>${stage(k).length}</b><span>${usd(stage(k).reduce((a,p)=>a+p[4],0))}</span></div>`).join('');
+const ptRow=p=>`<tr><td><b>${p[0]}</b><div style="font-size:12px;color:var(--soft)">${p[1]}</div></td><td class="hide-sm">${p[2]}</td><td class="n">${usd(p[4])}</td><td><span class="pill ${ST[p[3]][1]}">${ST[p[3]][0]}</span></td></tr>`;
+$('#ptt').innerHTML=`<tr><th>Company</th><th class="hide-sm">Received</th><th class="n">Est. value</th><th>Stage</th></tr>`+PT.map(ptRow).join('');
+
+/* ---- events ---- */
+const TX=[['NRG Stadium, Houston','Mar 13',18400,30000],['AT&T Stadium, Arlington','Apr 10',12100,30000],['SoFi Stadium, Los Angeles','May 22',6900,30000],['Hard Rock Stadium, Miami','Jun 19',3200,25000]];
+$('#tix').innerHTML=TX.map(([n,d,s,c])=>`<div class="hbar"><span>${n}<div style="font-size:12px;color:var(--soft)">${d} 2027</div></span><div class="t"><div class="f" style="width:${s/c*100}%"></div></div><b>${Math.round(s/c*100)}%</b></div>`).join('')+`<p class="cap" style="margin:8px 0 0">Bars show tickets sold as a share of capacity. ${TX.reduce((a,t)=>a+t[2],0).toLocaleString()} sold so far.</p>`;
+const EV=[['Cypress-Fairbanks ISD','School assembly','Katy, TX','Dec 11','new'],['Brazos County Fair','Fair stage, 2 shows','Bryan, TX','Dec 10','new'],['Children’s Museum of Tulsa','Meet and greet','Tulsa, OK','Dec 8','new'],['Montgomery Library','Story time','Montgomery, TX','Dec 6','new'],['Texas Truck Show','Main stage','San Antonio, TX','Dec 1','talk'],['Gulf Coast Children’s Hospital','Bedside visit','Galveston, TX','Nov 27','won'],['Rodeo Kids Day','Arena appearance','Fort Worth, TX','Nov 19','sent'],['Plano Parks & Rec','Summer series','Plano, TX','Nov 12','talk'],['Lake Conroe Fest','Fireworks night','Conroe, TX','Oct 30','lost']];
+const evRow=e=>`<tr><td><b>${e[0]}</b><div style="font-size:12px;color:var(--soft)">${e[1]} · ${e[2]}</div></td><td class="hide-sm">${e[3]}</td><td><span class="pill ${ST[e[4]][1]}">${ST[e[4]][0]}</span></td></tr>`;
+$('#evt').innerHTML=`<tr><th>Who</th><th class="hide-sm">Received</th><th>Status</th></tr>`+EV.map(evRow).join('');
+
+/* ---- overview inbox ---- */
+$('#inbox').innerHTML=[...PT.filter(p=>p[3]==='new').map(p=>[p[0],'Partnership',p[2]]),...EV.filter(e=>e[4]==='new').slice(0,3).map(e=>[e[0],'Event',e[3]])].map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="pill ${r[1]==='Event'?'p-sent':'p-new'}">${r[1]}</span></td><td class="n">${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
