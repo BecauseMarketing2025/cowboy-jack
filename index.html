@@ -326,12 +326,12 @@ nav .links button[aria-expanded=true]::after{transform:rotate(-135deg) translate
 /* platforms */
 #where{background:var(--barn);color:#fff;padding-block:40px;overflow:hidden}
 #where h3{text-align:center;margin-bottom:20px;font-size:24px}
-.marq{display:flex;align-items:center;gap:40px;width:max-content;animation:marq 28s linear infinite}
-.marq span{font-family:var(--fd);font-weight:700;font-size:clamp(26px,3.4vw,40px);white-space:nowrap;display:flex;align-items:center;gap:40px}
-.marq .slogo{width:auto;display:block}
-.marq span{min-height:60px}
-.marq span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--sun)}
-@keyframes marq{to{transform:translateX(-50%)}}
+.marq{display:flex;align-items:center;width:max-content}
+.mtrack{display:flex;align-items:center;gap:40px;padding-right:40px;flex:none;animation:marq 30s linear infinite;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.marq span{font-family:var(--fd);font-weight:700;font-size:clamp(26px,3.4vw,40px);white-space:nowrap;display:flex;align-items:center;gap:40px;min-height:60px;flex:none}
+.marq .slogo{display:block;flex:none}
+.marq span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--sun);flex:none}
+@keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
 
 
 
@@ -761,6 +761,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  .phone{width:min(270px,70vw)}
  .inq label{margin-bottom:4px}
  .phone .scrn header{font-size:17px;white-space:nowrap}
+ .mtrack,.marq span{gap:28px}.mtrack{padding-right:28px;animation-duration:20s}
  #hero .s3{display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:18px 10px 84px;background:radial-gradient(120% 80% at 50% 0%,#8FD3F5 0,#2F9BEA 70%)}
  .s3 .mbg{position:relative;inset:auto;height:auto;aspect-ratio:1863/971;object-fit:cover;object-position:50% 50%;border-radius:32px;width:100%;max-width:none;align-self:center;transform:rotate(-2.5deg) scale(1.0);border:5px solid #fff;box-shadow:0 14px 30px #0B4F8A55;flex:none}
  .s3 .mcard{margin:24px 4px 0;transform:rotate(1deg);min-height:218px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;align-self:stretch;max-width:none}
@@ -1308,8 +1309,8 @@ document.getElementById('surprise').onclick=()=>{const r=list();const AV=V.filte
 
 // platforms
 const P=['YouTube','Prime Video','Tubi','Pluto TV','Apple TV','Hoopla','Yippee TV'];
-const PL={'YouTube':['youtube',34],'Prime Video':['prime',40],'Tubi':['tubi',32],'Pluto TV':['pluto',54],'Apple TV':['appletv',40],'Hoopla':['hoopla',38]};
-document.getElementById('marq').innerHTML=[...P,...P,...P,...P].map(p=>PL[p]?`<span><img class="slogo" src="r/stream/${PL[p][0]}.svg" alt="${p}" style="height:${PL[p][1]}px"></span>`:`<span>${p}</span>`).join('');
+const PL={'YouTube':['youtube',34,90/20],'Prime Video':['prime',40,84.6/26.6],'Tubi':['tubi',32,1000/292.49],'Pluto TV':['pluto',54,755.9/563],'Apple TV':['appletv',40,53.23/26.89],'Hoopla':['hoopla',38,22.754/9.113]};
+{const set=(innerWidth<900?P:[...P,...P]).map(p=>PL[p]?`<span><img class="slogo" src="r/stream/${PL[p][0]}.svg" alt="${p}" width="${Math.round(PL[p][1]*PL[p][2])}" height="${PL[p][1]}" style="width:${Math.round(PL[p][1]*PL[p][2])}px;height:${PL[p][1]}px"></span>`:`<span>${p}</span>`).join('');document.getElementById('marq').innerHTML=`<div class="mtrack">${set}</div><div class="mtrack" aria-hidden="true">${set}</div>`}
 
 // trust
 const ti=(c,inner)=>`<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="${c}"/>${inner}</svg>`;
