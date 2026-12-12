@@ -632,6 +632,21 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  #club .wrap{background:#16203Acc!important}
  .rv{animation:none!important}
 }
+
+/* cartoon TV video player */
+.tvm{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#0B1530cc;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;padding:12px}
+.tvm.on{opacity:1;visibility:visible;transition:opacity .25s}
+.tvbox{position:relative;width:min(94vw,88vh,820px);aspect-ratio:1/1;transform:scale(.6) rotate(-6deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.tvm.on .tvbox{transform:none}
+.tvf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 24px 40px #0008)}
+.tvscr{position:absolute;left:14%;top:26.6%;width:62.6%;height:49.4%;background:#16203A;z-index:1;display:flex;flex-direction:column;overflow:hidden}
+.tvvid{width:100%;aspect-ratio:16/9;background:#000;flex:none;position:relative}
+.tvvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tvban{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 9% 0 8%;background:linear-gradient(180deg,#1E2D52,#16203A);color:#fff;min-height:0}
+.tvban b{font-family:var(--fd);font-weight:600;font-size:clamp(12px,2.2vw,19px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tvban a{flex:none;background:var(--barn);color:#fff;border-radius:999px;padding:6px 12px;font-family:var(--fd);font-weight:600;font-size:clamp(11px,1.7vw,15px);text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #9E2A1C}
+.tvx{position:absolute;right:2%;top:2%;z-index:3;width:48px;height:48px;border-radius:50%;border:3px solid #16203A;background:var(--sun);color:#16203A;font-size:28px;line-height:1;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 0 #C8901A}
+@media(max-width:600px){.tvx{top:auto;bottom:-2%;right:50%;transform:translateX(50%)}}
 /* phone polish */
 @media(max-width:600px){#intro .ijack{left:30%;width:112%;bottom:-112%}}
 @media(max-width:600px){
@@ -1114,6 +1129,7 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
  <div id="lines"></div>
  <footer><div class="tot"><span>Subtotal</span><span id="sub">$0</span></div><button class="btn b1" id="chk" style="width:100%;justify-content:center">Checkout</button><div class="note" id="chkmsg">Concept store: checkout is not connected.</div></footer>
 </aside>
+<div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">Open on YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""><button class="tvx" id="tvx" aria-label="Close video">×</button></div></div>
 <div class="mscrim" id="mscrim"></div><div id="mega" aria-label="Site menu"><div class="mtabs" id="mtabs"></div><div class="mg" id="mg"></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Episode details"><div class="box"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
 
@@ -1572,6 +1588,20 @@ track.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouch
 hero.addEventListener('keydown',e=>{if(e.target.closest('#sdots')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){show(cur+(e.key==='ArrowRight'?1:-1));dots[cur].focus()}});
 if(paused)setPause(true);show(0);
 }
+
+// cartoon TV player for every "watch" link
+{const m=document.getElementById('tvm'),vid=document.getElementById('tvvid'),tt=document.getElementById('tvt'),yl=document.getElementById('tvyt');let last=null;
+ const T=Object.fromEntries(V.map(v=>Array.isArray(v)?[v[0],v[1]]:[v.id,v.t]));
+ const open=(id,title,href)=>{last=document.activeElement;tt.textContent=title||T[id]||'Cowboy Jack';yl.href=href;
+  vid.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${(title||'Cowboy Jack video').replace(/"/g,'')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  m.classList.add('on');document.getElementById('tvx').focus()};
+ const close=()=>{m.classList.remove('on');setTimeout(()=>{if(!m.classList.contains('on'))vid.innerHTML=''},300);last&&last.focus&&last.focus()};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="youtube.com/watch?v="]');if(!a||a.id==='tvyt'||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const id=new URL(a.href).searchParams.get('v');if(!id)return;e.preventDefault();
+  const lab=(a.getAttribute('aria-label')||'').replace(/^Watch\s+/,'').replace(/\s+on YouTube$/,'');
+  const txt=a.textContent.trim();open(id,T[id]||lab||(txt&&!/watch|youtube|series|parent|meet/i.test(txt)?txt:''),a.href)},true);
+ document.getElementById('tvx').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()})}
 // intro
 const intro=document.getElementById('intro');
 const endIntro=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');setTimeout(()=>intro.remove(),800)};
