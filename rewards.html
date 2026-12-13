@@ -165,6 +165,17 @@ form.f .ck input{width:22px;height:22px;flex:none;margin-top:1px}
 .democ{margin-top:22px;border:2px dashed #E8B53A;background:#FFFBEF;border-radius:22px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .democ b{margin-right:auto}
 
+.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cam{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:#16203A;aspect-ratio:9/16;display:block;width:100%;box-shadow:0 6px 0 var(--line)}
+.cam img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.cam:hover img{transform:scale(1.04)}
+.cam .pl{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#E5412Dee;display:grid;place-items:center;box-shadow:0 6px 16px #0006}
+.cam .pl:after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.cam .ct{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 10px;background:linear-gradient(transparent,#000c);color:#fff;text-align:left;font-weight:800;font-size:13px;line-height:1.2}
+.cam .ct b{display:block;font-family:var(--fd);font-size:16px}
+.camnew{display:grid;place-items:center;align-content:center;gap:8px;text-align:center;border:2px dashed #C9D2E2;border-radius:18px;aspect-ratio:9/16;padding:12px;text-decoration:none;color:var(--soft);font-weight:800;font-size:14px;background:#F7FBFF}
+.camnew span{width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:26px}
+.vm img.vmi{max-height:86vh;max-width:100%;border-radius:22px;box-shadow:0 20px 50px #0008}
 /* parent */
 .pd{padding:28px 0 60px}
 .pd h1{font-size:clamp(30px,4vw,42px)}
@@ -327,7 +338,7 @@ footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-
 
 <footer class="ft"><div class="wrap"><span>© 2026 Cowboy Jack. Jack's Junior Deputies is a concept program. All family and star data here is demo data.</span><a href="index.html">Back to the website</a></div></footer>
 
-<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Members-only video"><button class="x" id="vmx" aria-label="Close">×</button><video id="vmv" controls playsinline></video></div>
+<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Members-only video"><button class="x" id="vmx" aria-label="Close">×</button><video id="vmv" controls playsinline></video><img class="vmi" id="vmi" alt="" hidden></div>
 
 <script src="rewards.js"></script>
 <script>
@@ -384,6 +395,7 @@ function who(){
 let lookTab='buddy';
 function kidV(){
  const k=R.kid(),l=R.lvOf(k.stars),nx=R.next(k),left=R.capLeft(k),p=R.perks();
+ const cams=k.cameos||(R.s.auth&&R.s.auth.email===R.DEMO_EMAIL&&k.id==='k1'?[{t:'Happy birthday, Ellie!',o:'Birthday Cameo',d:'Received Dec 2',th:'r/cameo-ellie-sm.webp',src:'r/cameo-ellie.webp'}]:[]);
  const icon={Printable:['#9DD8FF','🖍️'],Game:['#B7EBC0','🎲'],'Members-only video':['#FFB4A6','🎬']};
  const unl=R.U.map(u=>{const ok=l>=u.lv&&!u.soon,ic=icon[u.ty]||['#eee','⭐'];
   const act=u.soon?'<span class="lockt">Coming soon</span>':!ok?`<span class="lockt">🔒 ${esc(R.LV[u.lv].n)}</span>`:
@@ -404,6 +416,7 @@ function kidV(){
    <div class="panel"><h2>My passport stamps</h2><p>Episodes you finished and spotted the critter.</p><div class="stamps">${k.eps.length?k.eps.slice(0,12).map(e=>`<div class="stamp"><img src="r/th/${esc(e.id)}.webp" alt="" loading="lazy" onerror="this.src='r/f-jurassic-px.webp'"><span>${esc(e.t)}</span><i>+10<br>⭐</i></div>`).join(''):'<p style="color:var(--soft)">No stamps yet. Watch your first episode!</p>'}</div></div>
   </div>
   <div style="display:grid;gap:22px;align-content:start">
+   <div class="panel"><h2>My Cameos</h2><p>Personal video messages from Cowboy Jack.</p><div class="cams">${cams.map((c,i)=>`<button class="cam" data-cam="${i}" aria-label="Play ${esc(c.t)}"><img src="${c.th}" alt=""><span class="pl"></span><span class="ct"><b>${esc(c.t)}</b>${esc(c.o)} · ${esc(c.d)}</span></button>`).join('')}<a class="camnew" href="index.html#cameo-book"><span>+</span>${cams.length?'Book another Cameo':'Book a birthday Cameo from Jack'}</a></div></div>
    <div class="panel"><h2>My look</h2><p>Pick a buddy and a frame. More unlock as you level up.</p>
     <div class="tabs2" role="tablist"><button role="tab" data-t="buddy" aria-selected="${lookTab==='buddy'}">Buddies</button><button role="tab" data-t="frame" aria-selected="${lookTab==='frame'}">Frames</button></div>
     <div class="looks" id="looks">${lk}</div></div>
@@ -415,12 +428,14 @@ function kidV(){
  $('#kd').onclick=e=>{const t=e.target.closest('[data-t]');if(t){lookTab=t.dataset.t;kidV();return}
   const b=e.target.closest('[data-b]');if(b&&!b.disabled){R.setKid(k.id,{buddy:b.dataset.b});kidV();return}
   const f=e.target.closest('[data-f]');if(f&&!f.disabled){R.setKid(k.id,{frame:f.dataset.f});kidV();return}
-  const v=e.target.closest('[data-v]');if(v){$('#vmv').src=v.dataset.v;$('#vm').classList.add('on');$('#vmv').play().catch(()=>{});return}};
+  const cm=e.target.closest('[data-cam]');if(cm){const c=cams[+cm.dataset.cam];$('#vmv').hidden=true;$('#vmv').pause();const im=$('#vmi');im.hidden=false;im.src=c.src;im.alt=c.t;$('#vm').setAttribute('aria-label',c.t);$('#vm').classList.add('on');return}
+  const v=e.target.closest('[data-v]');if(v){$('#vmi').hidden=true;$('#vmv').hidden=false;$('#vmv').src=v.dataset.v;$('#vm').classList.add('on');$('#vmv').play().catch(()=>{});return}};
  const bump=n=>{const from=R.lvOf(k.stars);k.stars+=n;R.save();const to=R.lvOf(k.stars);kidV();head('kid');if(to>from)R.celebrate(to,k.name);else R.toast(`+${n} ⭐ Nice job, ${esc(k.name)}!`)};
  $('#d10').onclick=()=>bump(R.PER_EP);
  $('#dlv').onclick=()=>{const nx=R.next(k);if(!nx){R.toast('Already at the top level!');return}bump(nx.need)};
 }
 $('#vmx').onclick=()=>{$('#vm').classList.remove('on');$('#vmv').pause()};
+$('#vm').onclick=e=>{if(e.target.id==='vm'){$('#vm').classList.remove('on');$('#vmv').pause()}};
 // parent dashboard
 function parentV(){
  const s=R.s,p=R.perks(),wk=k=>k.eps.filter(e=>(Date.now()-new Date(e.d+'T12:00'))<7*864e5).length;
