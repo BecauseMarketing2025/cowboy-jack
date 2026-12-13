@@ -1076,6 +1076,24 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
  </div>
 </section>
 
+<section id="watch" class="band">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="kick">The episode explorer</div><h2>Pick tonight’s field trip</h2><p class="lede dt">Filter by what your kid is obsessed with this week, then sort by most loved, newest, or how much time you have before bath.</p><p class="lede mo">Pick a topic, a length, or let Jack surprise you.</p></div>
+   <div class="sitwrap"><img class="sitjack" src="r/jk-sit.webp" alt=""><button class="btn b3" id="surprise">Surprise me</button></div>
+  </div>
+  <div class="chips" id="chips" role="toolbar" aria-label="Topics"></div>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Search trains, dentist, ice cream..." aria-label="Search episodes">
+   <select id="len" aria-label="Length"><option value="all">Any length</option><option value="s">Quick, under 15 min</option><option value="m">15 to 30 min</option><option value="l">30 min or more</option></select>
+   <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="pop">Most watched</option><option value="short">Shortest first</option><option value="long">Longest first</option><option value="az">A to Z</option></select>
+   <span class="count" id="count"></span>
+  </div>
+  <div id="grid"></div>
+  <button class="btn b2" id="more">View more episodes</button>
+ </div>
+</section>
+
 <section id="spot" class="band">
  <div class="wrap">
   <div class="grid">
@@ -1094,24 +1112,6 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
   <h3 style="margin-top:56px">Fan favorites</h3>
   <div class="rail" id="rail"></div>
   <div class="railnav"><button id="rp" aria-label="Previous">‹</button><button id="rn" aria-label="Next">›</button></div>
- </div>
-</section>
-
-<section id="watch" class="band">
- <div class="wrap">
-  <div class="head">
-   <div><div class="kick">The episode explorer</div><h2>Pick tonight’s field trip</h2><p class="lede dt">Filter by what your kid is obsessed with this week, then sort by most loved, newest, or how much time you have before bath.</p><p class="lede mo">Pick a topic, a length, or let Jack surprise you.</p></div>
-   <div class="sitwrap"><img class="sitjack" src="r/jk-sit.webp" alt=""><button class="btn b3" id="surprise">Surprise me</button></div>
-  </div>
-  <div class="chips" id="chips" role="toolbar" aria-label="Topics"></div>
-  <div class="tools">
-   <input id="q" type="search" placeholder="Search trains, dentist, ice cream..." aria-label="Search episodes">
-   <select id="len" aria-label="Length"><option value="all">Any length</option><option value="s">Quick, under 15 min</option><option value="m">15 to 30 min</option><option value="l">30 min or more</option></select>
-   <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="pop">Most watched</option><option value="short">Shortest first</option><option value="long">Longest first</option><option value="az">A to Z</option></select>
-   <span class="count" id="count"></span>
-  </div>
-  <div id="grid"></div>
-  <button class="btn b2" id="more">View more episodes</button>
  </div>
 </section>
 
