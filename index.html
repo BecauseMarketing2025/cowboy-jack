@@ -1036,6 +1036,23 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 @media(max-width:860px){#cameo .cw{grid-template-columns:1fr}#cameo .phone{width:min(240px,64vw)}}
 @media(max-width:600px){#cmd form{grid-template-columns:1fr}#cmd .cbox{padding:20px 16px;border-radius:24px}#cmd .rv div{grid-template-columns:1fr;gap:0}#cameo p.l{font-size:17px}#cameo li{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#cameo *,#cmd *{animation:none!important}}
+
+/* old-TV look: antenna electricity + light static on the picture */
+.tvant{position:absolute;left:70%;top:0;width:28%;height:20%;z-index:4;cursor:pointer;border-radius:30% 30% 0 0}
+.tvzap{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:0;transition:opacity .12s;overflow:visible}
+.tvzap.on{opacity:1}
+.tvzap path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tvzap .g{stroke:#7FD4FF;stroke-width:2.2;opacity:.6;filter:blur(.8px)}
+.tvzap .c{stroke:#fff;stroke-width:.45}
+.tvzap circle{fill:#BFF0FF;filter:blur(.4px)}
+.tvold{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.16;transition:opacity .2s}
+.tvold canvas{width:100%;height:100%;display:block}
+.tvold.hot{opacity:.3}
+.tvscan{position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px),radial-gradient(ellipse at center,#0000 55%,#0005 100%);animation:tvflick 3.2s steps(1) infinite}
+.tvscan::after{content:"";position:absolute;left:0;right:0;top:-20%;height:14%;background:linear-gradient(#fff0,#ffffff12,#fff0);animation:tvbar 6s linear infinite}
+@keyframes tvflick{0%,100%{opacity:1}47%{opacity:.85}48%{opacity:1}83%{opacity:.9}}
+@keyframes tvbar{to{top:110%}}
+@media(prefers-reduced-motion:reduce){.tvscan,.tvscan::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1420,7 +1437,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
  <div id="lines"></div>
  <footer><div id="cartx"></div><div class="tot"><span>Total</span><span id="sub">$0</span></div><button class="btn b1" id="chk" style="width:100%;justify-content:center">Checkout</button><div class="note" id="chkmsg">Concept store: checkout is a demo.</div></footer>
 </aside>
-<div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvwrap"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvstatic" id="tvstatic"><canvas id="tvnoise" width="160" height="120"></canvas><span class="tvosd" id="tvosd">CH 03</span></div><div class="tvvosd" id="tvvosd"><span>VOL</span><i></i></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""><button class="tvvol" id="tvvup" style="top:46.2%" aria-label="Volume up" title="Volume up"></button><button class="tvvol" id="tvvdn" style="top:54.1%" aria-label="Volume down" title="Volume down"></button><button class="tvbadge" id="tvbadge" aria-label="Sheriff's pick: play a surprise episode" title="Sheriff's pick!"></button><span class="tvcrit" id="tvcrit" aria-hidden="true"><img alt=""></span></div><aside class="tvside" aria-label="Up next"><div class="tvrb" id="tvrb"></div><div class="tvsh"><h4>Up next</h4><label class="tvauto"><input type="checkbox" id="tvauto" checked> Autoplay</label></div><button class="tvnext" id="tvnext"></button><h5>More field trips</h5><div class="tvlist" id="tvlist"></div></aside><button class="tvx" id="tvx" aria-label="Close video">×</button><div class="tvq" id="tvq" role="dialog" aria-modal="true" aria-label="Spot the critter"></div></div><img class="tvhand" id="tvhand" src="r/remote-hand.webp" alt=""></div>
+<div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvwrap"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvold" id="tvold" aria-hidden="true"><canvas id="tvoldc" width="240" height="135"></canvas></div><div class="tvscan" aria-hidden="true"></div><div class="tvstatic" id="tvstatic"><canvas id="tvnoise" width="160" height="120"></canvas><span class="tvosd" id="tvosd">CH 03</span></div><div class="tvvosd" id="tvvosd"><span>VOL</span><i></i></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""><button class="tvvol" id="tvvup" style="top:46.2%" aria-label="Volume up" title="Volume up"></button><button class="tvvol" id="tvvdn" style="top:54.1%" aria-label="Volume down" title="Volume down"></button><span class="tvant" id="tvant" aria-hidden="true"></span><svg class="tvzap" id="tvzap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><button class="tvbadge" id="tvbadge" aria-label="Sheriff's pick: play a surprise episode" title="Sheriff's pick!"></button><span class="tvcrit" id="tvcrit" aria-hidden="true"><img alt=""></span></div><aside class="tvside" aria-label="Up next"><div class="tvrb" id="tvrb"></div><div class="tvsh"><h4>Up next</h4><label class="tvauto"><input type="checkbox" id="tvauto" checked> Autoplay</label></div><button class="tvnext" id="tvnext"></button><h5>More field trips</h5><div class="tvlist" id="tvlist"></div></aside><button class="tvx" id="tvx" aria-label="Close video">×</button><div class="tvq" id="tvq" role="dialog" aria-modal="true" aria-label="Spot the critter"></div></div><img class="tvhand" id="tvhand" src="r/remote-hand.webp" alt=""></div>
 <div id="cmd" role="dialog" aria-modal="true" aria-labelledby="cmdt"><div class="cbox" id="cbox"></div></div>
 <div class="mscrim" id="mscrim"></div><div id="mega" aria-label="Site menu"><div class="mtabs" id="mtabs"></div><div class="mg" id="mg"></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Episode details"><div class="box"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
@@ -1978,6 +1995,23 @@ if(paused)setPause(true);show(0);
   const txt=a.textContent.trim();open(id,(BY[id]&&BY[id].t)||lab||(txt&&!/watch|youtube|series|parent|meet/i.test(txt)?txt:''),a.href)},true);
  document.getElementById('tvx').onclick=close;m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('tvwrap'))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()})}
+// old-TV look: light static over the picture, and electricity on the antennas
+{const m=document.getElementById('tvm'),old=document.getElementById('tvold'),cv=document.getElementById('tvoldc'),cx=cv.getContext('2d'),zap=document.getElementById('tvzap'),ant=document.getElementById('tvant');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const img=cx.createImageData(240,135);let last=0;
+ const noise=t=>{if(!m.classList.contains('on'))return requestAnimationFrame(noise);if(t-last>60){last=t;const d=img.data;for(let i=0;i<d.length;i+=4){const g=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=g;d[i+3]=255}cx.putImageData(img,0,0)}requestAnimationFrame(noise)};
+ if(!rm)requestAnimationFrame(noise);
+ // antenna rods in tv-frame coordinates (percent): ball, then base
+ const RODS=[[76.4,4.6,79.2,17.5],[92.4,7.0,84.6,17.5]];
+ const bolt=(x1,y1,x2,y2,n,j)=>{let p=`M${x1} ${y1}`;for(let i=1;i<n;i++){const t=i/n,x=x1+(x2-x1)*t+(Math.random()-.5)*j,y=y1+(y2-y1)*t+(Math.random()-.5)*j;p+=` L${x.toFixed(2)} ${y.toFixed(2)}`}return p+` L${x2} ${y2}`};
+ let zt=null,until=0;
+ const frame=()=>{let h='';RODS.forEach(([bx,by,ex,ey])=>{const a=bolt(bx,by,ex,ey,7,2.2),b=bolt(bx,by,ex,ey,6,3);h+=`<path class="g" d="${a}"/><path class="c" d="${a}"/><path class="c" d="${b}" opacity=".6"/>`;
+   for(let k=0;k<2;k++){const ang=Math.random()*Math.PI*2,r=2+Math.random()*3;h+=`<path class="c" d="${bolt(bx,by,bx+Math.cos(ang)*r,by+Math.sin(ang)*r,3,1.2)}"/>`}
+   h+=`<circle cx="${bx}" cy="${by}" r="${(1.4+Math.random()*1.2).toFixed(2)}" opacity=".8"/>`});zap.innerHTML=h};
+ const start=()=>{if(rm){zap.classList.add('on');frame();return}if(zt)return;zap.classList.add('on');old.classList.add('hot');frame();zt=setInterval(()=>{frame();if(until&&Date.now()>until)stop()},70)};
+ const stop=()=>{clearInterval(zt);zt=null;until=0;zap.classList.remove('on');old.classList.remove('hot')};
+ ant.addEventListener('mouseenter',()=>{until=0;start()});ant.addEventListener('mouseleave',stop);
+ ant.addEventListener('click',()=>{until=Date.now()+1200;start()})}
+
 // Cowboy Jack Cameo: order popup
 {const cmd=document.getElementById('cmd'),box=document.getElementById('cbox');let last=null,data=null;
  const NAMES=['Lily','Mateo','Ava','Noah','Zoe','Eli'];let ni=0;setInterval(()=>{const n=document.getElementById('cmname');if(n)n.textContent=NAMES[++ni%NAMES.length]},2600);
