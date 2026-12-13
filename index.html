@@ -960,7 +960,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 #cameo ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
 #cameo li{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px}
 #cameo li span{width:34px;height:34px;flex:none;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-size:18px}
-#cameo .cmopts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px}
+#cameo .cmopts{display:grid;grid-template-columns:1fr;gap:12px;max-width:520px}
 #cameo .cmopt{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:22px;background:#fff;color:#16203A;padding:14px 16px;box-shadow:0 6px 0 #0B3F70;cursor:pointer;transition:transform .15s}
 #cameo .cmopt:hover{transform:translateY(-3px)}
 #cameo .cmopt:active{transform:translateY(3px);box-shadow:0 3px 0 #0B3F70}
@@ -970,8 +970,10 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 #cameo .cmopt em{margin-left:auto;font-style:normal;font-family:var(--fd);font-weight:700;font-size:26px;color:#E5412D}
 #cameo .cmopt[data-ty=live]{box-shadow:0 6px 0 #0B3F70,0 0 0 3px #FFC53D}
 #cameo .cmnote{margin:12px 0 0;font-size:14px;color:#C9E6FB;font-weight:700}
-@media(max-width:600px){#cameo .cmopts{grid-template-columns:1fr}}
-#cmd .tys{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+#cmd .tys{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){#cmd .tys{grid-template-columns:1fr!important}}
+@media(min-width:601px){#cmd .tys label{flex-direction:column;align-items:center;text-align:center;gap:4px}#cmd .tys em{margin:0}}
 #cmd .tys label{display:flex;gap:10px;align-items:center;border:2px solid #E3E8F2;border-radius:16px;padding:10px 12px;cursor:pointer;font-size:15px}
 #cmd .tys label:has(input:checked){border-color:#2F9BEA;background:#EEF8FF}
 #cmd .tys input{width:20px;height:20px;min-height:0;flex:none;accent-color:#2F9BEA}
@@ -1200,8 +1202,9 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
    <span class="kk">🎥 New · Personal video messages</span>
    <h2 id="cmh">Cowboy Jack Cameo</h2>
    <p class="l">Hire Cowboy Jack to send a special video message to your little one on their birthday, or any big day worth a "Yeehaw!"</p>
-   <ul><li><span>🎂</span>Says their name and makes it all about them</li><li><span>📝</span>Tell Jack what to mention: a best friend, a favorite animal, a big win</li><li><span>📱</span>Get a video by email to keep and share, or meet Jack live on a video call</li></ul>
+   <ul><li><span>🎂</span>Says their name and makes it all about them</li><li><span>📝</span>Tell Jack what to mention: a best friend, a favorite animal, a big win</li><li><span>📱</span>Pick an animated video, a real video from Jack, or meet him live on a video call</li></ul>
    <div class="cmopts">
+    <button class="cmopt" data-ty="anim"><span class="ic">✨</span><span><b>Animated video</b><small>Cartoon Jack says their name</small></span><em>$50</em></button>
     <button class="cmopt" data-ty="video"><span class="ic">🎥</span><span><b>Video message</b><small>Recorded just for them, sent by email</small></span><em>$100</em></button>
     <button class="cmopt" data-ty="live"><span class="ic">📞</span><span><b>Live Cameo</b><small>5-minute live video chat with Jack</small></span><em>$250</em></button>
    </div>
@@ -1733,7 +1736,7 @@ const MEGA={
  parents:{h:'For grown-ups',tiles:[
   {img:'jk-wave',t:'Meet Jack',s:'3-minute parent intro',href:yt('3GZGWBFGQWA')},
   {img:'helpers',th:'GbLS8bO35mU',t:'Why parents trust him',s:'Real places, clear words',f:()=>go('#parents')},
-  {img:'jk-wave',t:'Cowboy Jack Cameo',s:'Video $100 · Live chat $250',f:()=>{closeMega();window.openCameo&&openCameo()}},
+  {img:'jk-wave',t:'Cowboy Jack Cameo',s:'From $50 · Animated, video or live',f:()=>{closeMega();window.openCameo&&openCameo()}},
   {img:'animals',th:'H8ZXZ4Twedw',t:'Saturday club',s:'One friendly email a week',f:()=>go('#club')}],
   side:()=>`<img class="hero" src="r/jk-wave.webp" alt="" style="width:40%"><h4>“The Texas Mr. Rogers”</h4><p>That’s what the Houston Chronicle called him.</p><button class="btn b3" data-go="#parents">Read more</button>`},
  shop:{h:'The Field Trip Outfitters (concept)',tiles:PR.slice(0,8).map(p=>({img:p.img,t:p.n,s:'$'+p.p,add:p.id,pid:p.id,f:()=>{location.href='shop.html#'+p.id}})),
@@ -1936,10 +1939,10 @@ if(paused)setPause(true);show(0);
  const NAMES=['Lily','Mateo','Ava','Noah','Zoe','Eli'];let ni=0;setInterval(()=>{const n=document.getElementById('cmname');if(n)n.textContent=NAMES[++ni%NAMES.length]},2600);
  const OCC=['Birthday','Holiday','First day of school','Get well soon','Congratulations','Just because','Other'];
  const head=sub=>`<button class="cx" aria-label="Close">×</button><div class="chd"><img src="r/jk-wave.webp" alt=""><div><h3 id="cmdt">Cowboy Jack Cameo</h3><p>${sub}</p></div></div>`;
- const PRICE={video:100,live:250},SLOTS=['10:00 AM','11:30 AM','1:30 PM','4:00 PM','6:30 PM'];
+ const PRICE={anim:50,video:100,live:250},SLOTS=['10:00 AM','11:30 AM','1:30 PM','4:00 PM','6:30 PM'];
  const form=ty=>{const d=data||{ty:ty||'video'};if(ty)d.ty=ty;data=d;const live=d.ty==='live';const k=window.RB&&RB.kid(),au=window.RB&&RB.authed()?RB.s.auth:null;
-  box.innerHTML=head(live?'A 5-minute live video chat with Jack · $250':'A personal video message from Jack · $100')+`<form id="cmf" novalidate>
-   <div class="tys" role="radiogroup" aria-label="Cameo type"><label><input type="radio" name="cmty" value="video" ${live?'':'checked'}><span><b>Video message</b><small>Recorded, sent by email</small></span><em>$100</em></label><label><input type="radio" name="cmty" value="live" ${live?'checked':''}><span><b>Live Cameo</b><small>5-minute live video chat</small></span><em>$250</em></label></div>
+  box.innerHTML=head(live?'A 5-minute live video chat with Jack · $250':d.ty==='anim'?'A personalized animated video from Cartoon Jack · $50':'A personal video message from Jack · $100')+`<form id="cmf" novalidate>
+   <div class="tys" role="radiogroup" aria-label="Cameo type"><label><input type="radio" name="cmty" value="anim" ${d.ty==='anim'?'checked':''}><span><b>Animated</b><small>Cartoon Jack</small></span><em>$50</em></label><label><input type="radio" name="cmty" value="video" ${d.ty==='video'?'checked':''}><span><b>Video message</b><small>Recorded, sent by email</small></span><em>$100</em></label><label><input type="radio" name="cmty" value="live" ${live?'checked':''}><span><b>Live Cameo</b><small>5-minute live video chat</small></span><em>$250</em></label></div>
    <label>Occasion<select id="cmo">${OCC.map(o=>`<option ${d.o===o?'selected':''}>${o}</option>`).join('')}</select></label>
    ${live?`<label>Day for the call<input type="date" id="cmdte" value="${esc(d.dt||'')}" required></label><label class="w">Time (Central)<select id="cmsl">${SLOTS.map(t=>`<option ${d.sl===t?'selected':''}>${t}</option>`).join('')}</select></label><div class="lvnote">📞 Jack joins a private video call for 5 minutes. We email a secure link the day before. A grown-up should be on the call.</div>`:`<label>Date you need it by<input type="date" id="cmdte" value="${esc(d.dt||'')}"></label>`}
    <label>Child's first name<input type="text" id="cmn" maxlength="30" value="${esc(d.n||(k?k.name:''))}" autocomplete="off" required></label>
@@ -1959,12 +1962,12 @@ if(paused)setPause(true);show(0);
   setTimeout(()=>box.querySelector('select').focus(),60)};
  const grab=()=>{const v=id=>{const el=box.querySelector('#'+id);return el?el.value.trim():''};const ck=box.querySelector('#cmc');data={ty:data.ty,o:v('cmo'),dt:v('cmdte'),sl:v('cmsl'),n:v('cmn'),p:v('cmp'),a:v('cma'),f:v('cmf2'),m:v('cmm'),yn:v('cmyn'),ye:v('cmye'),c:!!(ck&&ck.checked)};return data};
  const review=()=>{const d=data,live=d.ty==='live',row=(a,b)=>b?`<div><span>${a}</span><span>${esc(b)}</span></div>`:'';
-  box.innerHTML=head('Check the details')+`<div class="rv">${row('Type',live?'Live Cameo (5-minute video chat)':'Video message')}${row('Occasion',d.o)}${row('For',d.n+(d.p?' ('+d.p+')':''))}${row('Turning',d.a)}${row('From',d.f)}${live?row('Call time',d.dt+' at '+d.sl+' Central'):row('Needed by',d.dt)}${row('Notes for Jack',d.m)}${row(live?'Call link to':'Send it to',d.ye)}</div>
+  box.innerHTML=head('Check the details')+`<div class="rv">${row('Type',live?'Live Cameo (5-minute video chat)':d.ty==='anim'?'Animated video (personalized)':'Video message')}${row('Occasion',d.o)}${row('For',d.n+(d.p?' ('+d.p+')':''))}${row('Turning',d.a)}${row('From',d.f)}${live?row('Call time',d.dt+' at '+d.sl+' Central'):row('Needed by',d.dt)}${row('Notes for Jack',d.m)}${row(live?'Call link to':'Send it to',d.ye)}</div>
    <div class="demo"><b>Concept checkout.</b> Nothing is charged here. In the live site this button goes to secure payment, then Jack's team gets the request.</div>
    <div class="cft"><button class="btn b2" id="cmedit">Edit</button><button class="btn b1" id="cmpay">Pay $${PRICE[d.ty]} and ${live?'book the call':'send to Jack'}</button></div>`;
   box.querySelector('#cmedit').onclick=form;
   box.querySelector('#cmpay').onclick=()=>{const n='CAM-'+(1000+Math.floor(Math.random()*8999));
-   box.innerHTML=head('Request received')+`<div class="done"><img src="r/jack-jump.webp" alt=""><span class="mock">Demo request · nothing was charged</span><h3>Yeehaw! Jack's on it.</h3><p>${live?`Booking ${n}: a 5-minute live ${esc(d.o.toLowerCase())} call with ${esc(d.n)} on ${esc(d.dt)} at ${esc(d.sl)} Central. We'd email the call link to ${esc(d.ye)}.`:`Request ${n}: a ${esc(d.o.toLowerCase())} video for ${esc(d.n)}. We'd email ${esc(d.ye)} when it's ready${d.dt?', before '+esc(d.dt):''}.`}</p><button class="btn b1" id="cmok">Done</button></div>`;
+   box.innerHTML=head('Request received')+`<div class="done"><img src="r/jack-jump.webp" alt=""><span class="mock">Demo request · nothing was charged</span><h3>Yeehaw! Jack's on it.</h3><p>${live?`Booking ${n}: a 5-minute live ${esc(d.o.toLowerCase())} call with ${esc(d.n)} on ${esc(d.dt)} at ${esc(d.sl)} Central. We'd email the call link to ${esc(d.ye)}.`:`Request ${n}: a${d.ty==='anim'?'n animated':''} ${esc(d.o.toLowerCase())} video for ${esc(d.n)}. We'd email ${esc(d.ye)} when it's ready${d.dt?', before '+esc(d.dt):''}.`}</p><button class="btn b1" id="cmok">Done</button></div>`;
    data=null;box.querySelector('#cmok').onclick=close;box.querySelector('#cmok').focus()};
   box.querySelector('#cmpay').focus()};
  const open=ty=>{last=document.activeElement;data=null;form(typeof ty==='string'?ty:'video');cmd.classList.add('on');document.documentElement.style.overflow='hidden'};
