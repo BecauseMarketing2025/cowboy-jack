@@ -2,7 +2,7 @@
    Everything lives in localStorage on this device. A real build swaps
    load/save/login for a backend (auth + database). */
 (function(){
-const KEY='cj-rb1',DEMO_EMAIL='parent@cowboyjack.show',DEMO_PW='giddyup',PER_EP=10,SHIP=6.95;
+const KEY='cj-rb1',DEMO_EMAIL='parent@cowboyjack.show',DEMO_PW='giddyup',PER_EP=10,SHIP=6.95,SIGNUP=25;
 const LV=[
  {n:'Greenhorn',s:0,c:'#7D8FB0',off:0,ship:false},
  {n:'Trail Buddy',s:30,c:'#2F9BEA',off:5,ship:false},
@@ -59,7 +59,7 @@ const lvOf=st=>{let i=0;LV.forEach((l,j)=>{if(st>=l.s)i=j});return i};
 const kid=()=>S.auth&&S.kids.find(k=>k.id===S.active)||null;
 const famLv=()=>S.auth&&S.kids.length?Math.max(...S.kids.map(k=>lvOf(k.stars))):-1;
 const RB={
- LV,U,B,F,CR,PER_EP,SHIP,DEMO_EMAIL,DEMO_PW,esc,today,
+ LV,U,B,F,CR,PER_EP,SHIP,SIGNUP,DEMO_EMAIL,DEMO_PW,esc,today,
  get s(){return S},load,save,lvOf,kid,famLv,
  authed:()=>!!S.auth,
  login(email,pw){email=String(email||'').trim().toLowerCase();
@@ -67,11 +67,11 @@ const RB={
   if(S.acct&&S.acct.email===email&&S.acct.pw===hash(pw)){S.auth={email,name:S.acct.name||'Parent'};save();return true}
   return false},
  signup(name,email,pw,kidName){S=blank();email=email.trim().toLowerCase();S.acct={email,pw:hash(pw),name,consent:today()};S.auth={email,name};
-  S.kids=[{id:'k'+Date.now().toString(36),name:kidName,stars:0,buddy:'rex',frame:'plain',limit:5,today:{d:today(),n:0},eps:[]}];save()},
+  S.kids=[{id:'k'+Date.now().toString(36),name:kidName,stars:SIGNUP,welcome:true,buddy:'rex',frame:'plain',limit:5,today:{d:today(),n:0},eps:[]}];save()},
  logout(){S.auth=null;S.active=null;save()},
  reset(){S=blank();save()},
  pick(id){S.active=id;save()},
- addKid(name){const k={id:'k'+Date.now().toString(36),name,stars:0,buddy:'rex',frame:'plain',limit:5,today:{d:today(),n:0},eps:[]};S.kids.push(k);save();return k},
+ addKid(name){const k={id:'k'+Date.now().toString(36),name,stars:SIGNUP,welcome:true,buddy:'rex',frame:'plain',limit:5,today:{d:today(),n:0},eps:[]};S.kids.push(k);save();return k},
  delKid(id){S.kids=S.kids.filter(k=>k.id!==id);if(S.active===id)S.active=null;save()},
  setKid(id,patch){const k=S.kids.find(x=>x.id===id);if(k){Object.assign(k,patch);save()}},
  // what the signed-in family gets

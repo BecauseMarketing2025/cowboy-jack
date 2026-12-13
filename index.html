@@ -886,6 +886,57 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 #cartx .pk{color:#1F8A4C;font-weight:800}
 #cartx .nudge{display:block;background:#FFF6DC;border-radius:12px;padding:8px 10px;font-size:14px}
 #cartx .nudge a{font-weight:800}
+
+/* Cowboy Jack Club strip */
+#jclub{position:relative;overflow:hidden;padding-left:max(5vw,16px);padding-right:max(5vw,16px);background:radial-gradient(120% 140% at 15% 50%,#FFE38A 0,#FFC53D 45%,#F5A623 100%);padding-block:clamp(40px,5vw,64px);color:#16203A}
+#jclub .rays{position:absolute;left:-20%;top:50%;width:90vmax;height:90vmax;margin-top:-45vmax;border-radius:50%;background:repeating-conic-gradient(#ffffff38 0 9deg,transparent 9deg 18deg);animation:jcspin 40s linear infinite;pointer-events:none;-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
+@keyframes jcspin{to{transform:rotate(360deg)}}
+#jclub .fl{position:absolute;bottom:-40px;font-size:var(--s,26px);opacity:0;animation:jcfloat var(--d,9s) linear var(--w,0s) infinite;pointer-events:none;filter:drop-shadow(0 3px 2px #A86A0055)}
+@keyframes jcfloat{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(calc(-1 * var(--h,520px))) rotate(var(--r,200deg));opacity:0}}
+#jclub .jw{position:relative;z-index:1;display:grid;grid-template-columns:minmax(220px,.8fr) 1.3fr minmax(260px,.9fr);gap:clamp(18px,3vw,40px);align-items:center}
+#jclub .art{position:relative;height:300px}
+#jclub .art .bdg{position:absolute;left:0;top:30px;animation:jcwob 5s ease-in-out infinite}
+#jclub .art .bdg svg{width:200px;height:200px;filter:drop-shadow(0 14px 16px #A86A0066)}
+@keyframes jcwob{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.06)}}
+#jclub .art .jk{position:absolute;right:-10px;bottom:-30px;height:330px;width:auto;filter:drop-shadow(0 14px 16px #0003);animation:jchop 2.4s cubic-bezier(.4,0,.3,1) infinite;transform-origin:50% 100%}
+@keyframes jchop{0%,100%{transform:translateY(0)}45%{transform:translateY(-22px) rotate(-3deg)}55%{transform:translateY(-22px) rotate(-3deg)}}
+#jclub .kk{display:inline-flex;align-items:center;gap:8px;background:#16203A;color:#FFC53D;font-family:var(--fd);font-weight:600;border-radius:999px;padding:6px 14px;font-size:15px}
+#jclub h2{font-size:clamp(34px,4.6vw,58px);margin:12px 0 8px;line-height:1.02;text-shadow:0 3px 0 #ffffff80}
+#jclub h2 .wig{display:inline-block;animation:jcword 2.6s ease-in-out infinite}
+#jclub h2 .wig:nth-child(2){animation-delay:.25s}#jclub h2 .wig:nth-child(3){animation-delay:.5s}
+@keyframes jcword{0%,70%,100%{transform:none}80%{transform:translateY(-8px) rotate(-3deg)}90%{transform:translateY(2px) rotate(2deg)}}
+#jclub p.l{font-size:18px;margin:0 0 16px;max-width:520px;color:#3A2A00}
+#jclub .how{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+#jclub .how span{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:7px 14px 7px 7px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #D99A14}
+#jclub .how i{width:28px;height:28px;border-radius:50%;background:#E5412D;color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--fd)}
+#jclub .tk{position:relative;background:#fff;border-radius:30px;padding:24px 22px 22px;text-align:center;box-shadow:0 10px 0 #D99A14,0 24px 40px #A86A0040;transform:rotate(2deg);animation:jctk 4s ease-in-out infinite}
+@keyframes jctk{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-1deg) translateY(-6px)}}
+#jclub .tk::before,#jclub .tk::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#F7B733}
+#jclub .tk::before{left:-13px}#jclub .tk::after{right:-13px}
+#jclub .coin{position:relative;width:132px;height:132px;margin:-70px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF4C2,#FFC53D 55%,#E09A12);border:5px solid #fff;box-shadow:0 0 0 4px #16203A,0 12px 20px #0003;display:grid;place-items:center;overflow:hidden;animation:jccoin 3s ease-in-out infinite}
+#jclub .coin b{font-family:var(--fd);font-size:42px;line-height:.9;color:#16203A}
+#jclub .coin small{display:block;font-weight:800;font-size:13px;color:#16203A}
+#jclub .coin::after{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,#ffffffcc,transparent);transform:rotate(20deg);animation:jcshine 3s ease-in-out infinite}
+@keyframes jccoin{0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}50%{transform:translateY(-8px) rotate(6deg) scale(1.06)}}
+@keyframes jcshine{0%,60%{left:-60%}100%{left:130%}}
+#jclub .tk h3{font-size:24px;margin:4px 0 4px}
+#jclub .tk p{margin:0 0 14px;color:#5B6683;font-size:15px}
+#jclub .tk .btn{width:100%;justify-content:center}
+#jclub .tk .sm{display:block;margin-top:10px;font-size:13px;color:#5B6683;font-weight:700}
+#jclub .tk .sm a{font-weight:800}
+#jclub .tk .kav{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:10px}
+#jclub .tk .kav b{font-family:var(--fd);font-size:22px;display:block}
+#jclub .tk .kbar{height:16px;border-radius:999px;background:#F3E3B5;overflow:hidden;margin:6px 0 4px}
+#jclub .tk .kbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#E5412D,#FF8A5B)}
+@media(max-width:1000px){#jclub .jw{grid-template-columns:1fr 1fr}#jclub .art{display:none}}
+@media(max-width:640px){
+ #jclub .jw{grid-template-columns:1fr;gap:56px}
+ #jclub h2{font-size:38px}
+ #jclub p.l{font-size:16px}
+ #jclub .how span{font-size:14px}
+ #jclub .tk{transform:none;animation:none}
+}
+@media(prefers-reduced-motion:reduce){#jclub *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1008,6 +1059,20 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
   <div><b data-n="239" data-s="K">239K</b><span>subscribing families</span></div>
   <div><b data-n="363" data-s="">363</b><span>episodes and counting</span></div>
   <div><b data-n="11" data-s="M">11M</b><span>views on the Ambulance Tour alone</span></div>
+ </div>
+</section>
+
+<section id="jclub" aria-labelledby="jch">
+ <div class="rays"></div><div id="jcfl" aria-hidden="true"></div>
+ <div class="wrap jw">
+  <div class="art" aria-hidden="true"><div class="bdg" id="jcb"></div><img class="jk" src="r/jack-jump.webp" alt=""></div>
+  <div>
+   <span class="kk">⭐ Free to join · Points and rewards</span>
+   <h2 id="jch"><span class="wig">The</span> <span class="wig">Cowboy Jack</span> <span class="wig">Club!</span></h2>
+   <p class="l">Kids earn sheriff stars for every episode they watch on our site. Stars unlock games, printables, new buddies and up to 20% off in the shop.</p>
+   <div class="how"><span><i>1</i>Watch</span><span><i>2</i>Spot the critter</span><span><i>3</i>Earn stars</span><span><i>4</i>Level up</span></div>
+  </div>
+  <div class="tk" id="jctk"></div>
  </div>
 </section>
 
@@ -1770,11 +1835,19 @@ if(paused)setPause(true);show(0);
   const txt=a.textContent.trim();open(id,(BY[id]&&BY[id].t)||lab||(txt&&!/watch|youtube|series|parent|meet/i.test(txt)?txt:''),a.href)},true);
  document.getElementById('tvx').onclick=close;m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('tvwrap'))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()})}
+// Cowboy Jack Club strip
+const jcDraw=()=>{if(!window.RB)return;const tk=document.getElementById('jctk');document.getElementById('jcb').innerHTML=RB.badge(3,200);
+ const k=RB.kid();
+ if(k){const l=RB.lvOf(k.stars),nx=RB.next(k);tk.innerHTML=`<div class="kav">${RB.avatar(k,64)}<div><b>Howdy, ${esc(k.name)}!</b>${esc(RB.LV[l].n)} · ${k.stars} ⭐</div></div>${nx?`<div class="kbar"><i style="width:${Math.max(4,nx.pct*100)}%"></i></div><p>${nx.need} stars to ${esc(RB.LV[nx.lv].n)}. That's about ${nx.eps} episode${nx.eps>1?'s':''}!</p>`:'<p>You\'re a Junior Sheriff. Top of the trail!</p>'}<a class="btn b1" href="#watch">Watch and earn stars</a><span class="sm"><a href="rewards.html#kid">See my badges and rewards</a></span>`;return}
+ tk.innerHTML=`<div class="coin" aria-hidden="true"><div><b>+${RB.SIGNUP}</b><small>free stars</small></div></div><h3>Free stars for joining!</h3><p>Sign up free and your kid starts with ${RB.SIGNUP} sheriff stars. That's almost the first level!</p><a class="btn b1" href="rewards.html#join">${RB.authed()?'Pick who\'s watching':'Join free, get '+RB.SIGNUP+' stars'}</a><span class="sm">${RB.authed()?'':'Already a member? <a href="rewards.html#login">Log in</a>'}</span>`};
+{const fl=document.getElementById('jcfl'),E=['⭐','⭐','🌟','⭐','🤠','⭐','✨'];fl.innerHTML=Array.from({length:16},(_,i)=>`<span class="fl" style="left:${(i*6.3+Math.random()*4)%100}%;--s:${18+Math.random()*22|0}px;--d:${7+Math.random()*6}s;--w:${-Math.random()*12}s;--r:${(Math.random()*360-180)|0}deg;--h:${420+Math.random()*200|0}px">${E[i%E.length]}</span>`).join('')}
+jcDraw();
+
 // Junior Deputies nav chip + refresh when coming back to the page
 const rbNav=()=>{if(!window.RB)return;RB.load();const a=document.querySelector('nav .loginb'),k=RB.kid();
  if(k){a.classList.add('rbk');a.href='rewards.html#kid';a.setAttribute('aria-label',k.name+': '+k.stars+' stars');a.title=k.name+' · '+RB.LV[RB.lvOf(k.stars)].n;a.innerHTML=RB.avatar(k,38)+'<span>'+k.stars+' ⭐</span>'}
  else{a.classList.remove('rbk');a.href=RB.authed()?'rewards.html#who':'rewards.html';a.setAttribute('aria-label',RB.authed()?"Who's watching?":'Family log in');a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>'+(RB.authed()?'Who\'s watching?':'Log in')+'</span>'}};
-window.rbRefresh=()=>{rbNav();drawDL();lockB();drawC()};rbNav();
+window.rbRefresh=()=>{rbNav();drawDL();lockB();drawC();jcDraw()};rbNav();
 addEventListener('pageshow',e=>{if(e.persisted)rbRefresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)rbRefresh()});
 
 // intro

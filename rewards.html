@@ -300,8 +300,8 @@ footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-
    </form>
    <div class="hint"><b>Demo family:</b> <code>parent@cowboyjack.show</code> / <code>giddyup</code><br><button type="button" class="pill" id="fill" style="margin-top:8px;min-height:36px">Fill in demo login</button></div>
   </div>
-  <div class="card">
-   <h3>Create a family account</h3><p>Free. One parent account, as many kids as you like.</p>
+  <div class="card" id="join">
+   <h3>Create a family account</h3><p>Free. Every kid profile starts with <b>25 free stars</b>.</p>
    <form class="f" id="sf" novalidate>
     <label>Your name<input type="text" id="sn" autocomplete="name" required></label>
     <label>Email<input type="email" id="se" autocomplete="email" required></label>
@@ -337,14 +337,14 @@ const views=['home','who','kid','parent'];
 const go=h=>{location.hash=h};
 function route(){
  let h=(location.hash||'#home').slice(1);
- if(h==='login'||h==='how')h='home';
+ if(h==='login'||h==='how'||h==='join')h='home';
  if(!R.authed()&&h!=='home')h='home';
- if(R.authed()&&h==='home'&&!/^(login|how)$/.test(location.hash.slice(1)))h=R.kid()?'kid':'who';
+ if(R.authed()&&h==='home'&&!/^(login|how|join)$/.test(location.hash.slice(1)))h=R.kid()?'kid':'who';
  if(h==='kid'&&!R.kid())h='who';
  views.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
  head(h);
  if(h==='home')home();if(h==='who')who();if(h==='kid')kidV();if(h==='parent')parentV();
- if(location.hash==='#login'||location.hash==='#how'){const t=document.getElementById(location.hash.slice(1));t&&setTimeout(()=>t.scrollIntoView(),0)}else scrollTo(0,0);
+ if(location.hash==='#login'||location.hash==='#how'||location.hash==='#join'){const t=document.getElementById(location.hash.slice(1));t&&setTimeout(()=>t.scrollIntoView(),0)}else scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 function head(v){
@@ -372,7 +372,7 @@ $('#fill').onclick=()=>{$('#le').value=R.DEMO_EMAIL;$('#lp').value=R.DEMO_PW;$('
 $('#lf').onsubmit=e=>{e.preventDefault();if(R.login($('#le').value,$('#lp').value)){$('#lerr').textContent='';go('#who')}else $('#lerr').textContent='That email and password don\'t match. Try the demo login below.'};
 $('#sf').onsubmit=e=>{e.preventDefault();const n=$('#sn').value.trim(),em=$('#se').value.trim(),pw=$('#sp').value,k=$('#sk').value.trim();
  const er=!n?'Add your name.':!/^\S+@\S+\.\S+$/.test(em)?'Add a valid email.':pw.length<6?'Use at least 6 characters for the password.':!k?'Add a nickname for your kid.':!$('#sc').checked?'Please give parent consent to continue.':'';
- $('#serr').textContent=er;if(er)return;R.signup(n,em,pw,k);go('#who')};
+ $('#serr').textContent=er;if(er)return;R.signup(n,em,pw,k);go('#who');setTimeout(()=>R.toast(`Welcome to the club! ${esc(k)} starts with ${R.SIGNUP} free stars ⭐`),400)};
 // who's watching
 function who(){
  const kids=R.s.kids;
@@ -448,7 +448,7 @@ function parentV(){
   if(b.id==='dd'){const blob=new Blob([JSON.stringify({account:s.auth,kids:s.kids},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cowboy-jack-family-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return}
   if(b.id==='rs'){if(b.dataset.sure){R.reset();go('#home');route()}else{b.dataset.sure=1;b.textContent='Tap again to delete everything'}return}};
  $('#dm').onchange=e=>{s.demo=e.target.checked;R.save();R.toast(s.demo?'Demo mode on: episodes count after 30 seconds.':'Demo mode off: kids need to watch most of the episode.')};
- $('#ak').onsubmit=e=>{e.preventDefault();const n=$('#akn').value.trim();if(!n)return;R.addKid(n);parentV()};
+ $('#ak').onsubmit=e=>{e.preventDefault();const n=$('#akn').value.trim();if(!n)return;R.addKid(n);parentV();R.toast(`${esc(n)} joined with ${R.SIGNUP} free stars ⭐`)};
 }
 route();
 </script>
