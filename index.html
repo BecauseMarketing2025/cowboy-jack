@@ -340,6 +340,15 @@ nav .links button[aria-expanded=true]::after{transform:rotate(-135deg) translate
 
 
 /* adventures animated shorts */
+#book{background:radial-gradient(120% 90% at 50% 0%,#FFF6D8 0,#FFE6A3 100%);color:#16203A;padding:clamp(48px,7vw,90px) max(5vw,16px);overflow:hidden}
+#book .bhead{text-align:center;max-width:720px;margin:0 auto 26px}#book .kick{color:#B8321F;justify-content:center}#book h2{margin:0;color:#16203A}#book .bhead p{margin:8px auto 0;color:#4A5675}
+#book .fbk{--pw:min(440px,45vw)}
+#book .bbuy{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:24px}
+#book .bopt{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:14px 16px 14px 20px;box-shadow:0 6px 0 #E8C766}
+#book .bopt b{font-family:var(--fd);font-size:28px;color:#16203A;line-height:1}#book .bopt small{display:block;color:#4A5675;font-size:14px;margin-top:4px}
+#book .bopt s{color:#4A5675;font-size:16px;margin-left:6px}#book .bopt .mp{display:block;color:#1E7A3A;font-weight:800;font-size:13px}
+#book .bopt .btn{min-height:46px;font-size:16px;padding:0 20px}
+#book .bnote{text-align:center;color:#4A5675;font-size:14px;margin:14px auto 0;max-width:640px}
 #adv{background:radial-gradient(120% 120% at 80% 0%,#2A3D69 0,#16203A 60%);color:#fff;padding:clamp(40px,6vw,70px) max(5vw,16px);overflow:hidden;position:relative}
 #adv::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff26 1.5px,transparent 1.5px);background-size:28px 28px;opacity:.5;pointer-events:none}
 #adv .ahead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px;position:relative}
@@ -1233,6 +1242,13 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
  </div>
 </section>
 
+<section id="book" aria-labelledby="bkh">
+ <div class="bhead"><div class="kick">New · Color-along storybook</div><h2 id="bkh">Cowboy Jack and the Big Dino Egg</h2><p>A 12-page coloring adventure: Jack finds a giant egg on the farm, hauls it by truck and train past a rumbling volcano, and helps a baby dino find her mama. Flip through it below.</p></div>
+ <div id="flipbk" aria-label="Coloring book preview, use the arrow keys to turn pages"></div>
+ <div class="bbuy" id="bkbuy"></div>
+ <p class="bnote">Digital download is a printable PDF, sized for US Letter paper. Print it as many times as your crew needs.</p>
+</section>
+
 <section id="request" class="band" aria-label="Request a video">
  <div class="wrap">
   <img class="rqb" src="r/request-banner.webp" alt="Request a video and win a prize in our merch shop">
@@ -1288,7 +1304,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
   <p class="lede dt">Gear for little explorers, designed to be worn on the next real-life adventure. Every order helps keep new episodes coming.</p><p class="lede mo">Gear for little explorers. Swipe to browse.</p>
   <div id="shopperk"></div>
   <div id="prods"></div>
-  <div style="text-align:center;margin-top:26px"><a class="btn b1" href="shop.html">Shop all 16 items</a></div>
+  <div style="text-align:center;margin-top:26px"><a class="btn b1" href="shop.html">Shop all 17 items</a></div>
  </div>
 </section>
 
@@ -1390,7 +1406,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 <footer class="site">
  <div class="wrap">
   <div><span class="logo big"><img src="r/logo.webp" alt="Cowboy Jack"></span><p style="margin-top:12px">Educational field trips for kids, filmed across Texas and beyond since 2021.</p></div>
-  <div><h4>Watch</h4><a href="https://www.youtube.com/@CowboyJackShow" target="_blank" rel="noopener">YouTube</a><a href="#watch">Episode explorer</a><a href="#where">Streaming platforms</a><a href="#adv">Animated shorts</a></div>
+  <div><h4>Watch</h4><a href="https://www.youtube.com/@CowboyJackShow" target="_blank" rel="noopener">YouTube</a><a href="#watch">Episode explorer</a><a href="#where">Streaming platforms</a><a href="#adv">Animated shorts</a><a href="#book">Coloring book</a></div>
   <div><h4>Families</h4><a href="#free">Free printables</a><a href="#shop">Shop</a><a href="#club">Saturday club</a><a href="#tour">Live tour</a></div>
   <div><h4>Follow</h4><a href="https://www.instagram.com/cowboyjackshow" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/cowboyjackshow" target="_blank" rel="noopener">Facebook</a><a href="#partners">Partner with us</a><a href="rewards.html">Junior Deputies</a><a href="admin.html">Team login</a></div>
   <div class="kfkcol"><a class="kfkf" href="#kfk"><img src="r/kfk-badge.webp" alt="Kontent for Kids Creator Network member badge"><span>Member of the Kontent for Kids creator network</span></a></div>
@@ -1410,6 +1426,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 <div id="modal" role="dialog" aria-modal="true" aria-label="Episode details"><div class="box"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
 
 <script src="rewards.js"></script>
+<script src="flipbook.js"></script>
 <script>
 {
 const CATS={
@@ -1627,6 +1644,7 @@ document.getElementById('press').innerHTML=[
 
 // shop
 const PR=[
+ {id:'colorbook',n:'Coloring Book: The Big Dino Egg',p:9.99,ps:[9.99,2.99],dg:[0,1],r:'New',img:'m-colorbook',sz:['Printed $9.99','Digital $2.99']},
  {id:'cap',n:'Embroidered Trucker Cap',p:24,r:'Bestseller pick',img:'m-cap',sz:['Kids','Adult']},
  {id:'tee',n:'Cowboy Jack Tee',p:22,r:'New',img:'m-tee',sz:['2T to 4T','Kids S to L','Adult']},
  {id:'backpack',n:'Adventure Backpack',p:38,r:'Back to school',img:'m-backpack',sz:['Kids']},
@@ -1644,6 +1662,7 @@ const PR=[
  {id:'tabcase',n:'Rugged Tablet Case',p:36,r:'Kid-proof',img:'m-tabcase',sz:['iPad 10.9 in','iPad mini']},
  {id:'phonecase',n:'Lasso Phone Case',p:28,img:'m-phonecase',sz:['iPhone 16','iPhone 16 Pro']}
 ];
+const pp=(p,s)=>p.ps?p.ps[s]||p.p:p.p,isDg=l=>{const p=PR.find(x=>x.id===l.id);return !!(p&&p.dg&&p.dg[l.s])};
 const pimg=p=>`<img src="r/${p.img}.webp" alt="${esc(p.n)}" loading="lazy">`;
 const sel={};PR.forEach(p=>sel[p.id]={c:0,s:0});
 const prods=document.getElementById('prods');
@@ -1652,15 +1671,15 @@ const drawSP=()=>{const el=document.getElementById('shopperk');if(!window.RB){el
   el.innerHTML=`${RB.badge(pk.lv,48)}<div class="t"><h4>Your family is <em>${esc(l.n)}</em>: ${[l.off?l.off+'% off':'',l.ship?'free shipping':''].filter(Boolean).join(' + ')}</h4><p>Member prices shown below and applied at checkout.${nx?` ${esc(best.name)} is ${nx.eps} episode${nx.eps>1?'s':''} from ${RB.LV[nx.lv].off}% off${RB.LV[nx.lv].ship&&!l.ship?' + free shipping':''}.`:''}</p></div><a href="shop.html">Shop all →</a>`}
  else if(pk){el.innerHTML=`${RB.badge(pk.lv,48)}<div class="t"><h4>Shop savings start at <em>Trail Buddy</em></h4><p>Watch a few episodes to unlock 5% off, then free shipping and up to 20% off.</p></div><a href="rewards.html#kid">See my stars →</a>`}
  else el.innerHTML=''};
-const drawP=()=>{drawSP();const pk=window.RB&&RB.perks(),off=pk&&pk.off?pk.off:0;prods.innerHTML=PR.map(p=>{const s=sel[p.id];return `<div class="prod rv"><div class="pa">${p.r?`<span class="ribbon">${p.r}</span>`:''}${pimg(p)}</div><div class="pi"><h4>${p.n}</h4><div class="pr">${off?`$${(p.p*(1-off/100)).toFixed(2).replace(/\.00$/,'')}<s>$${p.p}</s><span class="mp">${off}% member price</span>`:`$${p.p}`}</div><div class="sz" aria-label="Size">${p.sz.map((z,i)=>`<button aria-pressed="${i===s.s}" data-p="${p.id}" data-s="${i}">${z}</button>`).join('')}</div><button class="btn b1 add" data-add="${p.id}">Add to saddlebag</button></div></div>`}).join('')};
+const drawP=()=>{drawSP();const pk=window.RB&&RB.perks(),off=pk&&pk.off?pk.off:0;prods.innerHTML=PR.map(p=>{const s=sel[p.id],P=pp(p,s.s);return `<div class="prod rv"><div class="pa">${p.r?`<span class="ribbon">${p.r}</span>`:''}${pimg(p)}</div><div class="pi"><h4>${p.n}</h4><div class="pr">${off?`$${(P*(1-off/100)).toFixed(2).replace(/\.00$/,'')}<s>$${P}</s><span class="mp">${off}% member price</span>`:`$${P}`}</div><div class="sz" aria-label="${p.ps?'Format':'Size'}">${p.sz.map((z,i)=>`<button aria-pressed="${i===s.s}" data-p="${p.id}" data-s="${i}">${z}</button>`).join('')}</div><button class="btn b1 add" data-add="${p.id}">Add to saddlebag</button></div></div>`}).join('')};
 drawP();
 let cart=[];try{cart=JSON.parse(localStorage.getItem('cj-cart2')||'[]').filter(l=>PR.some(p=>p.id===l.id&&p.sz[l.s]))}catch(e){}
 const drawer=document.getElementById('drawer');
 const drawC=()=>{document.getElementById('cartn').textContent=cart.reduce((a,l)=>a+l.q,0);
- document.getElementById('lines').innerHTML=cart.length?cart.map((l,i)=>{const p=PR.find(x=>x.id===l.id);return `<div class="ln"><span class="lnimg">${pimg(p)}</span><div><b>${p.n}</b><div style="font-size:14px;color:var(--soft)">${p.sz[l.s]} · $${p.p}</div></div><div class="q"><button data-dq="${i}" aria-label="Fewer">−</button><b>${l.q}</b><button data-iq="${i}" aria-label="More">+</button></div></div>`}).join(''):'<div style="padding:24px 0;text-align:center;color:var(--soft)"><img src="r/jk-angry.webp" alt="" style="width:120px;height:auto;display:block;margin:0 auto 12px"><p style="margin:0">Your saddlebag is empty. Go grab a hat, partner.</p></div>';
- const st=cart.reduce((a,l)=>a+l.q*PR.find(x=>x.id===l.id).p,0),pk=window.RB&&RB.perks(),mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
- const off=pk&&pk.off?Math.round(st*pk.off)/100:0,shp=!cart.length||(pk&&pk.ship)?0:RB.SHIP,lvn=pk?RB.LV[pk.lv].n:'';
- document.getElementById('cartx').innerHTML=cart.length?`<div><span>Subtotal</span><span>${mo(st)}</span></div>${off?`<div class="pk"><span>${esc(lvn)} perk (${pk.off}% off)</span><span>−${mo(off)}</span></div>`:''}<div${pk&&pk.ship?' class="pk"':''}><span>Shipping${pk&&pk.ship?' ('+esc(lvn)+' perk)':''}</span><span>${shp?mo(shp):'FREE'}</span></div>${!pk?`<span class="nudge">Junior Deputies families save up to 20% plus free shipping. <a href="rewards.html">Log in</a></span>`:''}`:'';
+ document.getElementById('lines').innerHTML=cart.length?cart.map((l,i)=>{const p=PR.find(x=>x.id===l.id);return `<div class="ln"><span class="lnimg">${pimg(p)}</span><div><b>${p.n}</b><div style="font-size:14px;color:var(--soft)">${p.sz[l.s]}${p.ps?'':' · $'+p.p}</div></div><div class="q"><button data-dq="${i}" aria-label="Fewer">−</button><b>${l.q}</b><button data-iq="${i}" aria-label="More">+</button></div></div>`}).join(''):'<div style="padding:24px 0;text-align:center;color:var(--soft)"><img src="r/jk-angry.webp" alt="" style="width:120px;height:auto;display:block;margin:0 auto 12px"><p style="margin:0">Your saddlebag is empty. Go grab a hat, partner.</p></div>';
+ const st=cart.reduce((a,l)=>a+l.q*pp(PR.find(x=>x.id===l.id),l.s),0),allDg=cart.every(isDg),pk=window.RB&&RB.perks(),mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
+ const off=pk&&pk.off?Math.round(st*pk.off)/100:0,shp=!cart.length||allDg||(pk&&pk.ship)?0:RB.SHIP,lvn=pk?RB.LV[pk.lv].n:'';
+ document.getElementById('cartx').innerHTML=cart.length?`<div><span>Subtotal</span><span>${mo(st)}</span></div>${off?`<div class="pk"><span>${esc(lvn)} perk (${pk.off}% off)</span><span>−${mo(off)}</span></div>`:''}<div${pk&&pk.ship?' class="pk"':''}><span>Shipping${allDg?' (digital download)':pk&&pk.ship?' ('+esc(lvn)+' perk)':''}</span><span>${shp?mo(shp):'FREE'}</span></div>${!pk?`<span class="nudge">Junior Deputies families save up to 20% plus free shipping. <a href="rewards.html">Log in</a></span>`:''}`:'';
  document.getElementById('sub').textContent=mo(st-off+shp);
  try{localStorage.setItem('cj-cart2',JSON.stringify(cart))}catch(e){}};
 drawC();
@@ -1672,6 +1691,15 @@ prods.onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.c!==undefined)sel[b.dataset.p].c=+b.dataset.c;if(b.dataset.s!==undefined)sel[b.dataset.p].s=+b.dataset.s;drawP()};
 document.getElementById('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.iq)cart[+b.dataset.iq].q++;if(b.dataset.dq){const i=+b.dataset.dq;cart[i].q--;if(!cart[i].q)cart.splice(i,1)}drawC()};
+
+// coloring book flip book + buy options
+{const bk=PR.find(p=>p.id==='colorbook');
+ CJFlip.mount(document.getElementById('flipbk'),{pages:Array.from({length:13},(_,i)=>'r/book/b'+String(i).padStart(2,'0')+'.webp'),back:'r/logo.webp',title:'Cowboy Jack and the Big Dino Egg'});
+ const mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
+ const drawBk=()=>{const pk=window.RB&&RB.perks(),off=pk&&pk.off?pk.off:0;
+  document.getElementById('bkbuy').innerHTML=[['Printed book','Shipped to your door',0],['Digital download','Printable PDF, instant',1]].map(([t,d,i])=>{const P=bk.ps[i];return `<div class="bopt"><div><b>${off?mo(P*(1-off/100)):mo(P)}${off?`<s>${mo(P)}</s>`:''}</b><small>${t} · ${d}</small>${off?`<span class="mp">${off}% member price</span>`:''}</div><button class="btn b1" data-bk="${i}">Add to saddlebag</button></div>`}).join('')};
+ drawBk();addEventListener('pageshow',drawBk);document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawBk()});
+ document.getElementById('bkbuy').onclick=e=>{const b=e.target.closest('[data-bk]');if(!b)return;const s=+b.dataset.bk;const ex=cart.find(l=>l.id==='colorbook'&&l.s===s);ex?ex.q++:cart.push({id:'colorbook',c:0,s,q:1});drawC();openD()};}
 document.getElementById('cartb').onclick=openD;document.getElementById('dx').onclick=closeD;
 scrim.onclick=()=>{closeD();closeM()};
 document.getElementById('chk').onclick=()=>{if(!cart.length){document.getElementById('chkmsg').textContent='Your saddlebag is empty.';return}location.href='shop.html#checkout'};
