@@ -92,6 +92,14 @@ aside.flt{position:sticky;top:96px;align-self:start;background:#fff;border:2px s
 .empty img{width:140px;height:auto}
 
 /* product modal */
+#bko{position:fixed;inset:0;z-index:95;background:#16203Aee;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+#bko.on{opacity:1;visibility:visible;transition:opacity .2s}
+#bko .bkin{position:relative;width:min(1000px,100%);text-align:center}
+#bko h3{font-family:var(--fd);color:#fff;font-size:24px;margin:0 50px 14px}
+#bko .fbk{--pw:min(460px,46vw)}#bko .fbk .bar span{color:#fff}#bko .fbk .bar button{background:#fff;color:#16203A}
+#bko .bkb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#bko .bx{top:-6px;right:0}
+.card .look{border:0;background:none;color:var(--sky);font-weight:800;font-size:14px;padding:0;text-align:left;cursor:pointer;text-decoration:underline}
 .md{position:fixed;inset:0;z-index:90;background:#16203Aaa;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .md.on{opacity:1;visibility:visible;transition:opacity .2s}
 .mbox{width:min(880px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:28px;display:grid;grid-template-columns:1fr 1fr;position:relative}
@@ -290,13 +298,15 @@ footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-betwe
 <aside id="drawer" aria-label="Cart"><header><h3>Your saddlebag</h3><button class="x" id="dx" aria-label="Close cart">×</button></header><div id="lines"></div><footer id="dfoot"></footer></aside>
 <div id="toast" role="status"></div>
 
-<script src="rewards.js"></script>
+<div id="bko" role="dialog" aria-modal="true" aria-label="Look inside the coloring book"><div class="bkin"><button class="x bx" aria-label="Close">×</button><h3>Cowboy Jack and the Big Dino Egg</h3><div id="bkfl"></div><div class="bkb"><button class="btn" data-bka="0">Printed book · $9.99</button><button class="btn b2" data-bka="1">Digital download · $2.99</button></div></div></div>
+<script src="rewards.js"></script><script src="flipbook.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=RB.esc;
 const mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
 // catalog: same products and prices as the homepage shelf, plus categories for filtering
 const PR=[
+{id:'colorbook',n:'Coloring Book: The Big Dino Egg',p:9.99,ps:[9.99,2.99],dg:[0,1],r:'New',img:'m-colorbook',sz:['Printed book','Digital download (PDF)'],cat:'School & art',for:'Kids',book:1,d:'A 12-page color-along adventure: Cowboy Jack finds a giant egg on the farm and rides by truck and train past a rumbling volcano to help a baby dino find her mama. Ends with a draw-your-own-adventure page. Printed on heavy paper, or download the printable PDF and print as many copies as you like.'},
  {id:'cap',n:'Embroidered Trucker Cap',p:24,r:'Bestseller pick',img:'m-cap',sz:['Kids','Adult'],cat:'Apparel',for:'Everyone',d:'A mesh-back trucker cap with Jack\'s badge logo stitched on the front. Snapback fit.'},
  {id:'tee',n:'Cowboy Jack Tee',p:22,r:'New',img:'m-tee',sz:['2T to 4T','Kids S to L','Adult'],cat:'Apparel',for:'Everyone',d:'Soft cotton tee in sizes from toddler to grown-up, so the whole crew can match.'},
  {id:'backpack',n:'Adventure Backpack',p:38,r:'Back to school',img:'m-backpack',sz:['Kids'],cat:'Bags & lunch',for:'Kids',d:'Kid-sized backpack with padded straps and room for a lunchbox and a field trip notebook.'},
@@ -314,6 +324,7 @@ const PR=[
  {id:'tabcase',n:'Rugged Tablet Case',p:36,r:'Kid-proof',img:'m-tabcase',sz:['iPad 10.9 in','iPad mini'],cat:'Tech',for:'Kids',d:'A thick, drop-friendly tablet case with a handle and stand.'},
  {id:'phonecase',n:'Lasso Phone Case',p:28,img:'m-phonecase',sz:['iPhone 16','iPhone 16 Pro'],cat:'Tech',for:'Grown-ups',d:'A slim phone case with Jack\'s lasso design.'}
 ];
+const pp=(p,s)=>p.ps?p.ps[s]||p.p:p.p,isDg=l=>{const p=BYID[l.id];return !!(p&&p.dg&&p.dg[l.s])};
 const BYID=Object.fromEntries(PR.map(p=>[p.id,p]));
 const CATS=[...new Set(PR.map(p=>p.cat))],FORS=['Kids','Grown-ups','Everyone'],PRICES=[['u10','Under $10',p=>p<10],['10-25','$10 to $25',p=>p>=10&&p<=25],['o25','Over $25',p=>p>25]];
 const F={cat:new Set(),fr:new Set(),pr:new Set(),q:'',sort:'feat'};
@@ -322,10 +333,10 @@ let cart=[];try{cart=JSON.parse(localStorage.getItem('cj-cart2')||'[]').filter(l
 const saveC=()=>{try{localStorage.setItem('cj-cart2',JSON.stringify(cart))}catch(e){}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
 let shipSpeed='std';
-const totals=()=>{const pk=RB.perks(),st=cart.reduce((a,l)=>a+l.q*BYID[l.id].p,0),off=pk&&pk.off?Math.round(st*pk.off)/100:0;
- const base=!cart.length?0:(pk&&pk.ship?0:RB.SHIP),ship=shipSpeed==='exp'&&cart.length?base+6:base;
- return{pk,st,off,ship,base,tot:st-off+ship,lvn:pk?RB.LV[pk.lv].n:''}};
-const sumHTML=t=>`<div><span>Subtotal</span><span>${mo(t.st)}</span></div>${t.off?`<div class="pk"><span>${esc(t.lvn)} perk (${t.pk.off}% off)</span><span>−${mo(t.off)}</span></div>`:''}<div${t.pk&&t.pk.ship&&shipSpeed==='std'?' class="pk"':''}><span>Shipping${shipSpeed==='exp'?' (express)':''}${t.pk&&t.pk.ship?' · '+esc(t.lvn)+' perk':''}</span><span>${t.ship?mo(t.ship):'FREE'}</span></div><div class="tot"><span>Total</span><span>${mo(t.tot)}</span></div>`;
+const totals=()=>{const pk=RB.perks(),st=cart.reduce((a,l)=>a+l.q*pp(BYID[l.id],l.s),0),dgo=cart.length&&cart.every(isDg),off=pk&&pk.off?Math.round(st*pk.off)/100:0;
+ const base=!cart.length||dgo?0:(pk&&pk.ship?0:RB.SHIP),ship=shipSpeed==='exp'&&cart.length&&!dgo?base+6:base;
+ return{pk,st,off,ship,base,dgo,tot:st-off+ship,lvn:pk?RB.LV[pk.lv].n:''}};
+const sumHTML=t=>`<div><span>Subtotal</span><span>${mo(t.st)}</span></div>${t.off?`<div class="pk"><span>${esc(t.lvn)} perk (${t.pk.off}% off)</span><span>−${mo(t.off)}</span></div>`:''}<div${t.pk&&t.pk.ship&&shipSpeed==='std'?' class="pk"':''}><span>${t.dgo?'Shipping (digital download)':`Shipping${shipSpeed==='exp'?' (express)':''}${t.pk&&t.pk.ship?' · '+esc(t.lvn)+' perk':''}`}</span><span>${t.ship?mo(t.ship):'FREE'}</span></div><div class="tot"><span>Total</span><span>${mo(t.tot)}</span></div>`;
 // header + perk banner
 function head(){RB.load();const k=RB.kid(),me=$('#me');
  me.innerHTML=k?`<a class="me" href="rewards.html#kid" aria-label="${esc(k.name)}: ${k.stars} stars">${RB.avatar(k,38)}<span class="dt">${k.stars} ⭐</span></a>`:RB.authed()?`<a class="pill" href="rewards.html#who">Who's watching?</a>`:`<a class="pill" href="rewards.html#login">Log in<span class="dt">&nbsp;for perks</span></a>`;
@@ -339,14 +350,14 @@ function head(){RB.load();const k=RB.kid(),me=$('#me');
 const opt=(name,val,label,n)=>`<label class="o"><input type="checkbox" data-g="${name}" value="${esc(val)}"> ${esc(label)}<small>${n}</small></label>`;
 $('#fcat').innerHTML=CATS.map(c=>opt('cat',c,c,PR.filter(p=>p.cat===c).length)).join('');
 $('#ffor').innerHTML=FORS.map(c=>opt('fr',c,c==='Everyone'?'The whole family':c,PR.filter(p=>p.for===c).length)).join('');
-$('#fpr').innerHTML=PRICES.map(([k,l,f])=>opt('pr',k,l,PR.filter(p=>f(p.p)).length)).join('');
+$('#fpr').innerHTML=PRICES.map(([k,l,f])=>opt('pr',k,l,PR.filter(p=>(p.ps||[p.p]).some(f)).length)).join('');
 const chips=()=>{$('#chips').innerHTML=`<button data-c="" aria-pressed="${!F.cat.size}">All</button>`+CATS.map(c=>`<button data-c="${esc(c)}" aria-pressed="${F.cat.size===1&&F.cat.has(c)}">${esc(c)}</button>`).join('')};
 const syncChecks=()=>document.querySelectorAll('#flt input[data-g]').forEach(i=>i.checked=F[i.dataset.g].has(i.value));
 function draw(){chips();syncChecks();const pk=RB.perks(),q=F.q.trim().toLowerCase();
- let L=PR.filter(p=>(!F.cat.size||F.cat.has(p.cat))&&(!F.fr.size||F.fr.has(p.for)||(p.for==='Everyone'&&F.fr.size))&&(!F.pr.size||PRICES.some(([k,,f])=>F.pr.has(k)&&f(p.p)))&&(!q||(p.n+' '+p.cat+' '+p.d).toLowerCase().includes(q)));
+ let L=PR.filter(p=>(!F.cat.size||F.cat.has(p.cat))&&(!F.fr.size||F.fr.has(p.for)||(p.for==='Everyone'&&F.fr.size))&&(!F.pr.size||PRICES.some(([k,,f])=>F.pr.has(k)&&(p.ps||[p.p]).some(f)))&&(!q||(p.n+' '+p.cat+' '+p.d).toLowerCase().includes(q)));
  if(F.sort==='lo')L.sort((a,b)=>a.p-b.p);if(F.sort==='hi')L.sort((a,b)=>b.p-a.p);if(F.sort==='az')L.sort((a,b)=>a.n.localeCompare(b.n));
  $('#cnt').textContent=L.length+' of '+PR.length+' items';
- $('#grid').innerHTML=L.length?L.map(p=>{const mp=pk&&pk.off?p.p*(1-pk.off/100):0;return`<article class="card"><button class="im" data-v="${p.id}" aria-label="View ${esc(p.n)}">${p.r?`<span class="rib">${esc(p.r)}</span>`:''}<img src="r/${p.img}.webp" alt="" loading="lazy"></button><div class="bd"><h4><button data-v="${p.id}">${esc(p.n)}</button></h4><div class="pr">${mp?`<b>${mo(mp)}</b><s>${mo(p.p)}</s><span class="mem">${pk.off}% member price</span>`:`<b>${mo(p.p)}</b>`}</div><div class="meta">${esc(p.cat)} · ${p.sz.length>1?p.sz.length+' sizes':esc(p.sz[0])}</div><button class="btn add" data-q="${p.id}">Add to saddlebag</button></div></article>`}).join('')
+ $('#grid').innerHTML=L.length?L.map(p=>{const mp=pk&&pk.off?p.p*(1-pk.off/100):0;return`<article class="card"><button class="im" data-v="${p.id}" aria-label="View ${esc(p.n)}">${p.r?`<span class="rib">${esc(p.r)}</span>`:''}<img src="r/${p.img}.webp" alt="" loading="lazy"></button><div class="bd"><h4><button data-v="${p.id}">${esc(p.n)}</button></h4><div class="pr">${mp?`<b>${mo(mp)}</b><s>${mo(p.p)}</s><span class="mem">${pk.off}% member price</span>`:`<b>${mo(p.p)}</b>`}</div><div class="meta">${p.ps?`Printed or digital ${mo(Math.min(...p.ps))}`:`${esc(p.cat)} · ${p.sz.length>1?p.sz.length+' sizes':esc(p.sz[0])}`}</div>${p.book?`<button class="look" data-look="${p.id}">Look inside</button>`:''}<button class="btn add" data-q="${p.id}">Add to saddlebag</button></div></article>`}).join('')
   :`<div class="empty"><img src="r/jk-think.webp" alt=""><p>No gear matches those filters.</p><button class="btn b2" id="clr2">Clear filters</button></div>`;
 }
 $('#flt').addEventListener('change',e=>{const i=e.target.closest('input[data-g]');if(!i)return;F[i.dataset.g][i.checked?'add':'delete'](i.value);draw()});
@@ -360,13 +371,14 @@ $('#fdone').onclick=()=>{flt.classList.remove('on');$('#scrim').classList.remove
 // product modal
 const md=$('#md');let mv=null,lastF=null;
 function view(id){const p=BYID[id];if(!p)return;mv={id,s:0,q:1};lastF=document.activeElement;drawM();md.classList.add('on');setTimeout(()=>$('#mbox .x').focus(),40)}
-function drawM(){const p=BYID[mv.id],pk=RB.perks(),mp=pk&&pk.off?p.p*(1-pk.off/100):0;
- $('#mbox').innerHTML=`<button class="x" aria-label="Close">×</button><div class="mi"><img src="r/${p.img}.webp" alt="${esc(p.n)}"></div><div class="mt"><span class="mock" style="align-self:flex-start">${esc(p.cat)}</span><h2>${esc(p.n)}</h2><div class="pr">${mp?`<b>${mo(mp)}</b><s>${mo(p.p)}</s><span class="mem">${esc(RB.LV[pk.lv].n)} price</span>`:`<b>${mo(p.p)}</b>`}</div><p>${esc(p.d)}</p>
- <div><div class="lbl">${p.sz.length>1?'Size':'Option'}</div><div class="opt">${p.sz.map((z,i)=>`<button data-s="${i}" aria-pressed="${i===mv.s}">${esc(z)}</button>`).join('')}</div></div>
+function drawM(){const p=BYID[mv.id],pk=RB.perks(),P=pp(p,mv.s),mp=pk&&pk.off?P*(1-pk.off/100):0;
+ $('#mbox').innerHTML=`<button class="x" aria-label="Close">×</button><div class="mi"><img src="r/${p.img}.webp" alt="${esc(p.n)}"></div><div class="mt"><span class="mock" style="align-self:flex-start">${esc(p.cat)}</span><h2>${esc(p.n)}</h2><div class="pr">${mp?`<b>${mo(mp)}</b><s>${mo(P)}</s><span class="mem">${esc(RB.LV[pk.lv].n)} price</span>`:`<b>${mo(P)}</b>`}</div><p>${esc(p.d)}</p>${p.book?`<button class="btn b2" data-look="${p.id}" style="align-self:flex-start">📖 Flip through the book</button>`:''}
+ <div><div class="lbl">${p.ps?'Format':p.sz.length>1?'Size':'Option'}</div><div class="opt">${p.sz.map((z,i)=>`<button data-s="${i}" aria-pressed="${i===mv.s}">${esc(z)}${p.ps?' · '+mo(p.ps[i]):''}</button>`).join('')}</div></div>
  <div><div class="lbl">Quantity</div><div class="qty"><button data-dq aria-label="Fewer">−</button><b>${mv.q}</b><button data-iq aria-label="More">+</button></div></div>
- <button class="btn" data-addm>Add to saddlebag · ${mo((mp||p.p)*mv.q)}</button>${!pk?`<p style="font-size:14px">Junior Deputies families save up to 20%. <a href="rewards.html#login" style="font-weight:800">Log in</a></p>`:''}</div>`}
+ <button class="btn" data-addm>Add to saddlebag · ${mo((mp||P)*mv.q)}</button>${!pk?`<p style="font-size:14px">Junior Deputies families save up to 20%. <a href="rewards.html#login" style="font-weight:800">Log in</a></p>`:''}</div>`}
 $('#mbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('x')){closeM();return}
+ if(b.dataset.look){closeM();openBook();return}
  if(b.dataset.s!==undefined){mv.s=+b.dataset.s;drawM();return}
  if(b.hasAttribute('data-iq')){mv.q=Math.min(20,mv.q+1);drawM();return}
  if(b.hasAttribute('data-dq')){mv.q=Math.max(1,mv.q-1);drawM();return}
@@ -376,7 +388,7 @@ md.onclick=e=>{if(e.target===md)closeM()};
 // cart
 function add(id,s,q){const ex=cart.find(l=>l.id===id&&l.s===s);ex?ex.q+=q:cart.push({id,c:0,s,q});saveC();drawC();$('#cartb').animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(-12deg)'},{transform:'scale(1)'}],{duration:450})}
 function drawC(){const t=totals();$('#cartn').textContent=cart.reduce((a,l)=>a+l.q,0);
- $('#lines').innerHTML=cart.length?cart.map((l,i)=>{const p=BYID[l.id];return`<div class="ln"><img src="r/${p.img}.webp" alt=""><div><b>${esc(p.n)}</b><small>${esc(p.sz[l.s])} · ${mo(p.p)}</small></div><div class="q"><button data-dq="${i}" aria-label="Fewer">−</button><b>${l.q}</b><button data-iq="${i}" aria-label="More">+</button></div></div>`}).join('')
+ $('#lines').innerHTML=cart.length?cart.map((l,i)=>{const p=BYID[l.id];return`<div class="ln"><img src="r/${p.img}.webp" alt=""><div><b>${esc(p.n)}</b><small>${esc(p.sz[l.s])} · ${mo(pp(p,l.s))}</small></div><div class="q"><button data-dq="${i}" aria-label="Fewer">−</button><b>${l.q}</b><button data-iq="${i}" aria-label="More">+</button></div></div>`}).join('')
   :`<div style="padding:30px 0;text-align:center;color:var(--soft)"><img src="r/jk-angry.webp" alt="" style="width:110px;height:auto;display:block;margin:0 auto 10px"><p>Your saddlebag is empty. Go grab a hat, partner.</p></div>`;
  $('#dfoot').innerHTML=cart.length?`<div class="sum">${sumHTML(t)}</div>${!t.pk?`<div class="nudge">Junior Deputies families save up to 20% plus free shipping. <a href="rewards.html#login">Log in</a></div>`:''}<button class="btn" id="tock" style="width:100%">Checkout</button>`:'';
  const ck=$('#tock');if(ck)ck.onclick=()=>{closeD();startCo()};
@@ -386,8 +398,12 @@ const openD=()=>{$('#drawer').classList.add('on');$('#scrim').classList.add('on'
 const closeD=()=>{$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')};
 $('#cartb').onclick=openD;$('#dx').onclick=closeD;
 $('#scrim').onclick=()=>{closeD();flt.classList.remove('on')};
-$('#grid').onclick=e=>{const v=e.target.closest('[data-v]');if(v){view(v.dataset.v);return}const a=e.target.closest('[data-q]');if(a){add(a.dataset.q,0,1);toast('Added to your saddlebag');return}if(e.target.id==='clr2')clear()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(md.classList.contains('on'))closeM();else closeD()}});
+$('#grid').onclick=e=>{const lk=e.target.closest('[data-look]');if(lk){openBook();return}const v=e.target.closest('[data-v]');if(v){view(v.dataset.v);return}const a=e.target.closest('[data-q]');if(a){add(a.dataset.q,0,1);toast('Added to your saddlebag');return}if(e.target.id==='clr2')clear()};
+const bko=$('#bko');let bkf=null;
+function openBook(){if(!bkf)bkf=CJFlip.mount($('#bkfl'),{pages:Array.from({length:13},(_,i)=>'r/book/b'+String(i).padStart(2,'0')+'.webp'),back:'r/logo.webp',title:'Cowboy Jack and the Big Dino Egg'});else bkf.reset();bko.classList.add('on');setTimeout(()=>$('#bkfl').focus(),60)}
+const closeBook=()=>bko.classList.remove('on');
+bko.onclick=e=>{if(e.target===bko||e.target.closest('.bx')){closeBook();return}const b=e.target.closest('[data-bka]');if(b){add('colorbook',+b.dataset.bka,1);closeBook();openD()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(bko.classList.contains('on'))closeBook();else if(md.classList.contains('on'))closeM();else closeD()}});
 // checkout
 let step=1;
 function startCo(){if(!cart.length){toast('Your saddlebag is empty');return}document.body.classList.add('cko');$('#co').classList.add('on');if(location.hash!=='#checkout')history.pushState(null,'','#checkout');go(1);scrollTo(0,0)}
@@ -398,14 +414,14 @@ function go(n){step=n;['s1','s2','s3','s4'].forEach((id,i)=>$('#'+id).hidden=i+1
 function drawShip(){const pk=RB.perks(),free=pk&&pk.ship;
  $('#shipo').innerHTML=`<label><input type="radio" name="sp" value="std" ${shipSpeed==='std'?'checked':''}><span>Standard<small>5 to 7 business days</small></span><b>${free?'FREE':mo(RB.SHIP)}</b></label><label><input type="radio" name="sp" value="exp" ${shipSpeed==='exp'?'checked':''}><span>Express<small>2 to 3 business days${free?' · perk covers standard, you pay the $6 difference':''}</small></span><b>${mo((free?0:RB.SHIP)+6)}</b></label>`}
 $('#shipo').onchange=e=>{shipSpeed=e.target.value;drawSum()};
-function drawSum(){const t=totals();$('#osum').innerHTML=`<h3>Order summary</h3>${cart.map(l=>{const p=BYID[l.id];return`<div class="ln"><img src="r/${p.img}.webp" alt=""><div><b>${esc(p.n)}</b><small>${esc(p.sz[l.s])} · qty ${l.q}</small></div><b>${mo(p.p*l.q)}</b></div>`}).join('')}<div class="sum" style="margin-top:12px">${sumHTML(t)}</div>${t.pk?`<p class="nxt" style="margin:10px 0 0">${esc(t.lvn)} perks applied for your family.</p>`:`<div class="nudge" style="margin-top:10px">Junior Deputies families save up to 20% plus free shipping. <a href="rewards.html#login">Log in</a></div>`}<p class="nxt" style="margin:8px 0 0">Sales tax is calculated by Shopify in the live store.</p>`}
+function drawSum(){const t=totals();$('#osum').innerHTML=`<h3>Order summary</h3>${cart.map(l=>{const p=BYID[l.id];return`<div class="ln"><img src="r/${p.img}.webp" alt=""><div><b>${esc(p.n)}</b><small>${esc(p.sz[l.s])} · qty ${l.q}</small></div><b>${mo(pp(p,l.s)*l.q)}</b></div>`}).join('')}<div class="sum" style="margin-top:12px">${sumHTML(t)}</div>${t.pk?`<p class="nxt" style="margin:10px 0 0">${esc(t.lvn)} perks applied for your family.</p>`:`<div class="nudge" style="margin-top:10px">Junior Deputies families save up to 20% plus free shipping. <a href="rewards.html#login">Log in</a></div>`}<p class="nxt" style="margin:8px 0 0">Sales tax is calculated by Shopify in the live store.</p>`}
 $('#s1').onsubmit=e=>{e.preventDefault();const v=id=>$('#'+id).value.trim();
  const er=!/^\S+@\S+\.\S+$/.test(v('em'))?'Add a valid email.':!v('fn')||!v('lnm')?'Add a first and last name.':!v('ad')||!v('ct')?'Add a street address and city.':!/^\d{5}$/.test(v('zp'))?'Add a 5-digit ZIP code.':'';
  $('#e1').textContent=er;if(!er)go(2)};
 $('#s2').onsubmit=e=>{e.preventDefault();go(3)};
 $('#s3').onsubmit=e=>{e.preventDefault();const t=totals(),k=RB.kid(),n='CJ-'+(10000+Math.floor(Math.random()*89999));
- const items=cart.reduce((a,l)=>a+l.q,0);
- $('#s4').innerHTML=`<img src="r/jack-jump.webp" alt=""><span class="mock">Demo order · nothing was charged</span><h2>Yeehaw! Order ${n} is in.</h2><p>${items} item${items>1?'s':''} for ${mo(t.tot)}${t.off||t.pk&&t.pk.ship?`, and your ${esc(t.lvn)} perks saved you ${mo(t.off+(t.pk.ship?RB.SHIP:0))}`:''}. A receipt would go to ${esc($('#em').value.trim())}.</p>${k?`<p>${esc(k.name)}, keep watching to earn stars and bigger savings!</p>`:''}<p style="margin-top:18px"><a class="btn" href="index.html#watch">Watch an episode</a> <a class="btn b2" href="shop.html">Keep shopping</a></p>`;
+ const items=cart.reduce((a,l)=>a+l.q,0),hasDg=cart.some(isDg);
+ $('#s4').innerHTML=`<img src="r/jack-jump.webp" alt=""><span class="mock">Demo order · nothing was charged</span><h2>Yeehaw! Order ${n} is in.</h2><p>${items} item${items>1?'s':''} for ${mo(t.tot)}${t.off||t.pk&&t.pk.ship?`, and your ${esc(t.lvn)} perks saved you ${mo(t.off+(t.pk.ship?RB.SHIP:0))}`:''}. A receipt would go to ${esc($('#em').value.trim())}.</p>${hasDg?`<p><a class="btn b2" href="r/book/cowboy-jack-big-dino-egg-coloring-book.pdf" download>⬇ Download your coloring book (PDF)</a></p>`:''}${k?`<p>${esc(k.name)}, keep watching to earn stars and bigger savings!</p>`:''}<p style="margin-top:18px"><a class="btn" href="index.html#watch">Watch an episode</a> <a class="btn b2" href="shop.html">Keep shopping</a></p>`;
  cart=[];saveC();drawC();go(4);scrollTo(0,0)};
 $('#back').onclick=e=>{e.preventDefault();endCo()};
 addEventListener('popstate',()=>{if(location.hash==='#checkout')startCo();else if(document.body.classList.contains('cko'))endCo()});
