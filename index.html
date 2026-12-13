@@ -437,6 +437,16 @@ nav .links button[aria-expanded=true]::after{transform:rotate(-135deg) translate
 .prod .pi{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .prod h4{font-size:20px;margin:0}
 .prod .pr{font-family:var(--fd);font-weight:700;font-size:20px;color:var(--barnd)}
+.prod .pr s{font-size:.72em;color:var(--soft);font-weight:600;margin-left:6px}
+.prod .pr .mp{display:inline-block;font-family:Nunito,sans-serif;font-size:11px;font-weight:800;color:#1F8A4C;background:#E3F6E8;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+#shopperk:empty{display:none}
+#shopperk{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;background:linear-gradient(135deg,#16203A,#2A3A63);color:#fff;border-radius:22px;padding:12px 18px}
+#shopperk h4{margin:0;font-size:19px;color:#fff}
+#shopperk h4 em{font-style:normal;color:var(--sun)}
+#shopperk p{margin:2px 0 0;color:#C9D4E8;font-size:14px}
+#shopperk .t{flex:1;min-width:200px}
+#shopperk a{color:var(--sun);font-weight:800;white-space:nowrap}
+@media(max-width:600px){#shopperk{padding:10px 12px;gap:10px}#shopperk h4{font-size:16px}#shopperk .rbbadge{width:40px;height:40px}.prod .pr .mp{display:none}}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
 .sw button{width:34px;height:34px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--line);padding:0}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
@@ -1276,6 +1286,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
   <span class="mock">Concept store · mockup merch and prices</span>
   <h2>The Field Trip Outfitters</h2>
   <p class="lede dt">Gear for little explorers, designed to be worn on the next real-life adventure. Every order helps keep new episodes coming.</p><p class="lede mo">Gear for little explorers. Swipe to browse.</p>
+  <div id="shopperk"></div>
   <div id="prods"></div>
   <div style="text-align:center;margin-top:26px"><a class="btn b1" href="shop.html">Shop all 16 items</a></div>
  </div>
@@ -1636,7 +1647,12 @@ const PR=[
 const pimg=p=>`<img src="r/${p.img}.webp" alt="${esc(p.n)}" loading="lazy">`;
 const sel={};PR.forEach(p=>sel[p.id]={c:0,s:0});
 const prods=document.getElementById('prods');
-const drawP=()=>{prods.innerHTML=PR.map(p=>{const s=sel[p.id];return `<div class="prod rv"><div class="pa">${p.r?`<span class="ribbon">${p.r}</span>`:''}${pimg(p)}</div><div class="pi"><h4>${p.n}</h4><div class="pr">$${p.p}</div><div class="sz" aria-label="Size">${p.sz.map((z,i)=>`<button aria-pressed="${i===s.s}" data-p="${p.id}" data-s="${i}">${z}</button>`).join('')}</div><button class="btn b1 add" data-add="${p.id}">Add to saddlebag</button></div></div>`}).join('')};
+const drawSP=()=>{const el=document.getElementById('shopperk');if(!window.RB){el.innerHTML='';return}const pk=RB.perks(),l=pk&&RB.LV[pk.lv];
+ if(pk&&(l.off||l.ship)){const fam=RB.s.kids,best=fam.reduce((a,b)=>b.stars>a.stars?b:a),nx=RB.next(best);
+  el.innerHTML=`${RB.badge(pk.lv,48)}<div class="t"><h4>Your family is <em>${esc(l.n)}</em>: ${[l.off?l.off+'% off':'',l.ship?'free shipping':''].filter(Boolean).join(' + ')}</h4><p>Member prices shown below and applied at checkout.${nx?` ${esc(best.name)} is ${nx.eps} episode${nx.eps>1?'s':''} from ${RB.LV[nx.lv].off}% off${RB.LV[nx.lv].ship&&!l.ship?' + free shipping':''}.`:''}</p></div><a href="shop.html">Shop all →</a>`}
+ else if(pk){el.innerHTML=`${RB.badge(pk.lv,48)}<div class="t"><h4>Shop savings start at <em>Trail Buddy</em></h4><p>Watch a few episodes to unlock 5% off, then free shipping and up to 20% off.</p></div><a href="rewards.html#kid">See my stars →</a>`}
+ else el.innerHTML=''};
+const drawP=()=>{drawSP();const pk=window.RB&&RB.perks(),off=pk&&pk.off?pk.off:0;prods.innerHTML=PR.map(p=>{const s=sel[p.id];return `<div class="prod rv"><div class="pa">${p.r?`<span class="ribbon">${p.r}</span>`:''}${pimg(p)}</div><div class="pi"><h4>${p.n}</h4><div class="pr">${off?`$${(p.p*(1-off/100)).toFixed(2).replace(/\.00$/,'')}<s>$${p.p}</s><span class="mp">${off}% member price</span>`:`$${p.p}`}</div><div class="sz" aria-label="Size">${p.sz.map((z,i)=>`<button aria-pressed="${i===s.s}" data-p="${p.id}" data-s="${i}">${z}</button>`).join('')}</div><button class="btn b1 add" data-add="${p.id}">Add to saddlebag</button></div></div>`}).join('')};
 drawP();
 let cart=[];try{cart=JSON.parse(localStorage.getItem('cj-cart2')||'[]').filter(l=>PR.some(p=>p.id===l.id&&p.sz[l.s]))}catch(e){}
 const drawer=document.getElementById('drawer');
@@ -1991,7 +2007,7 @@ jcDraw();
 const rbNav=()=>{if(!window.RB)return;RB.load();const a=document.querySelector('nav .loginb'),k=RB.kid();
  if(k){a.classList.add('rbk');a.href='rewards.html#kid';a.setAttribute('aria-label',k.name+': '+k.stars+' stars');a.title=k.name+' · '+RB.LV[RB.lvOf(k.stars)].n;a.innerHTML=RB.avatar(k,38)+'<span>'+k.stars+' ⭐</span>'}
  else{a.classList.remove('rbk');a.href=RB.authed()?'rewards.html#who':'rewards.html';a.setAttribute('aria-label',RB.authed()?"Who's watching?":'Family log in');a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>'+(RB.authed()?'Who\'s watching?':'Log in')+'</span>'}};
-window.rbRefresh=()=>{rbNav();drawDL();lockB();drawC();jcDraw()};rbNav();
+window.rbRefresh=()=>{rbNav();drawDL();lockB();drawC();jcDraw();drawP()};rbNav();
 addEventListener('pageshow',e=>{if(e.persisted)rbRefresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)rbRefresh()});
 
 // intro
