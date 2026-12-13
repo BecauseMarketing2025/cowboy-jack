@@ -176,6 +176,47 @@ form.f .ck input{width:22px;height:22px;flex:none;margin-top:1px}
 .camnew{display:grid;place-items:center;align-content:center;gap:8px;text-align:center;border:2px dashed #C9D2E2;border-radius:18px;aspect-ratio:9/16;padding:12px;text-decoration:none;color:var(--soft);font-weight:800;font-size:14px;background:#F7FBFF}
 .camnew span{width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:26px}
 .vm img.vmi{max-height:86vh;max-width:100%;border-radius:22px;box-shadow:0 20px 50px #0008}
+/* video mail to Jack */
+.mailp{background:linear-gradient(135deg,#FFF6DC,#FFE9B0);border-color:#FFD76A}
+.mailp .mh{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.mailp .mh img{width:84px;height:auto;flex:none}
+.mailp .acts{display:flex;gap:10px;flex-wrap:wrap}
+.mailp.lockd{background:#F7F8FB;border-color:var(--line)}
+.ml{display:grid;gap:10px;margin-top:14px}
+.ml .m{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:8px;border:2px solid #FFE08A}
+.ml .m .th{width:72px;height:54px;border-radius:10px;object-fit:cover;background:#16203A;flex:none}
+.ml .m b{display:block;font-family:var(--fd);font-size:16px;line-height:1.2}
+.ml .m small{color:var(--soft);font-weight:700}
+.ml .m .go{margin-left:auto}
+.st{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-top:2px}
+.st.p{background:#FFF1D6;color:#8A5A00}.st.s{background:#E4F0FD;color:#1D5FA8}.st.r{background:#E3F6E8;color:#1F8A4C}
+.rm{position:fixed;inset:0;z-index:110;background:#0B1730e6;display:none;place-items:center;padding:16px}
+.rm.on{display:grid}
+.rbox{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:28px;padding:22px}
+.rbox h3{font-size:26px;margin:0 44px 6px 0}
+.rbox>p{color:var(--soft);margin:0 0 12px}
+.rbox .x2{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#F3F6FB;font-size:26px;line-height:1}
+.rbox video{width:100%;aspect-ratio:4/3;border-radius:18px;background:#16203A;display:block;object-fit:cover}
+.rbox .rec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.rbox .dot{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#C53030}
+.rbox .dot:before{content:"";width:12px;height:12px;border-radius:50%;background:#E5412D;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+.tops{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tops button{min-height:42px;border-radius:999px;border:2px solid var(--line);background:#fff;padding:0 14px;font-weight:800}
+.tops button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rbox .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.rbox .err{margin-top:8px}
+.reply{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#BFE7FF,#2F9BEA);aspect-ratio:4/3.4;display:grid}
+.reply img{position:absolute;left:50%;bottom:-6%;height:78%;transform:translateX(-50%)}
+.reply .bub{position:relative;z-index:1;align-self:start;margin:16px;background:#fff;border-radius:20px;padding:12px 14px;font-family:var(--fd);font-weight:600;font-size:18px;line-height:1.25;box-shadow:0 6px 0 #1B6FB3}
+.reply .pl{position:absolute;right:12px;bottom:12px;z-index:1;background:#16203Acc;color:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:12px}
+.pend{display:grid;gap:10px}
+.pend .m{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:8px}
+.pend .m .th{width:96px;height:72px;border-radius:12px;object-fit:cover;background:#16203A;flex:none}
+.pend .m b{display:block;font-family:var(--fd)}
+.pend .m small{color:var(--soft);font-weight:700}
+.pend .m .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.ml .m{flex-wrap:wrap}.ml .m .go{margin-left:84px}.pend .m{flex-wrap:wrap}.pend .m .acts{margin-left:0;width:100%;justify-content:flex-start}}
 /* parent */
 .pd{padding:28px 0 60px}
 .pd h1{font-size:clamp(30px,4vw,42px)}
@@ -340,6 +381,8 @@ footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-
 
 <div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Members-only video"><button class="x" id="vmx" aria-label="Close">×</button><video id="vmv" controls playsinline></video><img class="vmi" id="vmi" alt="" hidden></div>
 
+<div class="rm" id="rm" role="dialog" aria-modal="true" aria-label="Video mail to Cowboy Jack"><div class="rbox" id="rbox"></div></div>
+
 <script src="rewards.js"></script>
 <script>
 const $=s=>document.querySelector(s),R=RB,esc=R.esc;
@@ -391,15 +434,59 @@ function who(){
   `<button class="par-b" data-p="1"><span class="pb"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>Parent<small>Settings and limits</small></button>`;
  $('#prof').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){go('#parent');return}R.pick(b.dataset.k);go('#kid')};
 }
+// video mail to Cowboy Jack (unlocks at a higher level; a grown-up OKs every video before it's sent)
+const MU=()=>R.U.find(u=>u.k==='jackmail');
+const TOPICS=['Show Jack something','Ask Jack a question','Tell Jack about my field trip','Say thank you'];
+const fmtD=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const tick=k=>{let ch=false;(k.mail||[]).forEach(m=>{if(m.st==='s'&&m.ra&&Date.now()>=m.ra){m.st='r';ch=true}});if(ch)R.save()};
+function mailPanel(k,l){const u=MU();tick(k);
+ if(l<u.lv)return`<div class="panel mailp lockd"><div class="mh"><img src="r/jk-think.webp" alt=""><div><h2>Video mail to Jack 📬</h2><p style="margin:4px 0 0;color:var(--soft)">Reach <b>${esc(R.LV[u.lv].n)}</b> to send Cowboy Jack your own video, and he'll send one back!</p></div></div><span class="lockt">🔒 Unlocks at level ${u.lv+1}</span></div>`;
+ const ms=k.mail||[];const lab={p:['p','Waiting for your grown-up'],s:['s','Sent! Jack is watching'],r:['r','Jack replied!']};
+ return`<div class="panel mailp"><div class="mh"><img src="r/jk-wave.webp" alt=""><div><h2>Video mail to Jack 📬</h2><p style="margin:4px 0 0;color:var(--soft)">Record a video for Cowboy Jack. Your grown-up says OK, then Jack sends a video back!</p></div></div>
+  <div class="acts"><button class="btn" data-mail="1">🎥 Record a video for Jack</button></div>
+  ${ms.length?`<div class="ml">${ms.map(m=>`<div class="m">${m.th?`<img class="th" src="${m.th}" alt="">`:'<span class="th"></span>'}<span><b>${esc(m.t)}</b><small>${fmtD(m.d)}</small><br><span class="st ${lab[m.st][0]}">${lab[m.st][1]}</span></span>${m.st==='r'?`<button class="btn sm go" data-reply="${m.id}">Watch reply</button>`:''}</div>`).join('')}</div>`:''}</div>`}
+const rm=$('#rm'),rbox=$('#rbox');let stream=null,mr=null,chunks=[],rec=null,rT=null;
+const stopStream=()=>{try{mr&&mr.state!=='inactive'&&mr.stop()}catch(e){}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}clearInterval(rT)};
+const rmClose=()=>{stopStream();if(rec&&rec.url)URL.revokeObjectURL(rec.url);rec=null;rm.classList.remove('on');rbox.innerHTML='';if($('#v-kid').classList.contains('on'))kidV()};
+setInterval(()=>{const k=R.authed()&&R.kid();if(k&&$('#v-kid').classList.contains('on')&&!rm.classList.contains('on')&&(k.mail||[]).some(m=>m.st==='s'&&m.ra&&Date.now()>=m.ra)){kidV();R.toast('📬 Cowboy Jack replied to your video!')}},4000);
+rm.addEventListener('click',e=>{if(e.target===rm||e.target.closest('.x2'))rmClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&rm.classList.contains('on'))rmClose()});
+const snap=v=>{try{const c=document.createElement('canvas');c.width=160;c.height=120;c.getContext('2d').drawImage(v,0,0,160,120);return c.toDataURL('image/jpeg',.6)}catch(e){return''}};
+function recOpen(k){rec={topic:TOPICS[0]};rm.classList.add('on');
+ rbox.innerHTML=`<button class="x2" aria-label="Close">×</button><h3>Video mail to Jack</h3><p>Show Jack something cool, ask a question, or tell him about your day. Keep it under 1 minute.</p>
+  <video id="rv" muted playsinline></video><div class="rec"><span id="rst" style="font-weight:800;color:var(--soft)">Camera is off</span><span id="rtm" style="font-weight:800"></span></div>
+  <div class="row2"><button class="btn" id="rgo">🎥 Start camera</button><label class="btn b2" style="cursor:pointer">Upload a video<input type="file" id="rup" accept="video/*" hidden></label></div><div class="err" id="rerr" role="alert"></div>`;
+ const v=$('#rv');
+ $('#rup').onchange=e=>{const f=e.target.files[0];if(!f)return;stopStream();rec.url=URL.createObjectURL(f);v.muted=false;v.controls=true;v.srcObject=null;v.src=rec.url;v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/2)};v.onseeked=()=>{rec.th=rec.th||snap(v)};review(k)};
+ $('#rgo').onclick=async()=>{const b=$('#rgo');
+  if(!stream){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true})}catch(e){$('#rerr').textContent='We couldn\'t open the camera. Ask a grown-up to allow it, or upload a video instead.';return}
+   v.srcObject=stream;v.play().catch(()=>{});$('#rst').textContent='Camera on. Ready when you are!';b.textContent='⏺ Start recording';return}
+  if(!mr||mr.state==='inactive'){chunks=[];try{mr=new MediaRecorder(stream)}catch(e){$('#rerr').textContent='Recording isn\'t supported on this browser. Try uploading a video.';return}
+   mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+   mr.onstop=()=>{rec.th=snap(v);rec.url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'video/webm'}));stopStream();v.srcObject=null;v.muted=false;v.controls=true;v.src=rec.url;review(k)};
+   mr.start();const t0=Date.now();$('#rst').innerHTML='<span class="dot">Recording</span>';b.textContent='⏹ Stop';
+   rT=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#rtm').textContent='0:'+String(s).padStart(2,'0')+' / 1:00';if(s>=60)mr.stop()},250);return}
+  mr.stop()}}
+function review(k){clearInterval(rT);$('#rst').textContent='Here\'s your video!';$('#rtm').textContent='';
+ const row=$('#rgo').parentElement;row.outerHTML=`<div><b>What's it about?</b><div class="tops">${TOPICS.map(t=>`<button data-t="${esc(t)}" aria-pressed="${rec.topic===t}">${esc(t)}</button>`).join('')}</div>
+  <div class="row2"><button class="btn" id="rsend">Send to my grown-up for an OK</button><button class="btn b2" id="rre">Do it again</button></div><p class="note" style="margin-top:10px">Nothing goes to Jack until a grown-up says OK.</p></div>`;
+ rbox.querySelector('.tops').onclick=e=>{const b=e.target.closest('button');if(!b)return;rec.topic=b.dataset.t;rbox.querySelectorAll('.tops button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ $('#rre').onclick=()=>{if(rec.url)URL.revokeObjectURL(rec.url);recOpen(k)};
+ $('#rsend').onclick=()=>{k.mail=k.mail||[];if(!rec.th){try{rec.th=snap($('#rv'))}catch(e){}}
+  k.mail.unshift({id:'m'+Date.now().toString(36),t:rec.topic,d:Date.now(),th:rec.th||'',st:'p'});R.save();
+  rbox.innerHTML=`<button class="x2" aria-label="Close">×</button><div style="text-align:center"><img src="r/jk-passport.webp" alt="" style="width:150px;height:auto"><h3 style="margin:8px 0">Sent to your grown-up!</h3><p>Once they say OK, your video goes to Cowboy Jack. Watch for his reply right here.</p><button class="btn" id="rdone">Yeehaw!</button></div>`;$('#rdone').onclick=rmClose;$('#rdone').focus()}}
+function showReply(k,m){if(!m)return;m.seen=true;R.save();const lines={'Show Jack something':`Howdy, ${k.name}! Wow, thanks for showing me that. That is one of the coolest things I've seen all week!`,'Ask Jack a question':`Howdy, ${k.name}! That's a great question. Here's what I think, partner...`,'Tell Jack about my field trip':`Howdy, ${k.name}! What an adventure! Thanks for taking me along on your field trip.`,'Say thank you':`Howdy, ${k.name}! Well, thank YOU, partner. You just made my whole day!`};
+ rm.classList.add('on');rbox.innerHTML=`<button class="x2" aria-label="Close">×</button><h3>Jack replied! 🎉</h3><p>${esc(m.t)} · ${fmtD(m.d)}</p><div class="reply"><div class="bub">${esc(lines[m.t]||'Howdy, '+k.name+'! Thanks for the video, partner!')}</div><img src="r/jk-wave.webp" alt="Cowboy Jack"><span class="pl">Demo reply</span></div><p class="note" style="margin-top:10px">In the live program, Jack records a short video reply. This card stands in for it.</p>`}
+
 // kid dashboard
 let lookTab='buddy';
 function kidV(){
  const k=R.kid(),l=R.lvOf(k.stars),nx=R.next(k),left=R.capLeft(k),p=R.perks();
  const cams=k.cameos||(R.s.auth&&R.s.auth.email===R.DEMO_EMAIL&&k.id==='k1'?[{t:'Happy birthday, Ellie!',o:'Birthday Cameo',d:'Received Dec 2',th:'r/cameo-ellie-sm.webp',src:'r/cameo-ellie.webp'}]:[]);
- const icon={Printable:['#9DD8FF','🖍️'],Game:['#B7EBC0','🎲'],'Members-only video':['#FFB4A6','🎬']};
+ const icon={'Message Jack':['#FFE08A','📬'],Printable:['#9DD8FF','🖍️'],Game:['#B7EBC0','🎲'],'Members-only video':['#FFB4A6','🎬']};
  const unl=R.U.map(u=>{const ok=l>=u.lv&&!u.soon,ic=icon[u.ty]||['#eee','⭐'];
   const act=u.soon?'<span class="lockt">Coming soon</span>':!ok?`<span class="lockt">🔒 ${esc(R.LV[u.lv].n)}</span>`:
-   u.k==='almostfell'?'<button class="btn sm go" data-v="r/adv/almost-fell.mp4">Watch</button>':u.k==='bingo'?'<a class="btn sm go" href="index.html#free">Play</a>':'<a class="btn sm b2 go" href="index.html#free">Get PDF</a>';
+   u.k==='almostfell'?'<button class="btn sm go" data-v="r/adv/almost-fell.mp4">Watch</button>':u.k==='jackmail'?'<button class="btn sm go" data-mail="1">Record</button>':u.k==='bingo'?'<a class="btn sm go" href="index.html#free">Play</a>':'<a class="btn sm b2 go" href="index.html#free">Get PDF</a>';
   return`<div class="it ${ok?'':'lock'}"><span class="ic" style="background:${ic[0]}">${ic[1]}</span><span><b>${esc(u.t)}</b><small>${esc(u.ty)} · Level ${u.lv+1}</small></span>${act}</div>`}).join('');
  const lk=lookTab==='buddy'?R.B.map(b=>`<button data-b="${b.k}" aria-pressed="${k.buddy===b.k}" ${l<b.lv?'disabled':''}>${R.avatar({buddy:b.k,frame:k.frame},70)}${esc(b.n)}${l<b.lv?`<span class="lk">🔒 Level ${b.lv+1}</span>`:''}</button>`).join('')
   :R.F.map(f=>`<button data-f="${f.k}" aria-pressed="${k.frame===f.k}" ${l<f.lv?'disabled':''}>${R.avatar({buddy:k.buddy,frame:f.k},70)}${esc(f.n)}${l<f.lv?`<span class="lk">🔒 Level ${f.lv+1}</span>`:''}</button>`).join('');
@@ -412,6 +499,7 @@ function kidV(){
  <div class="kgrid">
   <div style="display:grid;gap:22px;align-content:start">
    <div class="panel"><h2>My badges</h2><p>Earn a new sheriff badge at every level.</p><div class="badges">${R.LV.map((x,i)=>`<div class="${i<=l?'on':''}">${R.badge(i,76,i>l)}${esc(x.n)}</div>`).join('')}</div></div>
+   ${mailPanel(k,l)}
    <div class="panel"><h2>Unlocked for me</h2><p>Printables, games and members-only shows.</p><div class="unl">${unl}</div></div>
    <div class="panel"><h2>My passport stamps</h2><p>Episodes you finished and spotted the critter.</p><div class="stamps">${k.eps.length?k.eps.slice(0,12).map(e=>`<div class="stamp"><img src="r/th/${esc(e.id)}.webp" alt="" loading="lazy" onerror="this.src='r/f-jurassic-px.webp'"><span>${esc(e.t)}</span><i>+10<br>⭐</i></div>`).join(''):'<p style="color:var(--soft)">No stamps yet. Watch your first episode!</p>'}</div></div>
   </div>
@@ -423,15 +511,18 @@ function kidV(){
    <div class="panel shopc"><h2>Family shop perk</h2>${p&&(p.off||p.ship)?`<div class="big">${[p.off?p.off+'% off':'',p.ship?'free shipping':''].filter(Boolean).join(' + ')}</div><p>Applied automatically at checkout for your family.</p>`:`<div class="big">Level 2 unlocks 5% off</div><p>Shop savings start at Trail Buddy and stack as you go.</p>`}<a class="btn" href="index.html#shop" style="margin-top:10px">Visit the shop</a></div>
   </div>
  </div>
- <div class="democ"><b>Demo controls</b><button class="btn sm b3" id="d10">+10 stars (finish an episode)</button><button class="btn sm b2" id="dlv">Jump to next level</button></div>`;
+ <div class="democ"><b>Demo controls</b><button class="btn sm b3" id="d10">+10 stars (finish an episode)</button><button class="btn sm b2" id="dlv">Jump to next level</button>${(k.mail||[]).some(m=>m.st==='s')?'<button class="btn sm b2" id="drep">Jack replies now</button>':''}</div>`;
  requestAnimationFrame(()=>setTimeout(()=>{const i=$('#kd .bar i');if(i)i.style.width=i.dataset.w},60));
  $('#kd').onclick=e=>{const t=e.target.closest('[data-t]');if(t){lookTab=t.dataset.t;kidV();return}
   const b=e.target.closest('[data-b]');if(b&&!b.disabled){R.setKid(k.id,{buddy:b.dataset.b});kidV();return}
   const f=e.target.closest('[data-f]');if(f&&!f.disabled){R.setKid(k.id,{frame:f.dataset.f});kidV();return}
+  if(e.target.closest('[data-mail]')){recOpen(k);return}
+  const rp=e.target.closest('[data-reply]');if(rp){showReply(k,k.mail.find(m=>m.id===rp.dataset.reply));return}
   const cm=e.target.closest('[data-cam]');if(cm){const c=cams[+cm.dataset.cam];$('#vmv').hidden=true;$('#vmv').pause();const im=$('#vmi');im.hidden=false;im.src=c.src;im.alt=c.t;$('#vm').setAttribute('aria-label',c.t);$('#vm').classList.add('on');return}
   const v=e.target.closest('[data-v]');if(v){$('#vmi').hidden=true;$('#vmv').hidden=false;$('#vmv').src=v.dataset.v;$('#vm').classList.add('on');$('#vmv').play().catch(()=>{});return}};
  const bump=n=>{const from=R.lvOf(k.stars);k.stars+=n;R.save();const to=R.lvOf(k.stars);kidV();head('kid');if(to>from)R.celebrate(to,k.name);else R.toast(`+${n} ⭐ Nice job, ${esc(k.name)}!`)};
  $('#d10').onclick=()=>bump(R.PER_EP);
+ const dr=$('#drep');if(dr)dr.onclick=()=>{(k.mail||[]).forEach(m=>{if(m.st==='s')m.ra=Date.now()-1});R.save();kidV()};
  $('#dlv').onclick=()=>{const nx=R.next(k);if(!nx){R.toast('Already at the top level!');return}bump(nx.need)};
 }
 $('#vmx').onclick=()=>{$('#vm').classList.remove('on');$('#vmv').pause()};
@@ -446,6 +537,7 @@ function parentV(){
    <div class="kst"><div><b>${k.stars}</b><small>stars</small></div><div><b>${wk(k)}</b><small>episodes this week</small></div><div><b>${R.todayN(k)}/${k.limit}</b><small>earned today</small></div></div>
    <div class="lim"><div><b>Daily star limit</b><br><small style="color:var(--soft);font-weight:600">Episodes that earn stars per day</small></div><div class="stp"><button data-dec="${k.id}" aria-label="Fewer episodes for ${esc(k.name)}">−</button><b>${k.limit}</b><button data-inc="${k.id}" aria-label="More episodes for ${esc(k.name)}">+</button></div></div>
    <div class="acts"><button class="btn sm b3" data-open="${k.id}">Open ${esc(k.name)}'s page</button><button class="lnk" data-del="${k.id}">Delete ${esc(k.name)}'s data</button></div></div>`}).join('')}
+  ${(()=>{const P=[];s.kids.forEach(k=>(k.mail||[]).forEach(m=>{if(m.st==='p')P.push([k,m])}));return`<div class="panel" style="grid-column:1/-1"><h2>Video mail waiting for your OK</h2><p style="color:var(--soft);margin:0 0 12px">Nothing goes to Cowboy Jack until you approve it. Videos are only seen by Jack's team, used to make a reply, and deleted after.</p>${P.length?`<div class="pend">${P.map(([k,m])=>`<div class="m">${m.th?`<img class="th" src="${m.th}" alt="">`:'<span class="th"></span>'}<span><b>${esc(k.name)}: ${esc(m.t)}</b><small>Recorded ${fmtD(m.d)}</small></span><span class="acts"><button class="btn sm" data-ok="${k.id}|${m.id}">OK, send to Jack</button><button class="lnk" data-no="${k.id}|${m.id}">Delete</button></span></div>`).join('')}</div>`:'<p style="margin:0;font-weight:700">Nothing waiting right now.</p>'}</div>`})()}
   <div class="panel"><h2>Add a kid</h2><p>Nickname only. No birthday, photo or real name needed.</p><form class="f" id="ak"><label>Nickname<input type="text" id="akn" maxlength="16" required></label><button class="btn sm" type="submit">Add profile</button></form></div>
  </div>
  <div class="pgrid">
@@ -458,6 +550,8 @@ function parentV(){
  </div>`;
  $('#pd').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.inc||b.dataset.dec){const id=b.dataset.inc||b.dataset.dec,k=s.kids.find(x=>x.id===id);R.setKid(id,{limit:Math.max(1,Math.min(10,k.limit+(b.dataset.inc?1:-1)))});parentV();return}
+  if(b.dataset.ok||b.dataset.no){const [kid,mid]=(b.dataset.ok||b.dataset.no).split('|'),k=s.kids.find(x=>x.id===kid);if(!k)return;
+   if(b.dataset.ok){const m=k.mail.find(x=>x.id===mid);m.st='s';m.ra=Date.now()+20000;R.save();R.toast(`Sent to Cowboy Jack! ${esc(k.name)} will see his reply on their page.`)}else{k.mail=k.mail.filter(x=>x.id!==mid);R.save();R.toast('Video deleted.')}parentV();return}
   if(b.dataset.open){R.pick(b.dataset.open);go('#kid');return}
   if(b.dataset.del){const k=s.kids.find(x=>x.id===b.dataset.del);if(b.dataset.sure){R.delKid(k.id);R.toast(esc(k.name)+'\'s data was deleted.');parentV()}else{b.dataset.sure=1;b.textContent='Tap again to delete '+k.name+' for good';}return}
   if(b.id==='dd'){const blob=new Blob([JSON.stringify({account:s.auth,kids:s.kids},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cowboy-jack-family-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return}

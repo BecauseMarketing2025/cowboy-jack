@@ -18,6 +18,7 @@ const U=[
  {k:'bingo',t:'Truck spotting bingo',ty:'Game',lv:1},
  {k:'helpers',t:'Community helper cards',ty:'Printable',lv:2},
  {k:'almostfell',t:'"We almost fell!" animated short',ty:'Members-only video',lv:3},
+ {k:'jackmail',t:'Video mail to Cowboy Jack',ty:'Message Jack',lv:3},
  {k:'match',t:'Critter match game',ty:'Game',lv:4,soon:true},
  {k:'vault2',t:'The Adventures of Cowboy Jack: next episode',ty:'Members-only video',lv:5,soon:true}
 ];
@@ -113,7 +114,7 @@ const RB={
 };
 // shared styles: toast, avatar frames, celebration
 const css=`
-#rbtoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,250%);visibility:hidden;z-index:2147483000;background:#16203A;color:#fff;font:700 16px/1.3 Nunito,system-ui,sans-serif;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px #0006;transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 32px);text-align:center}
+#rbtoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,250%);visibility:hidden;z-index:2147483000;background:#16203A;color:#fff;font:700 16px/1.3 Nunito,system-ui,sans-serif;padding:12px 20px;border-radius:22px;box-shadow:0 10px 30px #0006;transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 32px);text-align:center}
 #rbtoast.on{transform:translate(-50%,0);visibility:visible}
 .rbav{--sz:56px;width:var(--sz);height:var(--sz);border-radius:50%;display:inline-grid;place-items:center;background:radial-gradient(circle at 50% 35%,#E6F5FF,#9DD8FF);overflow:hidden;flex:none;box-sizing:border-box;border:calc(var(--sz)*.07) solid #fff;box-shadow:0 0 0 2px #16203A22}
 .rbav img{width:86%;height:86%;object-fit:contain;object-position:50% 80%}
