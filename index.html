@@ -1045,10 +1045,11 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 .tvzap .g{stroke:#7FD4FF;stroke-width:2.2;opacity:.6;filter:blur(.8px)}
 .tvzap .c{stroke:#fff;stroke-width:.45}
 .tvzap circle{fill:#BFF0FF;filter:blur(.4px)}
-.tvold{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.16;transition:opacity .2s}
+.tvold{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .15s}
 .tvold canvas{width:100%;height:100%;display:block}
-.tvold.hot{opacity:.3}
-.tvscan{position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px),radial-gradient(ellipse at center,#0000 55%,#0005 100%);animation:tvflick 3.2s steps(1) infinite}
+.tvscan.hot{opacity:1;animation:tvflick 3.2s steps(1) infinite}
+.tvold.hot{opacity:.34}
+.tvscan{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .15s;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px),radial-gradient(ellipse at center,#0000 55%,#0005 100%)}
 .tvscan::after{content:"";position:absolute;left:0;right:0;top:-20%;height:14%;background:linear-gradient(#fff0,#ffffff12,#fff0);animation:tvbar 6s linear infinite}
 @keyframes tvflick{0%,100%{opacity:1}47%{opacity:.85}48%{opacity:1}83%{opacity:.9}}
 @keyframes tvbar{to{top:110%}}
@@ -1996,9 +1997,9 @@ if(paused)setPause(true);show(0);
  document.getElementById('tvx').onclick=close;m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('tvwrap'))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()})}
 // old-TV look: light static over the picture, and electricity on the antennas
-{const m=document.getElementById('tvm'),old=document.getElementById('tvold'),cv=document.getElementById('tvoldc'),cx=cv.getContext('2d'),zap=document.getElementById('tvzap'),ant=document.getElementById('tvant');
+{const m=document.getElementById('tvm'),old=document.getElementById('tvold'),cv=document.getElementById('tvoldc'),cx=cv.getContext('2d'),zap=document.getElementById('tvzap'),ant=document.getElementById('tvant'),scan=m.querySelector('.tvscan');
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const img=cx.createImageData(240,135);let last=0;
- const noise=t=>{if(!m.classList.contains('on'))return requestAnimationFrame(noise);if(t-last>60){last=t;const d=img.data;for(let i=0;i<d.length;i+=4){const g=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=g;d[i+3]=255}cx.putImageData(img,0,0)}requestAnimationFrame(noise)};
+ const noise=t=>{if(!old.classList.contains('hot'))return requestAnimationFrame(noise);if(t-last>60){last=t;const d=img.data;for(let i=0;i<d.length;i+=4){const g=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=g;d[i+3]=255}cx.putImageData(img,0,0)}requestAnimationFrame(noise)};
  if(!rm)requestAnimationFrame(noise);
  // antenna rods in tv-frame coordinates (percent): ball, then base
  const RODS=[[76.4,4.6,79.2,17.5],[92.4,7.0,84.6,17.5]];
@@ -2007,8 +2008,8 @@ if(paused)setPause(true);show(0);
  const frame=()=>{let h='';RODS.forEach(([bx,by,ex,ey])=>{const a=bolt(bx,by,ex,ey,7,2.2),b=bolt(bx,by,ex,ey,6,3);h+=`<path class="g" d="${a}"/><path class="c" d="${a}"/><path class="c" d="${b}" opacity=".6"/>`;
    for(let k=0;k<2;k++){const ang=Math.random()*Math.PI*2,r=2+Math.random()*3;h+=`<path class="c" d="${bolt(bx,by,bx+Math.cos(ang)*r,by+Math.sin(ang)*r,3,1.2)}"/>`}
    h+=`<circle cx="${bx}" cy="${by}" r="${(1.4+Math.random()*1.2).toFixed(2)}" opacity=".8"/>`});zap.innerHTML=h};
- const start=()=>{if(rm){zap.classList.add('on');frame();return}if(zt)return;zap.classList.add('on');old.classList.add('hot');frame();zt=setInterval(()=>{frame();if(until&&Date.now()>until)stop()},70)};
- const stop=()=>{clearInterval(zt);zt=null;until=0;zap.classList.remove('on');old.classList.remove('hot')};
+ const start=()=>{if(rm){zap.classList.add('on');frame();return}if(zt)return;zap.classList.add('on');old.classList.add('hot');scan.classList.add('hot');frame();zt=setInterval(()=>{frame();if(until&&Date.now()>until)stop()},70)};
+ const stop=()=>{clearInterval(zt);zt=null;until=0;zap.classList.remove('on');old.classList.remove('hot');scan.classList.remove('hot')};
  ant.addEventListener('mouseenter',()=>{until=0;start()});ant.addEventListener('mouseleave',stop);
  ant.addEventListener('click',()=>{until=Date.now()+1200;start()})}
 
