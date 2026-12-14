@@ -543,7 +543,6 @@ function parentV(){
  <div class="pgrid">
   <div class="panel shopc"><h2>Family shop perk</h2><div class="big">${p&&(p.off||p.ship)?[p.off?p.off+'% off':'',p.ship?'free shipping':''].filter(Boolean).join(' + '):'No perk yet'}</div><p>Based on your highest kid's level (${p?esc(R.LV[p.lv].n):'none'}). Applied automatically in the cart when you're logged in.</p><a class="btn" href="index.html#shop" style="margin-top:10px">Shop now</a></div>
   <div class="panel"><h2>Settings</h2>
-   <div class="tog"><div><b>Demo mode</b><small>Critter checks come every 30 seconds instead of every 5 minutes, so you can try the program quickly.</small></div><label class="sw"><input type="checkbox" id="dm" ${s.demo?'checked':''} aria-label="Demo mode"><i></i></label></div>
    <div class="tog"><div><b>Parent consent</b><small>Given ${esc((s.acct&&s.acct.consent)||R.today())}</small></div><span class="lockt" style="color:#1F8A4C">✓ On file</span></div>
    <div class="tog"><div><b>Your family's data</b><small>Download a copy, or reset everything.</small></div><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm b2" id="dd">Download</button><button class="lnk" id="rs">Delete all</button></span></div>
   </div>
@@ -556,7 +555,7 @@ function parentV(){
   if(b.dataset.del){const k=s.kids.find(x=>x.id===b.dataset.del);if(b.dataset.sure){R.delKid(k.id);R.toast(esc(k.name)+'\'s data was deleted.');parentV()}else{b.dataset.sure=1;b.textContent='Tap again to delete '+k.name+' for good';}return}
   if(b.id==='dd'){const blob=new Blob([JSON.stringify({account:s.auth,kids:s.kids},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cowboy-jack-family-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return}
   if(b.id==='rs'){if(b.dataset.sure){R.reset();go('#home');route()}else{b.dataset.sure=1;b.textContent='Tap again to delete everything'}return}};
- $('#dm').onchange=e=>{s.demo=e.target.checked;R.save();R.toast(s.demo?'Demo mode on: a critter check every 30 seconds.':'Demo mode off: a critter check every 5 minutes.')};
+ 
  $('#ak').onsubmit=e=>{e.preventDefault();const n=$('#akn').value.trim();if(!n)return;R.addKid(n);parentV();R.toast(`${esc(n)} joined with ${R.SIGNUP} free stars ⭐`)};
 }
 route();
