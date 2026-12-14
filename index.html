@@ -349,6 +349,35 @@ nav .links button[aria-expanded=true]::after{transform:rotate(-135deg) translate
 #book .bopt s{color:#4A5675;font-size:16px;margin-left:6px}#book .bopt .mp{display:block;color:#1E7A3A;font-weight:800;font-size:13px}
 #book .bopt .btn{min-height:46px;font-size:16px;padding:0 20px}
 #book .bnote{text-align:center;color:#4A5675;font-size:14px;margin:14px auto 0;max-width:640px}
+#book{position:relative}
+#book .bkwrap{position:relative;max-width:1400px;margin:0 auto}
+#book #flipbk{position:relative;z-index:2}
+#book .bkcar{position:absolute;inset:0;z-index:1;perspective:1600px;pointer-events:none}
+#book .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:bkspin 36s linear infinite}
+#book .bkcar:hover .ring{animation-play-state:paused}
+@keyframes bkspin{from{transform:translateZ(-820px) rotateY(0)}to{transform:translateZ(-820px) rotateY(-360deg)}}
+#book .ring button{position:absolute;left:-130px;top:-168px;width:260px;height:336px;border:0;padding:0;background:#fff;border-radius:8px;box-shadow:0 14px 30px #16203a44;cursor:pointer;pointer-events:auto;backface-visibility:hidden;overflow:hidden}
+#book .ring button img{width:100%;height:100%;object-fit:cover;display:block}
+#book .ring button span{position:absolute;left:8px;right:8px;bottom:8px;background:#16203Aee;color:#fff;font:800 13px/1.2 Nunito,system-ui,sans-serif;padding:7px 8px;border-radius:10px;opacity:0;transition:opacity .2s}
+#book .ring button:hover span,#book .ring button:focus-visible span{opacity:1}
+#book .bkmore{text-align:center;margin:18px auto 0;color:#4A5675;font-weight:700}
+#book .bkmore button{border:0;background:none;color:#B8321F;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+#bkpop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:#16203A66;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#bkpop.on{opacity:1;visibility:visible;transition:opacity .25s}
+#bkpop .bkpin{position:relative;width:min(1040px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#FFF6D8;border-radius:28px;padding:26px clamp(14px,3vw,34px) 22px;text-align:center;color:#16203A;box-shadow:0 30px 80px #0006;transform:scale(.94);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+#bkpop.on .bkpin{transform:none}
+#bkpop .kick{color:#B8321F;justify-content:center}#bkpop h3{font-family:var(--fd);font-size:clamp(24px,3vw,34px);margin:0;color:#16203A}#bkpop p{color:#4A5675;margin:8px auto 18px;max-width:640px}
+#bkpop .fbk{--pw:min(430px,44vw)}
+#bkpop .bkx{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#16203A;color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:5}
+#bkpop .bbuy{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:20px}
+#bkpop .bopt{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:14px 16px 14px 20px;box-shadow:0 6px 0 #E8C766;text-align:left}
+#bkpop .bopt b{font-family:var(--fd);font-size:28px;color:#16203A;line-height:1}#bkpop .bopt small{display:block;color:#4A5675;font-size:14px;margin-top:4px}
+#bkpop .bopt s{color:#4A5675;font-size:16px;margin-left:6px}#bkpop .bopt .mp{display:block;color:#1E7A3A;font-weight:800;font-size:13px}
+#bkpop .bopt .btn{min-height:46px;font-size:16px;padding:0 20px}
+@media(max-width:900px){#book .bkcar{position:relative;inset:auto;height:330px;margin-top:10px}#book .ring{animation-name:bkspinm;--rz:300px}#book .ring button{left:-80px;top:-104px;width:160px;height:208px}}
+@media(max-width:900px){#book .bkwrap{display:flex;flex-direction:column}#book .bkcar{order:2}}
+@keyframes bkspinm{from{transform:translateZ(-300px) rotateY(0)}to{transform:translateZ(-300px) rotateY(-360deg)}}
+@media(prefers-reduced-motion:reduce){#book .ring{animation:none;transform:translateZ(-820px) rotateY(-20deg)}}
 #adv{background:radial-gradient(120% 120% at 80% 0%,#2A3D69 0,#16203A 60%);color:#fff;padding:clamp(40px,6vw,70px) max(5vw,16px);overflow:hidden;position:relative}
 #adv::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff26 1.5px,transparent 1.5px);background-size:28px 28px;opacity:.5;pointer-events:none}
 #adv .ahead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px;position:relative}
@@ -1274,10 +1303,13 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 
 <section id="book" aria-labelledby="bkh">
  <div class="bhead"><div class="kick">New · Color-along storybook</div><h2 id="bkh">Cowboy Jack and the Big Dino Egg</h2><p>A 12-page coloring adventure: Jack finds a giant egg on the farm, hauls it by truck and train past a rumbling volcano, and helps a baby dino find her mama. Flip through it below.</p></div>
- <div id="flipbk" aria-label="Coloring book preview, use the arrow keys to turn pages"></div>
+ <div class="bkwrap"><div class="bkcar" id="bkcar" aria-label="More coloring books"><div class="ring" id="bkring"></div></div><div id="flipbk" aria-label="Coloring book preview, use the arrow keys to turn pages"></div></div>
+ <p class="bkmore">More coloring adventures: <button data-book="colorbook2">The Ambulance Adventure</button> · <button data-book="colorbook3">The Giant Sweetpotato Harvest</button></p>
  <div class="bbuy" id="bkbuy"></div>
  <p class="bnote">Digital download is a printable PDF, sized for US Letter paper. Print it as many times as your crew needs.</p>
 </section>
+
+<div id="bkpop" role="dialog" aria-modal="true" aria-labelledby="bkpt"><div class="bkpin"><button class="bkx" aria-label="Close">×</button><div class="kick" id="bkpk"></div><h3 id="bkpt"></h3><p id="bkpd"></p><div id="bkpfl"></div><div class="bbuy" id="bkpbuy"></div></div></div>
 
 <section id="request" class="band" aria-label="Request a video">
  <div class="wrap">
@@ -1334,7 +1366,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
   <p class="lede dt">Gear for little explorers, designed to be worn on the next real-life adventure. Every order helps keep new episodes coming.</p><p class="lede mo">Gear for little explorers. Swipe to browse.</p>
   <div id="shopperk"></div>
   <div id="prods"></div>
-  <div style="text-align:center;margin-top:26px"><a class="btn b1" href="shop.html">Shop all 17 items</a></div>
+  <div style="text-align:center;margin-top:26px"><a class="btn b1" href="shop.html">Shop all 19 items</a></div>
  </div>
 </section>
 
@@ -1675,6 +1707,8 @@ document.getElementById('press').innerHTML=[
 // shop
 const PR=[
  {id:'colorbook',n:'Coloring Book: The Big Dino Egg',p:9.99,ps:[9.99,2.99],dg:[0,1],r:'New',img:'m-colorbook',sz:['Printed $9.99','Digital $2.99']},
+ {id:'colorbook2',n:'Coloring Book: The Ambulance Adventure',p:9.99,ps:[9.99,2.99],dg:[0,1],r:'New',img:'m-colorbook2',sz:['Printed $9.99','Digital $2.99']},
+ {id:'colorbook3',n:'Coloring Book: The Giant Sweetpotato Harvest',p:9.99,ps:[9.99,2.99],dg:[0,1],r:'New',img:'m-colorbook3',sz:['Printed $9.99','Digital $2.99']},
  {id:'cap',n:'Embroidered Trucker Cap',p:24,r:'Bestseller pick',img:'m-cap',sz:['Kids','Adult']},
  {id:'tee',n:'Cowboy Jack Tee',p:22,r:'New',img:'m-tee',sz:['2T to 4T','Kids S to L','Adult']},
  {id:'backpack',n:'Adventure Backpack',p:38,r:'Back to school',img:'m-backpack',sz:['Kids']},
@@ -1723,6 +1757,24 @@ document.getElementById('lines').onclick=e=>{const b=e.target.closest('button');
  if(b.dataset.iq)cart[+b.dataset.iq].q++;if(b.dataset.dq){const i=+b.dataset.dq;cart[i].q--;if(!cart[i].q)cart.splice(i,1)}drawC()};
 
 // coloring book flip book + buy options
+const BOOKS={colorbook:{dir:'book',t:'Cowboy Jack and the Big Dino Egg',k:'Inspired by Jurassic Quest',d:'Jack finds a giant egg on the farm, hauls it by truck and train past a rumbling volcano, and helps a baby dino find her mama.'},
+ colorbook2:{dir:'book2',t:'Cowboy Jack and the Ambulance Adventure',k:'Inspired by "Ambulance Tour for Kids"',d:'Jack tours the ambulance station, hears the siren, listens to his heartbeat with Medic Mike, and sees how helpers patch up a bumped knee.'},
+ colorbook3:{dir:'book3',t:'Cowboy Jack and the Giant Sweetpotato Harvest',k:'Inspired by "Sweetpotato Scientists and a Giant Tractor"',d:'On a North Carolina farm, Jack pulls up a giant sweetpotato, rides along with a huge tractor, meets sweetpotato scientists and tastes the harvest.'}};
+const bkPages=id=>Array.from({length:13},(_,i)=>'r/'+BOOKS[id].dir+'/b'+String(i).padStart(2,'0')+'.webp');
+const bkBuy=id=>{const bk=PR.find(p=>p.id===id),pk=window.RB&&RB.perks(),off=pk&&pk.off?pk.off:0,mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
+ return [['Printed book','Shipped to your door',0],['Digital download','Printable PDF, instant',1]].map(([t,d,i])=>{const P=bk.ps[i];return `<div class="bopt"><div><b>${off?mo(P*(1-off/100)):mo(P)}${off?`<s>${mo(P)}</s>`:''}</b><small>${t} · ${d}</small>${off?`<span class="mp">${off}% member price</span>`:''}</div><button class="btn b1" data-bk="${i}" data-bid="${id}">Add to saddlebag</button></div>`}).join('')};
+const bkAdd=(id,s)=>{const ex=cart.find(l=>l.id===id&&l.s===s);ex?ex.q++:cart.push({id,c:0,s,q:1});drawC();openD()};
+{const pop=document.getElementById('bkpop');let last=null,cur=null;
+ window.openBookPop=id=>{const b=BOOKS[id];if(!b)return;cur=id;last=document.activeElement;
+  document.getElementById('bkpk').textContent='Coloring book · '+b.k;document.getElementById('bkpt').textContent=b.t;document.getElementById('bkpd').textContent=b.d;
+  CJFlip.mount(document.getElementById('bkpfl'),{pages:bkPages(id),back:'r/logo.webp',title:b.t});document.getElementById('bkpbuy').innerHTML=bkBuy(id);
+  pop.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('bkpfl').focus(),80)};
+ const close=()=>{pop.classList.remove('on');document.body.style.overflow='';last&&last.focus&&last.focus()};
+ pop.onclick=e=>{if(e.target===pop||e.target.closest('.bkx')){close();return}const b=e.target.closest('[data-bk]');if(b){close();bkAdd(b.dataset.bid,+b.dataset.bk)}};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});
+ const ids=['colorbook2','colorbook3','colorbook2','colorbook3','colorbook2','colorbook3','colorbook2','colorbook3'];
+ document.getElementById('bkring').innerHTML=ids.map((id,i)=>`<button data-book="${id}" style="transform:rotateY(${i*45}deg) translateZ(var(--rz,820px))" aria-label="Open ${BOOKS[id].t}"${i>1?' tabindex="-1" aria-hidden="true"':''}><img src="r/${BOOKS[id].dir}/b00.webp" alt="" loading="lazy"><span>${BOOKS[id].t.replace('Cowboy Jack and the ','')}</span></button>`).join('');
+ document.getElementById('book').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b)openBookPop(b.dataset.book)});}
 {const bk=PR.find(p=>p.id==='colorbook');
  CJFlip.mount(document.getElementById('flipbk'),{pages:Array.from({length:13},(_,i)=>'r/book/b'+String(i).padStart(2,'0')+'.webp'),back:'r/logo.webp',title:'Cowboy Jack and the Big Dino Egg'});
  const mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
