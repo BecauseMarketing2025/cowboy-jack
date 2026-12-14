@@ -37,6 +37,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
 .band{padding-block:clamp(56px,8vw,110px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
 .wrap{max-width:1240px;margin:0 auto}
+.btn .pl{width:.72em;height:.84em;flex:none;margin-left:-4px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font-family:var(--fd);font-weight:600;font-size:19px;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
 .btn:hover{transform:translateY(-3px) rotate(-1deg)}
 .b1{background:var(--barn);color:#fff;box-shadow:0 6px 0 #9E2617}
@@ -1194,7 +1195,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
  </div>
  <div class="fep">
   <span class="tag">New episode</span>
-  <a class="fv" href="https://www.youtube.com/watch?v=aJM5KFBQwsc" target="_blank" rel="noopener" aria-label="Watch Jurassic Quest: Giant Dinosaurs Come to Life on YouTube">
+  <a class="fv" href="https://www.youtube.com/watch?v=aJM5KFBQwsc" target="_blank" rel="noopener" aria-label="Watch Jurassic Quest: Giant Dinosaurs Come to Life">
    <img src="r/f-jurassic-px.webp" alt="Cowboy Jack and a family with a baby dinosaur at Jurassic Quest">
    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 3l16 9-16 9z"/></svg></span>
   </a>
@@ -1287,7 +1288,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 <section id="spot" class="band">
  <div class="wrap">
   <div class="grid">
-   <a class="tv" id="spottv" href="https://www.youtube.com/watch?v=lX8qMv1VUfk" target="_blank" rel="noopener" aria-label="Watch Ambulance Tour for Kids on YouTube">
+   <a class="tv" id="spottv" href="https://www.youtube.com/watch?v=lX8qMv1VUfk" target="_blank" rel="noopener" aria-label="Watch Ambulance Tour for Kids">
     <div class="scr" id="spotart"><img src="r/ambulance-cover.webp" alt="Cowboy Jack on an ambulance stretcher with two paramedics" style="width:100%;height:100%;object-fit:cover;display:block"></div>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 3l16 9-16 9z"/></svg></span>
    </a>
@@ -1296,7 +1297,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
     <h2>Ambulance Tour for Kids</h2>
     <p class="dt">The most-watched episode on the channel. Jack climbs aboard a real ambulance, meets the crew and shows exactly what every button, light and siren does, so the scary stuff becomes the cool stuff.</p><p class="mo">Jack shows kids what every button, light and siren does.</p>
     <p><b>11M views · 28 minutes</b></p>
-    <a class="btn b1" href="https://www.youtube.com/watch?v=lX8qMv1VUfk" target="_blank" rel="noopener">Watch on YouTube</a>
+    <a class="btn b1" href="https://www.youtube.com/watch?v=lX8qMv1VUfk" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5l9 5.5-9 5.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Watch now</a>
    </div>
   </div>
   <h3 style="margin-top:56px">Fan favorites</h3>
@@ -1723,7 +1724,7 @@ render();
 // modal
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody'),scrim=document.getElementById('scrim');
 const openV=id=>{const v=V.find(x=>x.id===id);if(!v)return;const i=V.indexOf(v);
- mbody.innerHTML=`<div class="art">${cover(v,i)}</div><div class="in"><span class="tag" style="background:${CATS[v.c].bg};color:#16203A">${esc(CATS[v.c].n)}</span><h3 style="margin-top:10px;font-size:28px">${esc(v.t)}</h3><p style="color:var(--soft)">${fv(v.v)} views · ${esc(v.d)} · ${fa(v.m)}</p><h4>Talk about it after</h4><ul>${TALK[v.c].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><a class="btn b1" href="${yt(v.id)}" target="_blank" rel="noopener">Watch on YouTube</a></div>`;
+ mbody.innerHTML=`<div class="art">${cover(v,i)}</div><div class="in"><span class="tag" style="background:${CATS[v.c].bg};color:#16203A">${esc(CATS[v.c].n)}</span><h3 style="margin-top:10px;font-size:28px">${esc(v.t)}</h3><p style="color:var(--soft)">${fv(v.v)} views · ${esc(v.d)} · ${fa(v.m)}</p><h4>Talk about it after</h4><ul>${TALK[v.c].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><a class="btn b1" href="${yt(v.id)}" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5l9 5.5-9 5.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Watch now</a></div>`;
  modal.classList.add('on');scrim.classList.add('on');document.getElementById('mx').focus()};
 const closeM=()=>{modal.classList.remove('on');if(!drawer.classList.contains('on'))scrim.classList.remove('on')};
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openV(c.dataset.id)});
@@ -1925,7 +1926,7 @@ const PICK={trucks:'EysGW6aJuiQ',science:'aJM5KFBQwsc'};
 const topTH=k=>{if(PICK[k])return PICK[k];const l=V.filter(v=>v.c===k&&TH.has(v.id)).sort((a,b)=>b.v-a.v);return l[0]&&l[0].id};
 const MEGA={
  watch:{h:'Pick a topic',tiles:Object.entries(CATS).map(([k,o])=>({img:k,bg:o.bg,th:topTH(k),t:o.n,s:V.filter(v=>v.c===k&&TH.has(v.id)).length+' episodes',f:()=>{st.cat=k;st.n=0;render();go('#watch')}})),
-  side:()=>`<img class="cover" src="r/ambulance-cover.webp" alt=""><h4>Most watched: Ambulance Tour</h4><div class="stat">11M</div><p>views, and the episode most parents start with.</p><a class="btn b3" href="${yt('lX8qMv1VUfk')}" target="_blank" rel="noopener">Watch on YouTube</a>`},
+  side:()=>`<img class="cover" src="r/ambulance-cover.webp" alt=""><h4>Most watched: Ambulance Tour</h4><div class="stat">11M</div><p>views, and the episode most parents start with.</p><a class="btn b3" href="${yt('lX8qMv1VUfk')}" target="_blank" rel="noopener"><svg class="pl" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5l9 5.5-9 5.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Watch now</a>`},
  parents:{h:'For grown-ups',tiles:[
   {img:'jk-wave',t:'Meet Jack',s:'3-minute parent intro',href:yt('3GZGWBFGQWA')},
   {img:'helpers',th:'GbLS8bO35mU',t:'Why parents trust him',s:'Real places, clear words',f:()=>go('#parents')},
