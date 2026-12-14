@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFF9EE;--paper:#fff;--ink:#16203A;--soft:#5B6683;--line:#EDE3CF;--sky:#2F9BEA;--sun:#FFC53D;--barn:#E5412D;--grass:#2E9E5B;--fd:Fredoka,system-ui,sans-serif}
+:root{--bg:#FFF9EE;--paper:#fff;--ink:#16203A;--soft:#5B6683;--line:#EDE3CF;--sky:#1A74C0;--sun:#FFC53D;--barn:#D93A26;--grass:#2E9E5B;--fd:Fredoka,system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
 h1,h2,h3,h4{font-family:var(--fd);line-height:1.1;margin:0}
@@ -85,7 +85,7 @@ aside.flt{position:sticky;top:96px;align-self:start;background:#fff;border:2px s
 .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .pr b{font-family:var(--fd);font-size:22px}
 .pr s{color:var(--soft);font-weight:700}
-.pr .mem{font-size:12px;font-weight:800;color:var(--grass);background:#E3F6E8;border-radius:999px;padding:2px 8px}
+.pr .mem{font-size:12px;font-weight:800;color:#1E7A3A;background:#E3F6E8;border-radius:999px;padding:2px 8px}
 .card .meta{font-size:13px;color:var(--soft);font-weight:700}
 .card .add{margin-top:auto;min-height:42px;font-size:15px;box-shadow:0 3px 0 #A82D1E}
 .empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--soft)}
@@ -436,5 +436,6 @@ refresh();
 const h=location.hash.slice(1);if(h==='checkout')startCo();else if(BYID[h])view(h);
 }
 </script>
+<script src="a11y.js"></script>
 </body>
 </html>

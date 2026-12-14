@@ -5,10 +5,10 @@
 const KEY='cj-rb1',DEMO_EMAIL='parent@cowboyjack.show',DEMO_PW='giddyup',PER_EP=10,CHECK_MIN=5,SHIP=6.95,SIGNUP=25;
 const LV=[
  {n:'Greenhorn',s:0,c:'#7D8FB0',off:0,ship:false},
- {n:'Trail Buddy',s:30,c:'#2F9BEA',off:5,ship:false},
+ {n:'Trail Buddy',s:30,c:'#1A74C0',off:5,ship:false},
  {n:'Ranch Hand',s:80,c:'#2E9E5B',off:10,ship:false},
  {n:'Wrangler',s:150,c:'#E8A317',off:10,ship:true},
- {n:'Trail Boss',s:250,c:'#E5412D',off:15,ship:true},
+ {n:'Trail Boss',s:250,c:'#D93A26',off:15,ship:true},
  {n:'Junior Sheriff',s:400,c:'#B8862B',off:20,ship:true}
 ];
 // unlockable content, by level
@@ -108,7 +108,7 @@ const RB={
   document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   const cv=o.querySelector('.rbconf'),cx=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();
-  const cols=['#FFC53D','#E5412D','#2F9BEA','#2E9E5B','#fff',l.c];let P=[],run=!rm;
+  const cols=['#FFC53D','#D93A26','#1A74C0','#2E9E5B','#fff',l.c];let P=[],run=!rm;
   for(let i=0;i<160;i++)P.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.42,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.3});
   const tick=()=>{if(!run)return;cx.clearRect(0,0,cv.width,cv.height);let alive=0;P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;if(p.y<cv.height+20)alive++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});if(alive)requestAnimationFrame(tick)};tick();
   const done=()=>{run=false;o.classList.remove('on');setTimeout(()=>o.remove(),300);document.removeEventListener('keydown',key)};
@@ -121,10 +121,10 @@ const css=`
 #rbtoast.on{transform:translate(-50%,0);visibility:visible}
 .rbav{--sz:56px;width:var(--sz);height:var(--sz);border-radius:50%;display:inline-grid;place-items:center;background:radial-gradient(circle at 50% 35%,#E6F5FF,#9DD8FF);overflow:hidden;flex:none;box-sizing:border-box;border:calc(var(--sz)*.07) solid #fff;box-shadow:0 0 0 2px #16203A22}
 .rbav img{width:86%;height:86%;object-fit:contain;object-position:50% 80%}
-.rbf-sky{border-color:#2F9BEA}
+.rbf-sky{border-color:#1A74C0}
 .rbf-rope{border:calc(var(--sz)*.08) dashed #B07A3C;background-color:#FFF3DC;background-image:radial-gradient(circle at 50% 35%,#FFF6E3,#F4D9A6)}
 .rbf-sun{border-color:#FFC53D;box-shadow:0 0 0 3px #fff,0 0 0 calc(3px + var(--sz)*.04) #FFC53D}
-.rbf-barn{border-color:#E5412D;background-image:radial-gradient(circle at 50% 35%,#FFE9E5,#FFB4A6);box-shadow:0 0 0 3px #fff,0 0 0 6px #E5412D}
+.rbf-barn{border-color:#D93A26;background-image:radial-gradient(circle at 50% 35%,#FFE9E5,#FFB4A6);box-shadow:0 0 0 3px #fff,0 0 0 6px #D93A26}
 .rbf-gold{border:calc(var(--sz)*.08) solid transparent;background:radial-gradient(circle at 50% 35%,#FFF7D6,#FFD978) padding-box,conic-gradient(#B8862B,#FFE38A,#B8862B,#FFE38A,#B8862B) border-box;box-shadow:0 0 18px #FFC53D99}
 .rbcel{position:fixed;inset:0;z-index:2147482000;background:#0B1730cc;display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
 .rbcel.on{opacity:1}
@@ -143,30 +143,23 @@ const css=`
 .rbcbox ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;text-align:left}
 .rbcbox li{background:#F3F6FB;border-radius:14px;padding:10px 14px 10px 40px;position:relative;font-size:16px}
 .rbcbox li:before{content:"";position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#2E9E5B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.rbok{min-height:52px;width:100%;border:0;border-radius:999px;background:#E5412D;color:#fff;font:600 20px Fredoka,system-ui,sans-serif;box-shadow:0 5px 0 #A82D1E;cursor:pointer}
+.rbok{min-height:52px;width:100%;border:0;border-radius:999px;background:#D93A26;color:#fff;font:600 20px Fredoka,system-ui,sans-serif;box-shadow:0 5px 0 #A82D1E;cursor:pointer}
 .rbok:active{transform:translateY(3px);box-shadow:0 2px 0 #A82D1E}
 @media(max-width:480px){.rbjack{width:150px;left:-16px;top:-90px}.rbcbox{padding-top:130px}.rbcbox h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.rbrays,.rbjack,.rbcb,.rbbub{animation:none}}
-#rbpop{position:fixed;right:18px;bottom:18px;z-index:60;width:min(330px,calc(100vw - 24px));font:600 14px/1.35 Nunito,system-ui,sans-serif;color:#16203A;background:#fff;border-radius:30px;box-shadow:0 18px 50px #0B173040,0 0 0 3px #FFC53D;padding:14px 16px 12px;transform:translateY(140%) scale(.9);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s,visibility 0s .5s}
-#rbpop.on{transform:none;opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
-#rbpop.min{width:auto;padding:0;background:none;box-shadow:none}
-.rbpm{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#16203A;color:#fff;border-radius:24px;padding:6px 16px 6px 6px;box-shadow:0 10px 30px #0B173055,0 0 0 3px #FFC53D;font:600 16px Fredoka,system-ui,sans-serif;animation:rbbob 3s ease-in-out infinite}
-.rbpi{font-size:30px;width:52px;text-align:center}
-@keyframes rbbob{50%{transform:translateY(-4px)}}
-.rbph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.rbph>span:not(.rbav){flex:1;min-width:0}.rbph b{display:block;font:600 16px/1.1 Fredoka,system-ui,sans-serif}.rbph small{display:block;font-size:12px;color:#6A7794;font-weight:700}
-.rbpx{width:30px;height:30px;border-radius:50%;border:0;background:#EEF2F8;color:#16203A;font:800 18px/1 Nunito,system-ui,sans-serif;cursor:pointer}
-.rbpb{display:flex;gap:12px;align-items:flex-start;background:#FFF6DA;border-radius:20px;padding:12px;animation:rbin .45s cubic-bezier(.2,1.3,.4,1)}
-@keyframes rbin{from{transform:translateX(16px);opacity:0}}
+#rbpop{position:fixed;left:18px;bottom:92px;z-index:60;width:min(320px,calc(100vw - 24px));font:600 14px/1.35 Nunito,system-ui,sans-serif;color:#16203A;background:#fff;border-radius:30px;box-shadow:0 18px 50px #0B173040,0 0 0 3px #FFC53D;padding:14px 16px 14px;transform:translateX(calc(-100% - 40px));visibility:hidden;transition:transform .5s cubic-bezier(.3,1.3,.5,1),visibility 0s .5s}
+#rbpop.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.rbpx{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#EEF2F8;color:#16203A;font:800 18px/1 Nunito,system-ui,sans-serif;cursor:pointer}
+.rbpb{display:flex;gap:12px;align-items:flex-start;padding-right:26px}
 .rbpic{flex:none;width:46px;height:46px;display:grid;place-items:center;font-size:32px;line-height:1}
-.rbpb h4{margin:0 0 3px;font:600 17px/1.15 Fredoka,system-ui,sans-serif}.rbpb p{margin:0;font-size:13px;color:#3B4763}
-.rbpbar{display:block;height:7px;border-radius:9px;background:#16203A1f;margin-top:8px;overflow:hidden}.rbpbar i{display:block;height:100%;background:#E5412D;border-radius:9px}
-.rbpf{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.rbpa{background:#E5412D;color:#fff!important;text-decoration:none;border-radius:999px;padding:8px 14px;font:600 14px Fredoka,system-ui,sans-serif;box-shadow:0 3px 0 #A82D1E}
-.rbpn{font-size:11px;color:#6A7794;font-weight:700}
-.rbpd{margin-left:auto;display:flex;gap:4px}.rbpd button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#C9D2E2;cursor:pointer}.rbpd button.on{background:#16203A;width:18px;border-radius:9px}
-@media(max-width:600px){#rbpop{right:12px;bottom:12px}}
-@media(prefers-reduced-motion:reduce){.rbpm,.rbpb{animation:none}}
+.rbpb h4{margin:0 0 3px;font:600 17px/1.15 Fredoka,system-ui,sans-serif}.rbpb p{margin:0;font-size:14px;color:#3B4763}
+.rbpk{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#5A6680;font-weight:700}
+.rbpbar{display:block;height:7px;border-radius:9px;background:#16203A1f;margin-top:8px;overflow:hidden}.rbpbar i{display:block;height:100%;background:#D93A26;border-radius:9px}
+.rbpf{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.rbpa{background:#D93A26;color:#fff!important;text-decoration:none;border-radius:999px;padding:8px 14px;font:600 15px Fredoka,system-ui,sans-serif;box-shadow:0 3px 0 #A82D1E}
+.rbpn{font-size:11px;color:#5A6680;font-weight:700}
+@media(max-width:600px){#rbpop{left:12px;bottom:84px}}
+@media(prefers-reduced-motion:reduce){#rbpop,#rbpop.on{transition:none}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -174,38 +167,46 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 // rank uses the same sample level spread as the admin demo (not real viewer data)
 const SAMPLE=[1940,1310,890,560,330,150];
 RB.rank=k=>{const l=lvOf(k.stars),nx=RB.next(k),tot=SAMPLE.reduce((a,b)=>a+b,0);let hi=SAMPLE.slice(l+1).reduce((a,b)=>a+b,0)+SAMPLE[l]*(1-(nx?nx.pct:1));return Math.max(1,Math.round(hi/tot*100))};
-const popTips=()=>{const k=kid(),p=RB.perks(),T=[];if(!S.auth)return T;
+// "Did you know" facts for everyone (real channel numbers), each with somewhere to go
+const FACTS=[
+ {ic:'📺',h:'Did you know?',t:'Cowboy Jack videos have been watched over 320 million times!',a:'See all videos',u:'index.html#watch'},
+ {ic:'🚑',h:'Did you know?',t:'The Ambulance Tour alone has 11 million views. It\'s the one most families start with.',a:'Watch it now',u:'https://www.youtube.com/watch?v=lX8qMv1VUfk'},
+ {ic:'🤠',h:'Did you know?',t:'239,000 families subscribe to Cowboy Jack.',a:'Find an episode',u:'index.html#watch'},
+ {ic:'🎬',h:'Did you know?',t:'There are 363 Cowboy Jack field trips, and counting.',a:'Browse episodes',u:'index.html#watch'},
+ {ic:'🍿',h:'Did you know?',t:'You can also watch Cowboy Jack on Prime Video, Tubi, Pluto TV and more.',a:'Where to watch',u:'index.html#where'},
+ {ic:'🖍️',h:'New!',t:'Cowboy Jack coloring books, in print or as a printable download.',a:'See the books',u:'index.html#book'},
+ {ic:'🎂',h:'Birthday coming up?',t:'Get a personal video message from Cowboy Jack.',a:'Book a Cameo',u:'index.html#cameo'},
+ {ic:'🍦',h:'Club perks',t:'Club families save at ice cream shops, zoos and trampoline parks.',a:'See the perks',u:'index.html#perks'}];
+const popTips=()=>{const k=kid(),p=RB.perks(),T=[];
+ if(!S.auth){T.push({ic:'⭐',h:'Join the Cowboy Jack Club',t:`Kids earn stars for watching, and you get ${SIGNUP} free stars just for signing up.`,a:'Join free',u:'rewards.html#join'});return T}
  if(!k){T.push({ic:'🤠',h:'Who\'s watching?',t:'Pick a kid so every critter they spot earns stars.',a:'Pick a kid',u:'rewards.html#who'});
   if(p&&(LV[p.lv].off||LV[p.lv].ship))T.push({ic:'🛍️',h:`Claim your ${[LV[p.lv].off?LV[p.lv].off+'% off':'',LV[p.lv].ship?'free shipping':''].filter(Boolean).join(' + ')}`,t:'Your family\'s level saves you money on all Cowboy Jack merch.',a:'Shop the merch',u:'shop.html'});
   return T}
  const l=lvOf(k.stars),nx=RB.next(k),L=LV[l];
  if(nx)T.push({ic:RB.badge(nx.lv,46),h:`Only ${nx.need} stars to ${esc(LV[nx.lv].n)}!`,t:`That's about ${nx.mins} minutes of watching. Spot the critters to get there.`,a:'Watch & earn ⭐',u:'index.html#watch',bar:nx.pct});
- else T.push({ic:RB.badge(l,46),h:'You\'re a Junior Sheriff!',t:'Top of the trail. Every perk in the club is yours.',a:'See my badges',u:'rewards.html#kid'});
  const un=U.filter(u=>u.lv<=l&&!u.soon);
  if(un.length)T.push({ic:'🎁',h:`Your level gets you ${un.length} free thing${un.length>1?'s':''}!`,t:un.slice(-3).map(u=>esc(u.t)).join(' · '),a:'Get my free stuff',u:'rewards.html#kid'});
  const bu=B.filter(b=>b.lv<=l).length,fr=F.filter(f=>f.lv<=l).length;
  T.push({ic:RB.avatar(k,46),h:'Change your look!',t:`You've unlocked ${bu} buddies and ${fr} frames for your avatar.`,a:'Change my avatar',u:'rewards.html#kid'});
  if(L.off||L.ship)T.push({ic:'🛍️',h:`Claim your ${[L.off?L.off+'% off':'',L.ship?'free shipping':''].filter(Boolean).join(' + ')}!`,t:'For your grown-up: member savings on Cowboy Jack merch.',a:'Shop the merch',u:'shop.html'});
- else if(nx)T.push({ic:'🛍️',h:`${nx.need} stars to 5% off merch`,t:'Reach Trail Buddy and your family saves on every order.',a:'See the shop',u:'shop.html'});
  const r=RB.rank(k);if(r<=60)T.push({ic:'🏆',h:`You're in the top ${r}% of Junior Deputies!`,t:'Keep spotting critters to climb higher.',a:'See my stars',u:'rewards.html#kid',note:'Sample data'});
  const nu=nx&&U.find(u=>u.lv===nx.lv);if(nu)T.push({ic:'🔓',h:`Next unlock: ${esc(nu.t)}`,t:`It opens at ${esc(LV[nx.lv].n)}${nu.soon?' (coming soon)':''}.`,a:'How to level up',u:'rewards.html#kid'});
  return T};
-RB.pop=()=>{if(/rewards\.html/.test(location.pathname)||document.getElementById('rbpop'))return;
- const w=document.createElement('aside');w.id='rbpop';w.setAttribute('aria-label','Your Cowboy Jack Club stats');document.body.appendChild(w);
- let i=0,tm=null,hov=false;const min=()=>sessionStorage.getItem('cj-pop')==='min';
- const draw=()=>{const T=popTips(),k=kid();if(!T.length){w.className='';w.innerHTML='';return}i=i%T.length;const t=T[i];
-  if(min()){w.className='on min';w.innerHTML=`<button class="rbpm" aria-label="Open my club stats">${k?RB.avatar(k,52):'<span class="rbpi">⭐</span>'}<b>${k?k.stars+' ⭐':'Club'}</b></button>`;return}
-  w.className='on';w.innerHTML=`<div class="rbph">${k?RB.avatar(k,34):''}<span><b>${k?esc(k.name):'Cowboy Jack Club'}</b><small>${k?esc(LV[lvOf(k.stars)].n)+' · '+k.stars+' ⭐':'Grown-up account'}</small></span><button class="rbpx" aria-label="Minimize">–</button></div>
-   <div class="rbpb" aria-live="polite"><div class="rbpic">${t.ic}</div><div><h4>${t.h}</h4><p>${t.t}</p>${t.bar!=null?`<i class="rbpbar"><i style="width:${Math.max(4,t.bar*100)}%"></i></i>`:''}</div></div>
-   <div class="rbpf"><a class="rbpa" href="${t.u}">${t.a}</a>${t.note?`<small class="rbpn">${t.note}</small>`:''}<span class="rbpd">${T.map((_,j)=>`<button aria-label="Tip ${j+1}" class="${j===i?'on':''}" data-j="${j}"></button>`).join('')}</span></div>`};
- const go=()=>{clearInterval(tm);tm=setInterval(()=>{if(!hov&&!min()&&!document.hidden){i++;draw()}},7000)};
- w.addEventListener('click',e=>{if(e.target.closest('.rbpx')){sessionStorage.setItem('cj-pop','min');draw();return}
-  if(e.target.closest('.rbpm')){sessionStorage.removeItem('cj-pop');draw();go();return}
-  const d=e.target.closest('[data-j]');if(d){i=+d.dataset.j;draw();go()}});
+// one tip at a time slides in from the bottom left at random moments, then slides away
+RB.pop=()=>{if(/rewards\.html|admin\.html/.test(location.pathname)||document.getElementById('rbpop'))return;
+ const w=document.createElement('aside');w.id='rbpop';w.setAttribute('aria-label','Cowboy Jack tip');w.setAttribute('aria-live','polite');document.body.appendChild(w);
+ const onHome=/(^|\/)(index\.html)?$/.test(location.pathname);let hide=null,next=null,hov=false,last=-1,deck=[];
+ const href=u=>onHome&&u.startsWith('index.html#')?u.slice(10):u;
+ const busy=()=>document.hidden||document.querySelector('.tvm.on,#modal.on,#cmd.on,#drawer.on,.rbcel,#bkpop.on,.md.on,#bko.on,#a11yp.on');
+ const pick=()=>{const T=popTips(),all=[...T,...T,...FACTS];if(!deck.length)deck=all.map((_,i)=>i).sort(()=>Math.random()-.5);let i=deck.pop();if(i===last&&deck.length)i=deck.pop();last=i;return all[i]};
+ const out=()=>{clearTimeout(hide);w.classList.remove('on');sched(25000+Math.random()*35000)};
+ const show=()=>{if(busy())return sched(8000);const t=pick(),k=kid();
+  w.innerHTML=`<button class="rbpx" aria-label="Close tip">×</button><div class="rbpb"><div class="rbpic">${t.ic}</div><div><h4>${t.h}</h4><p>${t.t}</p>${t.bar!=null?`<i class="rbpbar"><i style="width:${Math.max(4,t.bar*100)}%"></i></i>`:''}${k&&!FACTS.includes(t)?`<small class="rbpk">${RB.avatar(k,22)} ${esc(k.name)} · ${k.stars} ⭐</small>`:''}</div></div><div class="rbpf"><a class="rbpa" href="${href(t.u)}">${t.a} →</a>${t.note?`<small class="rbpn">${t.note}</small>`:''}</div>`;
+  w.classList.add('on');clearTimeout(hide);hide=setTimeout(function h(){if(hov||w.contains(document.activeElement)){hide=setTimeout(h,2000);return}out()},11000)};
+ const sched=ms=>{clearTimeout(next);next=setTimeout(show,ms)};
+ w.addEventListener('click',e=>{if(e.target.closest('.rbpx'))out();else if(e.target.closest('.rbpa'))setTimeout(out,300)});
  w.addEventListener('mouseenter',()=>hov=true);w.addEventListener('mouseleave',()=>hov=false);
- RB.popRefresh=draw;setTimeout(()=>{draw();go();
-  // small screens: show it once, then tuck it into the corner unless they're using it
-  if(matchMedia('(max-width:600px)').matches&&!min())setTimeout(()=>{if(!hov&&!w.contains(document.activeElement)){sessionStorage.setItem('cj-pop','min');draw()}},9000)},2200)};
+ RB.popRefresh=()=>{};sched(6000+Math.random()*8000)};
 window.RB=RB;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',RB.pop);else RB.pop();
 })();

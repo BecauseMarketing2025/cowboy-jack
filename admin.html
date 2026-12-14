@@ -11,9 +11,9 @@
 <style>
 :root{
  --bg:#F3F6FB;--surface:#fff;--ink:#16203A;--soft:#5B6683;--line:#E3E8F2;
- --sky:#2F9BEA;--sun:#FFC53D;--barn:#E5412D;
+ --sky:#1A74C0;--sun:#FFC53D;--barn:#D93A26;
  --fd:Fredoka,system-ui,sans-serif;
- --series-1:#2F7FD8;--series-2:#E5412D;--series-3:#E8A317;--series-4:#2E9E5B;
+ --series-1:#2F7FD8;--series-2:#D93A26;--series-3:#E8A317;--series-4:#2E9E5B;
  --good:#1F8A4C;--warn:#B7791F;--crit:#C53030;
 }
 *{box-sizing:border-box}
@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer}
 .demo{display:inline-block;background:var(--sun);color:#16203A;font-weight:800;font-size:12px;border-radius:999px;padding:2px 10px;letter-spacing:.02em}
 
 /* login */
-#login{min-height:100vh;display:grid;place-items:center;align-content:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,#8FD3F5 0,#2F9BEA 60%,#1E6FB8 100%)}
+#login{min-height:100vh;display:grid;place-items:center;align-content:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,#8FD3F5 0,#1A74C0 60%,#1E6FB8 100%)}
 .lbox{width:100%;max-width:400px;background:#fff;border-radius:28px;padding:28px 26px 24px;box-shadow:0 24px 60px #0B3F7088;text-align:center}
 .lbox img{width:150px;height:auto;margin:-8px auto 6px;display:block}
 .lbox h1{font-size:26px;margin-bottom:4px}
@@ -315,7 +315,7 @@ document.getElementById('rng').onclick=e=>{const b=e.target.closest('button');if
 
 /* ---- platforms ---- */
 const PL=[
- ['YouTube','#E5412D','YT',239000,'2.4M','61K hrs',[1.9,2.0,2.1,1.8,2.2,2.3,2.1,2.2,2.4,2.3,2.5,2.4],'Real subs (Dec 2026)'],
+ ['YouTube','#D93A26','YT',239000,'2.4M','61K hrs',[1.9,2.0,2.1,1.8,2.2,2.3,2.1,2.2,2.4,2.3,2.5,2.4],'Real subs (Dec 2026)'],
  ['Facebook','#2F7FD8','FB',41200,'380K','—',[2,2.1,2.4,2.2,2.6,2.9,3,3.1,3.3,3.6,3.5,3.8],''],
  ['TikTok','#16203A','TT',18400,'910K','—',[1,1.4,1.2,2,2.6,2.2,3.1,3.4,3.2,4.1,4.6,5],''],
  ['Instagram','#C13584','IG',12700,'214K','—',[1,1.2,1.3,1.4,1.6,1.8,1.7,2,2.2,2.3,2.6,2.8],''],
@@ -323,7 +323,7 @@ const PL=[
  ['Tubi / Pluto','#6A4CE2','TP',null,'—','12.6K hrs',[2,2.3,2.6,2.9,3.1,3.4,3.6,3.8,4.1,4.3,4.4,4.8],''],
  ['Apple TV / Hoopla / Yippee','#2E9E5B','AH',null,'—','3.1K hrs',[1,1.1,1.2,1.2,1.3,1.4,1.5,1.5,1.6,1.7,1.7,1.8],''],
  ['Saturday Club email','#E8A317','EM',3860,'48% open','—',[1,1.3,1.7,2,2.4,2.9,3.1,3.4,3.6,3.9,4.2,4.6],''],
- ['App waitlist','#2F9BEA','AP',1240,'—','—',[0,0,0,0,0,0,0,1,2,3,4,5],'']];
+ ['App waitlist','#1A74C0','AP',1240,'—','—',[0,0,0,0,0,0,0,1,2,3,4,5],'']];
 const sp=(a,c)=>{const mx=Math.max(...a),mn=Math.min(...a),w=90,h=26;const pts=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-3-(v-mn)/((mx-mn)||1)*(h-6)).toFixed(1)}`).join(' ');return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`};
 const ico=(n,c,a)=>`<span class="plat"><i style="background:${c}">${a}</i>${n}</span>`;
 $('#plt').innerHTML=`<tr><th>Platform</th><th class="n">Followers</th><th class="n">Views, 30 days</th><th class="n hide-sm">Watch time, 30 days</th><th class="hide-sm">12-mo trend</th></tr>`+PL.map(p=>`<tr><td>${ico(p[0],p[1],p[2])}${p[7]?`<div style="font-size:11px;color:var(--soft);margin-left:40px">${p[7]}</div>`:''}</td><td class="n">${p[3]?fmt(p[3]):'—'}</td><td class="n">${p[4]}</td><td class="n hide-sm">${p[5]}</td><td class="hide-sm">${sp(p[6],'#2F7FD8')}</td></tr>`).join('');
@@ -375,5 +375,6 @@ $('#inbox').innerHTML=[...PT.filter(p=>p[3]==='new').map(p=>[p[0],'Partnership',
 if(ss.get()==='1')show();
 }
 </script>
+<script src="a11y.js"></script>
 </body>
 </html>
