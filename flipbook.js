@@ -3,7 +3,7 @@
 (function(){
 const css=`
 .fbk{--pw:340px;position:relative;width:calc(var(--pw)*2);max-width:100%;margin:0 auto;user-select:none;-webkit-user-select:none}
-.fbk .stage{position:relative;width:100%;aspect-ratio:1360/880;perspective:2600px}
+.fbk .fbstage{position:relative;width:100%;aspect-ratio:1360/880;perspective:2600px}
 .fbk .book{position:absolute;inset:0;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
 .fbk .book.closed{transform:translateX(-25%)}.fbk .book.ended{transform:translateX(25%)}
 .fbk .leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.2,1);cursor:pointer}
@@ -29,7 +29,7 @@ function mount(el,o){
  const pages=o.pages.slice();const n=Math.ceil((pages.length+1)/2);
  el.classList.add('fbk');
  const img=(u,i)=>`<img src="${u}" alt="${o.title||'Coloring book'} page ${i}" loading="${i<3?'eager':'lazy'}" draggable="false">`;
- let h='<div class="stage"><div class="book closed">';
+ let h='<div class="fbstage"><div class="book closed">';
  for(let i=0;i<n;i++){const f=pages[2*i],b=pages[2*i+1];
   h+=`<div class="leaf c${i}" data-i="${i}"><div class="face front">${img(f,2*i)}</div><div class="face back">${b?img(b,2*i+1):`<div class="backc">${o.back?`<img src="${o.back}" alt="">`:''}</div>`}</div></div>`}
  h+=`</div><span class="hint">Tap a page to turn it</span></div><div class="bar"><button class="pv" aria-label="Previous page">‹</button><span aria-live="polite"></span><button class="nx" aria-label="Next page">›</button></div>`;
