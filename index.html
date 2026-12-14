@@ -2081,7 +2081,7 @@ if(paused)setPause(true);show(0);
  const round=r=>{const L=ses.L,st=ses.w,D=ses.D;ses.r=r;ses.st=st;ses.shown=false;ses.asked=false;ses.skip=false;
   if(!RB.kid()||RB.capLeft()<=0){ses.stop=capMsg;ses.end=null;return}
   let end=st+L;if(D){const rest=D-ses.pos()-8;if(rest<Math.min(90,L*.6)){ses.stop='Last stretch! Enjoy the rest of the show.';ses.end=null;return}end=st+Math.min(L,rest)}
-  ses.end=end;ses.at=st+(end-st)*(.2+Math.random()*.5);ses.c=RB.CR[Math.random()*RB.CR.length|0];ses.skip=RB.roundDone(ses.id,r)};
+  ses.end=end;ses.at=st+Math.round((end-st)/2);ses.c=RB.CR[Math.random()*RB.CR.length|0];ses.skip=RB.roundDone(ses.id,r)};
  const rbStart=id=>{ses=null;crit.classList.remove('on');qz.classList.remove('on');
   if(window.RB&&RB.kid()){ses={id,w:0,L:300,D:0,n:0,r:0,pos:()=>{try{return player&&player.getCurrentTime?player.getCurrentTime():ses.w}catch(e){return ses.w}}};
    if(RB.capLeft()<=0){ses.stop=capMsg;ses.end=null}else{ses.end=null;ses.wait=true}}
