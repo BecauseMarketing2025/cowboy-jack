@@ -349,35 +349,6 @@ nav .links button[aria-expanded=true]::after{transform:rotate(-135deg) translate
 #book .bopt s{color:#4A5675;font-size:16px;margin-left:6px}#book .bopt .mp{display:block;color:#1E7A3A;font-weight:800;font-size:13px}
 #book .bopt .btn{min-height:46px;font-size:16px;padding:0 20px}
 #book .bnote{text-align:center;color:#4A5675;font-size:14px;margin:14px auto 0;max-width:640px}
-#book{position:relative}
-#book .bkwrap{position:relative;max-width:1400px;margin:0 auto}
-#book #flipbk{position:relative;z-index:2}
-#book .bkcar{position:absolute;inset:0;z-index:1;perspective:1600px;pointer-events:none}
-#book .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:bkspin 36s linear infinite}
-#book .bkcar:hover .ring{animation-play-state:paused}
-@keyframes bkspin{from{transform:translateZ(-820px) rotateY(0)}to{transform:translateZ(-820px) rotateY(-360deg)}}
-#book .ring button{position:absolute;left:-130px;top:-168px;width:260px;height:336px;border:0;padding:0;background:#fff;border-radius:8px;box-shadow:0 14px 30px #16203a44;cursor:pointer;pointer-events:auto;backface-visibility:hidden;overflow:hidden}
-#book .ring button img{width:100%;height:100%;object-fit:cover;display:block}
-#book .ring button span{position:absolute;left:8px;right:8px;bottom:8px;background:#16203Aee;color:#fff;font:800 13px/1.2 Nunito,system-ui,sans-serif;padding:7px 8px;border-radius:10px;opacity:0;transition:opacity .2s}
-#book .ring button:hover span,#book .ring button:focus-visible span{opacity:1}
-#book .bkmore{text-align:center;margin:18px auto 0;color:#4A5675;font-weight:700}
-#book .bkmore button{border:0;background:none;color:#B8321F;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
-#bkpop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:#16203A66;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
-#bkpop.on{opacity:1;visibility:visible;transition:opacity .25s}
-#bkpop .bkpin{position:relative;width:min(1040px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#FFF6D8;border-radius:28px;padding:26px clamp(14px,3vw,34px) 22px;text-align:center;color:#16203A;box-shadow:0 30px 80px #0006;transform:scale(.94);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-#bkpop.on .bkpin{transform:none}
-#bkpop .kick{color:#B8321F;justify-content:center}#bkpop h3{font-family:var(--fd);font-size:clamp(24px,3vw,34px);margin:0;color:#16203A}#bkpop p{color:#4A5675;margin:8px auto 18px;max-width:640px}
-#bkpop .fbk{--pw:min(430px,44vw)}
-#bkpop .bkx{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#16203A;color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:5}
-#bkpop .bbuy{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:20px}
-#bkpop .bopt{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:14px 16px 14px 20px;box-shadow:0 6px 0 #E8C766;text-align:left}
-#bkpop .bopt b{font-family:var(--fd);font-size:28px;color:#16203A;line-height:1}#bkpop .bopt small{display:block;color:#4A5675;font-size:14px;margin-top:4px}
-#bkpop .bopt s{color:#4A5675;font-size:16px;margin-left:6px}#bkpop .bopt .mp{display:block;color:#1E7A3A;font-weight:800;font-size:13px}
-#bkpop .bopt .btn{min-height:46px;font-size:16px;padding:0 20px}
-@media(max-width:900px){#book .bkcar{position:relative;inset:auto;height:330px;margin-top:10px}#book .ring{animation-name:bkspinm;--rz:300px}#book .ring button{left:-80px;top:-104px;width:160px;height:208px}}
-@media(max-width:900px){#book .bkwrap{display:flex;flex-direction:column}#book .bkcar{order:2}}
-@keyframes bkspinm{from{transform:translateZ(-300px) rotateY(0)}to{transform:translateZ(-300px) rotateY(-360deg)}}
-@media(prefers-reduced-motion:reduce){#book .ring{animation:none;transform:translateZ(-820px) rotateY(-20deg)}}
 #adv{background:radial-gradient(120% 120% at 80% 0%,#2A3D69 0,#16203A 60%);color:#fff;padding:clamp(40px,6vw,70px) max(5vw,16px);overflow:hidden;position:relative}
 #adv::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff26 1.5px,transparent 1.5px);background-size:28px 28px;opacity:.5;pointer-events:none}
 #adv .ahead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px;position:relative}
@@ -477,6 +448,36 @@ nav .links button[aria-expanded=true]::after{transform:rotate(-135deg) translate
 .prod .pr{font-family:var(--fd);font-weight:700;font-size:20px;color:var(--barnd)}
 .prod .pr s{font-size:.72em;color:var(--soft);font-weight:600;margin-left:6px}
 .prod .pr .mp{display:inline-block;font-family:Nunito,sans-serif;font-size:11px;font-weight:800;color:#1F8A4C;background:#E3F6E8;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+#perks{background:light-dark(#FFF1C7,#1B2550)}
+.pkbar:empty{display:none}
+.pkbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 0;background:linear-gradient(135deg,#16203A,#2A3A63);color:#fff;border-radius:22px;padding:12px 18px}
+.pkbar h4{margin:0;font-size:19px;color:#fff}.pkbar h4 em{font-style:normal;color:var(--sun)}.pkbar p{margin:2px 0 0;color:#C9D4E8;font-size:14px}.pkbar .t{flex:1;min-width:200px}
+.pkbar a{color:var(--sun);font-weight:800;text-decoration:none}
+.pkf{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+.pkf button{min-height:42px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px var(--fd);padding:0 16px;cursor:pointer}
+.pkf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.pkc{background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #16203A14;display:flex;flex-direction:column;transition:transform .2s}
+.pkc:hover{transform:translateY(-4px)}
+.pkc[hidden]{display:none}
+.pkt{position:relative;height:96px;display:grid;place-items:center;font-size:54px;line-height:1}
+.pkt .pkcat{position:absolute;left:12px;top:10px;background:#fffd;color:#16203A;font:700 12px Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:999px}
+.pkt .pklv{position:absolute;right:10px;top:8px;display:flex;align-items:center;gap:4px;background:#16203Ad9;color:#fff;font:700 12px Nunito,system-ui,sans-serif;padding:2px 9px 2px 3px;border-radius:999px}
+.pkt .pklv svg{width:24px;height:24px}
+.pkb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pkb h3{font-size:19px;margin:0}.pkb small{color:var(--soft);font-weight:700;font-size:13px}
+.pkd{font:600 17px/1.25 var(--fd);color:var(--barnd);margin:6px 0 10px;flex:1}
+.pkgo{min-height:44px;border-radius:999px;border:0;background:var(--barn);color:#fff;font:600 16px var(--fd);cursor:pointer;box-shadow:0 4px 0 #A82D1E}
+.pkgo.lk{background:#C9D2E2;color:#3B4763;box-shadow:none}
+.pkcode{border:2.5px dashed var(--barn);border-radius:16px;padding:8px 10px;text-align:center;background:light-dark(#FFF6E8,#2A1E2A);animation:pkin .35s cubic-bezier(.2,1.5,.4,1)}
+.pkcode b{display:block;font:700 22px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--ink)}
+.pkcode small{display:block;font-size:12px;color:var(--soft)}
+.pkcode button{margin-top:6px;border:0;background:var(--ink);color:var(--bg);border-radius:999px;font:700 13px Nunito,system-ui,sans-serif;padding:5px 12px;cursor:pointer}
+@keyframes pkin{from{transform:scale(.8) rotate(-3deg);opacity:0}}
+.pkmore{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.pkbiz{font-weight:800;color:var(--ink)}
+@media(max-width:600px){.pkg{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 18px;scroll-padding-inline:16px}.pkc{scroll-snap-align:start}.pkc[hidden]{display:none}#pkall{display:none}.pkf{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 4px}.pkf button{flex:none}}
+@media(prefers-reduced-motion:reduce){.pkcode{animation:none}}
 #shopperk:empty{display:none}
 #shopperk{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px;background:linear-gradient(135deg,#16203A,#2A3A63);color:#fff;border-radius:22px;padding:12px 18px}
 #shopperk h4{margin:0;font-size:19px;color:#fff}
@@ -657,6 +658,8 @@ footer.site .fine{max-width:1240px;margin:34px auto 0;border-top:1px solid #ffff
 .rqf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) auto;gap:12px;align-items:center;background:#16203A;color:#fff;border-radius:0 0 28px 28px;padding:22px 24px}
 .rqh h3{color:#fff;margin:0 0 4px;font-size:22px}.rqh p{margin:0;color:#C9D6EC;font-size:15px}
 .rqf input{min-height:52px;border-radius:999px;border:0;padding:0 18px;color:#16203A;min-width:0}
+.rqcard{position:relative}
+.rqspark{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none;z-index:2}
 .rqmsg{margin-top:12px;font-weight:800;text-align:center}
 @media(max-width:980px){.rqf{grid-template-columns:minmax(0,1fr)}.rqb{border-radius:20px 20px 0 0}}
 #mbody .in{padding:20px 24px 26px}
@@ -1303,16 +1306,14 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 
 <section id="book" aria-labelledby="bkh">
  <div class="bhead"><div class="kick">New · Color-along storybook</div><h2 id="bkh">Cowboy Jack and the Big Dino Egg</h2><p>A 12-page coloring adventure: Jack finds a giant egg on the farm, hauls it by truck and train past a rumbling volcano, and helps a baby dino find her mama. Flip through it below.</p></div>
- <div class="bkwrap"><div class="bkcar" id="bkcar" aria-label="More coloring books"><div class="ring" id="bkring"></div></div><div id="flipbk" aria-label="Coloring book preview, use the arrow keys to turn pages"></div></div>
- <p class="bkmore">More coloring adventures: <button data-book="colorbook2">The Ambulance Adventure</button> · <button data-book="colorbook3">The Giant Sweetpotato Harvest</button></p>
+ <div id="flipbk" aria-label="Coloring book preview, use the arrow keys to turn pages"></div>
  <div class="bbuy" id="bkbuy"></div>
  <p class="bnote">Digital download is a printable PDF, sized for US Letter paper. Print it as many times as your crew needs.</p>
 </section>
 
-<div id="bkpop" role="dialog" aria-modal="true" aria-labelledby="bkpt"><div class="bkpin"><button class="bkx" aria-label="Close">×</button><div class="kick" id="bkpk"></div><h3 id="bkpt"></h3><p id="bkpd"></p><div id="bkpfl"></div><div class="bbuy" id="bkpbuy"></div></div></div>
-
 <section id="request" class="band" aria-label="Request a video">
  <div class="wrap">
+  <div class="rqcard" id="rqcard"><canvas class="rqspark" id="rqspark" aria-hidden="true"></canvas>
   <img class="rqb" src="r/request-banner.webp" alt="Request a video and win a prize in our merch shop">
   <form id="rqf" class="rqf">
    <div class="rqh"><h3>Where should Jack go next?</h3><p>Tell us the field trip your little explorer dreams about. If we film your idea, you win a prize from the merch shop.</p></div>
@@ -1321,6 +1322,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
    <input id="rqmail" type="email" required placeholder="Grown-up's email" aria-label="Grown-up's email" autocomplete="email">
    <button class="btn b1" type="submit">Send my idea</button>
   </form>
+  </div>
   <div id="rqmsg" aria-live="polite" class="rqmsg"></div>
  </div>
 </section>
@@ -1366,7 +1368,20 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
   <p class="lede dt">Gear for little explorers, designed to be worn on the next real-life adventure. Every order helps keep new episodes coming.</p><p class="lede mo">Gear for little explorers. Swipe to browse.</p>
   <div id="shopperk"></div>
   <div id="prods"></div>
-  <div style="text-align:center;margin-top:26px"><a class="btn b1" href="shop.html">Shop all 19 items</a></div>
+  <div style="text-align:center;margin-top:26px"><a class="btn b1" href="shop.html">Shop all 17 items</a></div>
+ </div>
+</section>
+
+<section id="perks" class="band" aria-labelledby="pkh">
+ <div class="wrap">
+  <span class="mock">Demo partners · placeholder places, deals and codes</span>
+  <div class="kick">Cowboy Jack Club perks</div>
+  <h2 id="pkh">Real-life field trips, for less</h2>
+  <p class="lede dt">Club families save at ice cream shops, zoos, trampoline parks and more. The higher your kid's level, the more coupons you unlock.</p><p class="lede mo">Save at ice cream shops, zoos and more. Level up to unlock more coupons.</p>
+  <div class="pkbar" id="pkbar"></div>
+  <div class="pkf" role="group" aria-label="Filter partner perks" id="pkf"></div>
+  <div class="pkg" id="pkg"></div>
+  <div class="pkmore"><button class="btn b2" id="pkall">Show all 20 partners</button><a class="pkbiz" href="#partners">Own a family spot? Become a Club partner →</a></div>
  </div>
 </section>
 
@@ -1707,8 +1722,6 @@ document.getElementById('press').innerHTML=[
 // shop
 const PR=[
  {id:'colorbook',n:'Coloring Book: The Big Dino Egg',p:9.99,ps:[9.99,2.99],dg:[0,1],r:'New',img:'m-colorbook',sz:['Printed $9.99','Digital $2.99']},
- {id:'colorbook2',n:'Coloring Book: The Ambulance Adventure',p:9.99,ps:[9.99,2.99],dg:[0,1],r:'New',img:'m-colorbook2',sz:['Printed $9.99','Digital $2.99']},
- {id:'colorbook3',n:'Coloring Book: The Giant Sweetpotato Harvest',p:9.99,ps:[9.99,2.99],dg:[0,1],r:'New',img:'m-colorbook3',sz:['Printed $9.99','Digital $2.99']},
  {id:'cap',n:'Embroidered Trucker Cap',p:24,r:'Bestseller pick',img:'m-cap',sz:['Kids','Adult']},
  {id:'tee',n:'Cowboy Jack Tee',p:22,r:'New',img:'m-tee',sz:['2T to 4T','Kids S to L','Adult']},
  {id:'backpack',n:'Adventure Backpack',p:38,r:'Back to school',img:'m-backpack',sz:['Kids']},
@@ -1757,24 +1770,6 @@ document.getElementById('lines').onclick=e=>{const b=e.target.closest('button');
  if(b.dataset.iq)cart[+b.dataset.iq].q++;if(b.dataset.dq){const i=+b.dataset.dq;cart[i].q--;if(!cart[i].q)cart.splice(i,1)}drawC()};
 
 // coloring book flip book + buy options
-const BOOKS={colorbook:{dir:'book',t:'Cowboy Jack and the Big Dino Egg',k:'Inspired by Jurassic Quest',d:'Jack finds a giant egg on the farm, hauls it by truck and train past a rumbling volcano, and helps a baby dino find her mama.'},
- colorbook2:{dir:'book2',t:'Cowboy Jack and the Ambulance Adventure',k:'Inspired by "Ambulance Tour for Kids"',d:'Jack tours the ambulance station, hears the siren, listens to his heartbeat with Medic Mike, and sees how helpers patch up a bumped knee.'},
- colorbook3:{dir:'book3',t:'Cowboy Jack and the Giant Sweetpotato Harvest',k:'Inspired by "Sweetpotato Scientists and a Giant Tractor"',d:'On a North Carolina farm, Jack pulls up a giant sweetpotato, rides along with a huge tractor, meets sweetpotato scientists and tastes the harvest.'}};
-const bkPages=id=>Array.from({length:13},(_,i)=>'r/'+BOOKS[id].dir+'/b'+String(i).padStart(2,'0')+'.webp');
-const bkBuy=id=>{const bk=PR.find(p=>p.id===id),pk=window.RB&&RB.perks(),off=pk&&pk.off?pk.off:0,mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
- return [['Printed book','Shipped to your door',0],['Digital download','Printable PDF, instant',1]].map(([t,d,i])=>{const P=bk.ps[i];return `<div class="bopt"><div><b>${off?mo(P*(1-off/100)):mo(P)}${off?`<s>${mo(P)}</s>`:''}</b><small>${t} · ${d}</small>${off?`<span class="mp">${off}% member price</span>`:''}</div><button class="btn b1" data-bk="${i}" data-bid="${id}">Add to saddlebag</button></div>`}).join('')};
-const bkAdd=(id,s)=>{const ex=cart.find(l=>l.id===id&&l.s===s);ex?ex.q++:cart.push({id,c:0,s,q:1});drawC();openD()};
-{const pop=document.getElementById('bkpop');let last=null,cur=null;
- window.openBookPop=id=>{const b=BOOKS[id];if(!b)return;cur=id;last=document.activeElement;
-  document.getElementById('bkpk').textContent='Coloring book · '+b.k;document.getElementById('bkpt').textContent=b.t;document.getElementById('bkpd').textContent=b.d;
-  CJFlip.mount(document.getElementById('bkpfl'),{pages:bkPages(id),back:'r/logo.webp',title:b.t});document.getElementById('bkpbuy').innerHTML=bkBuy(id);
-  pop.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('bkpfl').focus(),80)};
- const close=()=>{pop.classList.remove('on');document.body.style.overflow='';last&&last.focus&&last.focus()};
- pop.onclick=e=>{if(e.target===pop||e.target.closest('.bkx')){close();return}const b=e.target.closest('[data-bk]');if(b){close();bkAdd(b.dataset.bid,+b.dataset.bk)}};
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});
- const ids=['colorbook2','colorbook3','colorbook2','colorbook3','colorbook2','colorbook3','colorbook2','colorbook3'];
- document.getElementById('bkring').innerHTML=ids.map((id,i)=>`<button data-book="${id}" style="transform:rotateY(${i*45}deg) translateZ(var(--rz,820px))" aria-label="Open ${BOOKS[id].t}"${i>1?' tabindex="-1" aria-hidden="true"':''}><img src="r/${BOOKS[id].dir}/b00.webp" alt="" loading="lazy"><span>${BOOKS[id].t.replace('Cowboy Jack and the ','')}</span></button>`).join('');
- document.getElementById('book').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b)openBookPop(b.dataset.book)});}
 {const bk=PR.find(p=>p.id==='colorbook');
  CJFlip.mount(document.getElementById('flipbk'),{pages:Array.from({length:13},(_,i)=>'r/book/b'+String(i).padStart(2,'0')+'.webp'),back:'r/logo.webp',title:'Cowboy Jack and the Big Dino Egg'});
  const mo=v=>'$'+v.toFixed(2).replace(/\.00$/,'');
@@ -1842,6 +1837,26 @@ const mx=Math.max(...CS.map(v=>v.v));
 document.getElementById('casetot').textContent=CS.reduce((a,v)=>a+v.v,0)+'K';
 document.getElementById('bars').innerHTML=CS.map(v=>`<div class="bar"><span>${esc(v.t)}</span><i style="width:${Math.max(28,v.v/mx*100)}%"><b>${v.v}K</b></i></div>`).join('');
 document.getElementById('inq').onsubmit=e=>{e.preventDefault();document.getElementById('inqmsg').innerHTML='<span class="ok">Thanks! In the live site this goes straight to the partnerships inbox. Nothing was sent from this concept.</span>'};
+// sparkles that race around the edge of the video-request card
+{const card=document.getElementById('rqcard'),cv=document.getElementById('rqspark'),cx=cv.getContext('2d'),P=14;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const sp=document.createElementNS('http://www.w3.org/2000/svg','path');let len=0,W=0,H=0,dpr=1,vis=false,parts=[],t0=performance.now(),lastT=t0;
+  const fit=()=>{const b=card.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=(W+P*2)*dpr;cv.height=(H+P*2)*dpr;
+   const r=Math.min(parseFloat(getComputedStyle(card.querySelector('.rqb')).borderTopLeftRadius)||28,W/2,H/2),x=P,y=P,w=W,h=H;
+   sp.setAttribute('d',`M${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}H${x+r}A${r} ${r} 0 0 1 ${x} ${y+h-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`);len=sp.getTotalLength()};
+  const star=(x,y,s,rot,c,a)=>{cx.save();cx.globalAlpha=a;cx.translate(x,y);cx.rotate(rot);cx.fillStyle=c;cx.shadowColor=c;cx.shadowBlur=s*2;cx.beginPath();
+   for(let i=0;i<8;i++){const rr=i%2?s*.28:s,an=Math.PI/4*i;cx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}cx.closePath();cx.fill();cx.restore()};
+  const pt=d=>{d=((d%len)+len)%len;return sp.getPointAtLength(d)};
+  const draw=now=>{if(!vis)return;requestAnimationFrame(draw);const dt=Math.min(50,now-lastT);lastT=now;if(!len)return;
+   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W+P*2,H+P*2);const head=((now-t0)/7000)*len;
+   [0,len/2].forEach((off,hI)=>{const hd=head+off,tl=Math.min(260,len*.14);
+    // glowing tail
+    cx.lineCap='round';cx.shadowColor='#FF9F1C';let q0=pt(hd-tl);for(let i=1;i<=40;i++){const q=pt(hd-tl+tl*i/40),k=i/40;cx.globalAlpha=k;cx.strokeStyle=k>.9?'#FFFFFF':'#FFB81C';cx.shadowBlur=14*k;cx.lineWidth=1+5*k;cx.beginPath();cx.moveTo(q0.x,q0.y);cx.lineTo(q.x,q.y);cx.stroke();q0=q}
+    cx.shadowBlur=0;const p=pt(hd);star(p.x,p.y,11,now/300+hI,'#FFFFFF',1);star(p.x,p.y,7,-now/400,'#FFE38A',1);
+    if(Math.random()<dt/22)parts.push({x:p.x,y:p.y,vx:(Math.random()-.5)*.09,vy:(Math.random()-.5)*.09,l:0,L:500+Math.random()*500,s:3+Math.random()*4,c:Math.random()<.5?'#FFFFFF':'#FFC53D'})});
+   parts=parts.filter(q=>(q.l+=dt)<q.L);parts.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;const k=q.l/q.L;star(q.x,q.y,q.s*(1-k)*(.6+.4*Math.sin(q.l/40)),q.l/200,q.c,1-k)});cx.globalAlpha=1};
+  fit();addEventListener('resize',fit);new ResizeObserver(fit).observe(card);
+  new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was){lastT=performance.now();requestAnimationFrame(draw)}}).observe(card)}}
 document.getElementById('rqf').onsubmit=e=>{e.preventDefault();const n=document.getElementById('rqname').value.trim();document.getElementById('rqmsg').textContent=`Thanks${n?', '+n:''}! In the live site your idea would go to Jack's team. Nothing was sent from this concept.`;e.target.reset()};
 document.getElementById('clubf').onsubmit=e=>{e.preventDefault();document.getElementById('clubmsg').textContent='Yeehaw! In the live site you would get your first printable now. Nothing was sent from this concept.'};
 
@@ -2152,7 +2167,55 @@ jcDraw();
 const rbNav=()=>{if(!window.RB)return;RB.load();const a=document.querySelector('nav .loginb'),k=RB.kid();
  if(k){a.classList.add('rbk');a.href='rewards.html#kid';a.setAttribute('aria-label',k.name+': '+k.stars+' stars');a.title=k.name+' · '+RB.LV[RB.lvOf(k.stars)].n;a.innerHTML=RB.avatar(k,38)+'<span>'+k.stars+' ⭐</span>'}
  else{a.classList.remove('rbk');a.href=RB.authed()?'rewards.html#who':'rewards.html';a.setAttribute('aria-label',RB.authed()?"Who's watching?":'Family log in');a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>'+(RB.authed()?'Who\'s watching?':'Log in')+'</span>'}};
-window.rbRefresh=()=>{rbNav();drawDL();lockB();drawC();jcDraw();drawP()};rbNav();
+// Club partner perks: demo partner places, deals and codes, unlocked by the family's level
+{const PK=[
+ ['Scoops & Spurs Creamery','treats','Ice cream','Montgomery','🍦','Free kid cone with any purchase',1,'CJSCOOP1','#FFD6E7'],
+ ['Lone Star Bounce Park','play','Trampoline park','Conroe','🤸','20% off jump passes',1,'CJBOUNCE20','#C9F0FF'],
+ ['Prairie Paws Petting Farm','animals','Petting zoo','Magnolia','🐐','Kids get in free on weekdays',2,'CJPAWS2','#DFF5D5'],
+ ['Gulf Coast Critter Zoo','animals','Zoo','Houston','🦒','$5 off every kid ticket',3,'CJZOO5','#FFE9B8'],
+ ['Rodeo Lanes Bowling','play','Bowling','Spring','🎳','Free shoe rental and one game',1,'CJBOWL1','#E3DCFF'],
+ ['Big Sky Science Station','learn','Science center','The Woodlands','🔭','Buy one kid ticket, get one free',2,'CJSKY2','#D6E4FF'],
+ ['Little Ranchers Farm','animals','Pick-your-own farm','Tomball','🚜','Free hayride for the whole crew',0,'CJFARM0','#FFE3C4'],
+ ['Splash Canyon','play','Splash pad','Katy','💦','15% off day passes',2,'CJSPLASH15','#C4F1F1'],
+ ['Tumbleweed Pancake House','eats','Family diner','Huntsville','🥞','Kids eat free on Tuesdays',0,'CJCAKES','#FFE9C9'],
+ ['Choo-Choo Junction','play','Mini train rides','Kingwood','🚂','Free kid ride with an adult ticket',1,'CJTRAIN1','#FFD9D2'],
+ ['Sugar Wagon Bakery','treats','Bakery','Sugar Land','🍪','Free cookie-decorating kit',1,'CJCOOKIE','#FFE0EC'],
+ ['Saddle Up Pony Rides','animals','Pony rides','Montgomery','🐴','10% off pony rides',2,'CJPONY10','#EADFCB'],
+ ['Fire Station Fun Center','play','Indoor play','Humble','🚒','$3 off open play',0,'CJPLAY3','#FFD3CC'],
+ ['Snowy Peaks Snow Cones','treats','Snow cones','League City','🍧','Free extra topping, every visit',0,'CJSNOW','#D9EEFF'],
+ ['Galaxy Glow Mini Golf','play','Mini golf','Pearland','⛳','Two rounds for the price of one',3,'CJGOLF2X','#DCD4FF'],
+ ['Dino Dig Discovery Park','learn','Fossil dig','Cypress','🦕','Free fossil to take home',3,'CJDINO3','#D8F3D0'],
+ ['Paint-a-Pot Studio','learn','Pottery painting','Conroe','🎨','15% off kid projects',2,'CJPAINT15','#FFE6CF'],
+ ['Wild West Climb','play','Climbing gym','The Woodlands','🧗','Free first kids\' climb',4,'CJCLIMB4','#E1E6EF'],
+ ['Barnyard Books','learn','Bookstore','Spring','📚','20% off picture books',1,'CJBOOKS20','#F2E3FF'],
+ ['Starlight Drive-In','eats','Drive-in movies','Magnolia','🎬','Free carload on family night',5,'CJSTAR5','#D3DAF0']];
+ const CAT=[['all','All'],['treats','Treats'],['animals','Animals'],['play','Play'],['learn','Learn & make'],['eats','Eats']];
+ const g=document.getElementById('pkg'),f=document.getElementById('pkf'),bar=document.getElementById('pkbar'),all=document.getElementById('pkall');
+ let cat='all',open=false,shown=new Set();
+ const fam=()=>window.RB&&RB.authed()?RB.famLv():-1;
+ const draw=()=>{const L=fam(),mob=matchMedia('(max-width:600px)').matches;let n=0;
+  f.innerHTML=CAT.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===cat}">${t}</button>`).join('');
+  g.innerHTML=PK.map((p,i)=>{const [nm,c,ty,city,ic,deal,lv,code,bg]=p,ok=L>=lv,vis=(cat==='all'||cat===c)&&(open||mob||cat!=='all'||n++<8);
+   const lvn=window.RB?RB.LV[lv].n:'';
+   return`<article class="pkc"${vis?'':' hidden'}><div class="pkt" style="background:${bg}"><span class="pkcat">${ty}</span>${lv&&window.RB?`<span class="pklv" title="Unlocks at ${lvn}">${RB.badge(lv,24,!ok)}${lvn}</span>`:''}<span aria-hidden="true">${ic}</span></div>
+    <div class="pkb"><h3>${esc(nm)}</h3><small>📍 ${city}, TX</small><div class="pkd">${deal}</div>${shown.has(i)&&ok?`<div class="pkcode"><b>${code}</b><small>Show this at the counter · demo code</small><button data-cp="${code}">Copy code</button></div>`:`<button class="pkgo${ok?'':' lk'}" data-i="${i}">${ok?'Get coupon':L<0?'🔒 Join free to unlock':'🔒 Unlocks at '+esc(lvn)}</button>`}</div></article>`}).join('');
+  all.textContent=open?'Show fewer':'Show all 20 partners';all.style.display=cat==='all'?'':'none';
+  if(!window.RB){bar.innerHTML='';return}
+  const un=PK.filter(p=>L>=p[6]).length;
+  if(L<0)bar.innerHTML=`<div class="t"><h4>Join the <em>Cowboy Jack Club</em> free</h4><p>${PK.filter(p=>!p[6]).length} perks unlock the day you join. Level up to unlock all 20.</p></div><a href="rewards.html#join">Join free →</a>`;
+  else{const best=RB.s.kids.reduce((a,b)=>b.stars>a.stars?b:a,RB.s.kids[0]),nx=best&&RB.next(best),more=nx?PK.filter(p=>p[6]===nx.lv).length:0;
+   bar.innerHTML=`${RB.badge(L,48)}<div class="t"><h4>Your family is <em>${esc(RB.LV[L].n)}</em>: ${un} of 20 perks unlocked</h4><p>${nx&&more?`${esc(best.name)} is about ${nx.mins} minutes of watching from ${more} more at ${esc(RB.LV[nx.lv].n)}.`:'Every perk is unlocked. Enjoy your field trips!'}</p></div><a href="index.html#watch">Watch & earn ⭐</a>`}};
+ f.onclick=e=>{const b=e.target.closest('[data-k]');if(b){cat=b.dataset.k;draw()}};
+ all.onclick=()=>{open=!open;draw();if(!open)document.getElementById('perks').scrollIntoView({behavior:'smooth'})};
+ g.onclick=e=>{const b=e.target.closest('[data-i]'),c=e.target.closest('[data-cp]');
+  if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.cp).catch(()=>{});c.textContent='Copied!';return}
+  if(!b)return;const i=+b.dataset.i,L=fam();
+  if(L<0){location.href='rewards.html#join';return}
+  if(L<PK[i][6]){window.RB&&RB.toast(`Keep spotting critters! This one opens at ${esc(RB.LV[PK[i][6]].n)}.`);return}
+  shown.add(i);draw()};
+ window.drawPK=draw;draw()}
+
+window.rbRefresh=()=>{rbNav();window.drawPK&&drawPK();drawDL();lockB();drawC();jcDraw();drawP();RB.popRefresh&&RB.popRefresh()};rbNav();
 addEventListener('pageshow',e=>{if(e.persisted)rbRefresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)rbRefresh()});
 
 // intro

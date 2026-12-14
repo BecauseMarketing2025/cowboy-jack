@@ -147,7 +147,65 @@ const css=`
 .rbok:active{transform:translateY(3px);box-shadow:0 2px 0 #A82D1E}
 @media(max-width:480px){.rbjack{width:150px;left:-16px;top:-90px}.rbcbox{padding-top:130px}.rbcbox h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.rbrays,.rbjack,.rbcb,.rbbub{animation:none}}
+#rbpop{position:fixed;right:18px;bottom:18px;z-index:60;width:min(330px,calc(100vw - 24px));font:600 14px/1.35 Nunito,system-ui,sans-serif;color:#16203A;background:#fff;border-radius:30px;box-shadow:0 18px 50px #0B173040,0 0 0 3px #FFC53D;padding:14px 16px 12px;transform:translateY(140%) scale(.9);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s,visibility 0s .5s}
+#rbpop.on{transform:none;opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+#rbpop.min{width:auto;padding:0;background:none;box-shadow:none}
+.rbpm{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#16203A;color:#fff;border-radius:24px;padding:6px 16px 6px 6px;box-shadow:0 10px 30px #0B173055,0 0 0 3px #FFC53D;font:600 16px Fredoka,system-ui,sans-serif;animation:rbbob 3s ease-in-out infinite}
+.rbpi{font-size:30px;width:52px;text-align:center}
+@keyframes rbbob{50%{transform:translateY(-4px)}}
+.rbph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rbph>span:not(.rbav){flex:1;min-width:0}.rbph b{display:block;font:600 16px/1.1 Fredoka,system-ui,sans-serif}.rbph small{display:block;font-size:12px;color:#6A7794;font-weight:700}
+.rbpx{width:30px;height:30px;border-radius:50%;border:0;background:#EEF2F8;color:#16203A;font:800 18px/1 Nunito,system-ui,sans-serif;cursor:pointer}
+.rbpb{display:flex;gap:12px;align-items:flex-start;background:#FFF6DA;border-radius:20px;padding:12px;animation:rbin .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rbin{from{transform:translateX(16px);opacity:0}}
+.rbpic{flex:none;width:46px;height:46px;display:grid;place-items:center;font-size:32px;line-height:1}
+.rbpb h4{margin:0 0 3px;font:600 17px/1.15 Fredoka,system-ui,sans-serif}.rbpb p{margin:0;font-size:13px;color:#3B4763}
+.rbpbar{display:block;height:7px;border-radius:9px;background:#16203A1f;margin-top:8px;overflow:hidden}.rbpbar i{display:block;height:100%;background:#E5412D;border-radius:9px}
+.rbpf{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rbpa{background:#E5412D;color:#fff!important;text-decoration:none;border-radius:999px;padding:8px 14px;font:600 14px Fredoka,system-ui,sans-serif;box-shadow:0 3px 0 #A82D1E}
+.rbpn{font-size:11px;color:#6A7794;font-weight:700}
+.rbpd{margin-left:auto;display:flex;gap:4px}.rbpd button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#C9D2E2;cursor:pointer}.rbpd button.on{background:#16203A;width:18px;border-radius:9px}
+@media(max-width:600px){#rbpop{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.rbpm,.rbpb{animation:none}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+// account pop-out (bottom right): level stats and nudges for whoever is signed in
+// rank uses the same sample level spread as the admin demo (not real viewer data)
+const SAMPLE=[1940,1310,890,560,330,150];
+RB.rank=k=>{const l=lvOf(k.stars),nx=RB.next(k),tot=SAMPLE.reduce((a,b)=>a+b,0);let hi=SAMPLE.slice(l+1).reduce((a,b)=>a+b,0)+SAMPLE[l]*(1-(nx?nx.pct:1));return Math.max(1,Math.round(hi/tot*100))};
+const popTips=()=>{const k=kid(),p=RB.perks(),T=[];if(!S.auth)return T;
+ if(!k){T.push({ic:'🤠',h:'Who\'s watching?',t:'Pick a kid so every critter they spot earns stars.',a:'Pick a kid',u:'rewards.html#who'});
+  if(p&&(LV[p.lv].off||LV[p.lv].ship))T.push({ic:'🛍️',h:`Claim your ${[LV[p.lv].off?LV[p.lv].off+'% off':'',LV[p.lv].ship?'free shipping':''].filter(Boolean).join(' + ')}`,t:'Your family\'s level saves you money on all Cowboy Jack merch.',a:'Shop the merch',u:'shop.html'});
+  return T}
+ const l=lvOf(k.stars),nx=RB.next(k),L=LV[l];
+ if(nx)T.push({ic:RB.badge(nx.lv,46),h:`Only ${nx.need} stars to ${esc(LV[nx.lv].n)}!`,t:`That's about ${nx.mins} minutes of watching. Spot the critters to get there.`,a:'Watch & earn ⭐',u:'index.html#watch',bar:nx.pct});
+ else T.push({ic:RB.badge(l,46),h:'You\'re a Junior Sheriff!',t:'Top of the trail. Every perk in the club is yours.',a:'See my badges',u:'rewards.html#kid'});
+ const un=U.filter(u=>u.lv<=l&&!u.soon);
+ if(un.length)T.push({ic:'🎁',h:`Your level gets you ${un.length} free thing${un.length>1?'s':''}!`,t:un.slice(-3).map(u=>esc(u.t)).join(' · '),a:'Get my free stuff',u:'rewards.html#kid'});
+ const bu=B.filter(b=>b.lv<=l).length,fr=F.filter(f=>f.lv<=l).length;
+ T.push({ic:RB.avatar(k,46),h:'Change your look!',t:`You've unlocked ${bu} buddies and ${fr} frames for your avatar.`,a:'Change my avatar',u:'rewards.html#kid'});
+ if(L.off||L.ship)T.push({ic:'🛍️',h:`Claim your ${[L.off?L.off+'% off':'',L.ship?'free shipping':''].filter(Boolean).join(' + ')}!`,t:'For your grown-up: member savings on Cowboy Jack merch.',a:'Shop the merch',u:'shop.html'});
+ else if(nx)T.push({ic:'🛍️',h:`${nx.need} stars to 5% off merch`,t:'Reach Trail Buddy and your family saves on every order.',a:'See the shop',u:'shop.html'});
+ const r=RB.rank(k);if(r<=60)T.push({ic:'🏆',h:`You're in the top ${r}% of Junior Deputies!`,t:'Keep spotting critters to climb higher.',a:'See my stars',u:'rewards.html#kid',note:'Sample data'});
+ const nu=nx&&U.find(u=>u.lv===nx.lv);if(nu)T.push({ic:'🔓',h:`Next unlock: ${esc(nu.t)}`,t:`It opens at ${esc(LV[nx.lv].n)}${nu.soon?' (coming soon)':''}.`,a:'How to level up',u:'rewards.html#kid'});
+ return T};
+RB.pop=()=>{if(/rewards\.html/.test(location.pathname)||document.getElementById('rbpop'))return;
+ const w=document.createElement('aside');w.id='rbpop';w.setAttribute('aria-label','Your Cowboy Jack Club stats');document.body.appendChild(w);
+ let i=0,tm=null,hov=false;const min=()=>sessionStorage.getItem('cj-pop')==='min';
+ const draw=()=>{const T=popTips(),k=kid();if(!T.length){w.className='';w.innerHTML='';return}i=i%T.length;const t=T[i];
+  if(min()){w.className='on min';w.innerHTML=`<button class="rbpm" aria-label="Open my club stats">${k?RB.avatar(k,52):'<span class="rbpi">⭐</span>'}<b>${k?k.stars+' ⭐':'Club'}</b></button>`;return}
+  w.className='on';w.innerHTML=`<div class="rbph">${k?RB.avatar(k,34):''}<span><b>${k?esc(k.name):'Cowboy Jack Club'}</b><small>${k?esc(LV[lvOf(k.stars)].n)+' · '+k.stars+' ⭐':'Grown-up account'}</small></span><button class="rbpx" aria-label="Minimize">–</button></div>
+   <div class="rbpb" aria-live="polite"><div class="rbpic">${t.ic}</div><div><h4>${t.h}</h4><p>${t.t}</p>${t.bar!=null?`<i class="rbpbar"><i style="width:${Math.max(4,t.bar*100)}%"></i></i>`:''}</div></div>
+   <div class="rbpf"><a class="rbpa" href="${t.u}">${t.a}</a>${t.note?`<small class="rbpn">${t.note}</small>`:''}<span class="rbpd">${T.map((_,j)=>`<button aria-label="Tip ${j+1}" class="${j===i?'on':''}" data-j="${j}"></button>`).join('')}</span></div>`};
+ const go=()=>{clearInterval(tm);tm=setInterval(()=>{if(!hov&&!min()&&!document.hidden){i++;draw()}},7000)};
+ w.addEventListener('click',e=>{if(e.target.closest('.rbpx')){sessionStorage.setItem('cj-pop','min');draw();return}
+  if(e.target.closest('.rbpm')){sessionStorage.removeItem('cj-pop');draw();go();return}
+  const d=e.target.closest('[data-j]');if(d){i=+d.dataset.j;draw();go()}});
+ w.addEventListener('mouseenter',()=>hov=true);w.addEventListener('mouseleave',()=>hov=false);
+ RB.popRefresh=draw;setTimeout(()=>{draw();go();
+  // small screens: show it once, then tuck it into the corner unless they're using it
+  if(matchMedia('(max-width:600px)').matches&&!min())setTimeout(()=>{if(!hov&&!w.contains(document.activeElement)){sessionStorage.setItem('cj-pop','min');draw()}},9000)},2200)};
 window.RB=RB;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',RB.pop);else RB.pop();
 })();
