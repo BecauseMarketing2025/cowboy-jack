@@ -876,6 +876,18 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
 .tvrbbar i{display:block;height:100%;background:var(--sun);border-radius:999px}
 .tvrbm{font-size:13px;font-weight:700;color:#C9D4F0;display:grid;gap:6px}
 .tvrbm:empty{display:none}
+.tvrbcd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:#fff}
+.tvrbcd b{font-family:var(--fd);font-size:22px;color:var(--sun);font-variant-numeric:tabular-nums}
+.tvrbn{display:block;font-size:12px;color:#C9D4F0}
+.tvqr small{display:block;font-size:.85em;opacity:.8;margin-top:4px}
+.tvck{position:absolute;left:79.6%;top:62.5%;width:14%;z-index:4;pointer-events:none;background:#16203A;border:3px solid #FFC53D;border-radius:12px;padding:3px 2px 4px;text-align:center;color:#fff;box-shadow:0 4px 12px #0006;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s}
+.tvck.on{opacity:1;transform:scale(1)}
+.tvck small{display:block;font-size:clamp(7px,.75vw,10px);font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#C9D4F0;line-height:1.1}
+.tvck b{display:block;font-family:var(--fd);font-weight:600;font-size:clamp(14px,1.9vw,24px);line-height:1.05;color:#FFC53D;font-variant-numeric:tabular-nums}
+.tvck.soon{animation:tvckp 1s ease-in-out infinite;border-color:#E5412D}
+.tvck.soon b{color:#fff}
+@keyframes tvckp{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.tvck.soon{animation:none}}
 .tvrbp{display:block;height:5px;border-radius:999px;background:#ffffff18;overflow:hidden}
 .tvrbp i{display:block;height:100%;width:0;background:#2E9E5B;transition:width 1s linear}
 .tvq{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:#0B1530cc;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
@@ -1438,7 +1450,7 @@ nav .loginb.rbk span.rbav{display:inline-grid!important;--sz:38px!important;bord
  <div id="lines"></div>
  <footer><div id="cartx"></div><div class="tot"><span>Total</span><span id="sub">$0</span></div><button class="btn b1" id="chk" style="width:100%;justify-content:center">Checkout</button><div class="note" id="chkmsg">Concept store: checkout is a demo.</div></footer>
 </aside>
-<div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvwrap"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvold" id="tvold" aria-hidden="true"><canvas id="tvoldc" width="240" height="135"></canvas></div><div class="tvscan" aria-hidden="true"></div><div class="tvstatic" id="tvstatic"><canvas id="tvnoise" width="160" height="120"></canvas><span class="tvosd" id="tvosd">CH 03</span></div><div class="tvvosd" id="tvvosd"><span>VOL</span><i></i></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""><button class="tvvol" id="tvvup" style="top:46.2%" aria-label="Volume up" title="Volume up"></button><button class="tvvol" id="tvvdn" style="top:54.1%" aria-label="Volume down" title="Volume down"></button><span class="tvant" id="tvant" aria-hidden="true"></span><svg class="tvzap" id="tvzap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><button class="tvbadge" id="tvbadge" aria-label="Sheriff's pick: play a surprise episode" title="Sheriff's pick!"></button><span class="tvcrit" id="tvcrit" aria-hidden="true"><img alt=""></span></div><aside class="tvside" aria-label="Up next"><div class="tvrb" id="tvrb"></div><div class="tvsh"><h4>Up next</h4><label class="tvauto"><input type="checkbox" id="tvauto" checked> Autoplay</label></div><button class="tvnext" id="tvnext"></button><h5>More field trips</h5><div class="tvlist" id="tvlist"></div></aside><button class="tvx" id="tvx" aria-label="Close video">×</button><div class="tvq" id="tvq" role="dialog" aria-modal="true" aria-label="Spot the critter"></div></div><img class="tvhand" id="tvhand" src="r/remote-hand.webp" alt=""></div>
+<div class="tvm" id="tvm" role="dialog" aria-modal="true" aria-label="Video player"><div class="tvwrap"><div class="tvbox"><div class="tvscr"><div class="tvvid" id="tvvid"></div><div class="tvold" id="tvold" aria-hidden="true"><canvas id="tvoldc" width="240" height="135"></canvas></div><div class="tvscan" aria-hidden="true"></div><div class="tvstatic" id="tvstatic"><canvas id="tvnoise" width="160" height="120"></canvas><span class="tvosd" id="tvosd">CH 03</span></div><div class="tvvosd" id="tvvosd"><span>VOL</span><i></i></div><div class="tvban"><b id="tvt"></b><a id="tvyt" href="#" target="_blank" rel="noopener">YouTube</a></div></div><img class="tvf" src="r/tv-frame.webp" alt=""><button class="tvvol" id="tvvup" style="top:46.2%" aria-label="Volume up" title="Volume up"></button><button class="tvvol" id="tvvdn" style="top:54.1%" aria-label="Volume down" title="Volume down"></button><span class="tvant" id="tvant" aria-hidden="true"></span><div class="tvck" id="tvck" role="timer" aria-label="Time to the next critter check"><small>critter check</small><b>5:00</b></div><svg class="tvzap" id="tvzap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><button class="tvbadge" id="tvbadge" aria-label="Sheriff's pick: play a surprise episode" title="Sheriff's pick!"></button><span class="tvcrit" id="tvcrit" aria-hidden="true"><img alt=""></span></div><aside class="tvside" aria-label="Up next"><div class="tvrb" id="tvrb"></div><div class="tvsh"><h4>Up next</h4><label class="tvauto"><input type="checkbox" id="tvauto" checked> Autoplay</label></div><button class="tvnext" id="tvnext"></button><h5>More field trips</h5><div class="tvlist" id="tvlist"></div></aside><button class="tvx" id="tvx" aria-label="Close video">×</button><div class="tvq" id="tvq" role="dialog" aria-modal="true" aria-label="Spot the critter"></div></div><img class="tvhand" id="tvhand" src="r/remote-hand.webp" alt=""></div>
 <div id="cmd" role="dialog" aria-modal="true" aria-labelledby="cmdt"><div class="cbox" id="cbox"></div></div>
 <div class="mscrim" id="mscrim"></div><div id="mega" aria-label="Site menu"><div class="mtabs" id="mtabs"></div><div class="mg" id="mg"></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Episode details"><div class="box"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
@@ -1686,7 +1698,7 @@ const sel={};PR.forEach(p=>sel[p.id]={c:0,s:0});
 const prods=document.getElementById('prods');
 const drawSP=()=>{const el=document.getElementById('shopperk');if(!window.RB){el.innerHTML='';return}const pk=RB.perks(),l=pk&&RB.LV[pk.lv];
  if(pk&&(l.off||l.ship)){const fam=RB.s.kids,best=fam.reduce((a,b)=>b.stars>a.stars?b:a),nx=RB.next(best);
-  el.innerHTML=`${RB.badge(pk.lv,48)}<div class="t"><h4>Your family is <em>${esc(l.n)}</em>: ${[l.off?l.off+'% off':'',l.ship?'free shipping':''].filter(Boolean).join(' + ')}</h4><p>Member prices shown below and applied at checkout.${nx?` ${esc(best.name)} is ${nx.eps} episode${nx.eps>1?'s':''} from ${RB.LV[nx.lv].off}% off${RB.LV[nx.lv].ship&&!l.ship?' + free shipping':''}.`:''}</p></div><a href="shop.html">Shop all →</a>`}
+  el.innerHTML=`${RB.badge(pk.lv,48)}<div class="t"><h4>Your family is <em>${esc(l.n)}</em>: ${[l.off?l.off+'% off':'',l.ship?'free shipping':''].filter(Boolean).join(' + ')}</h4><p>Member prices shown below and applied at checkout.${nx?` ${esc(best.name)} is about ${nx.mins} minutes of watching from ${RB.LV[nx.lv].off}% off${RB.LV[nx.lv].ship&&!l.ship?' + free shipping':''}.`:''}</p></div><a href="shop.html">Shop all →</a>`}
  else if(pk){el.innerHTML=`${RB.badge(pk.lv,48)}<div class="t"><h4>Shop savings start at <em>Trail Buddy</em></h4><p>Watch a few episodes to unlock 5% off, then free shipping and up to 20% off.</p></div><a href="rewards.html#kid">See my stars →</a>`}
  else el.innerHTML=''};
 const drawP=()=>{drawSP();const pk=window.RB&&RB.perks(),off=pk&&pk.off?pk.off:0;prods.innerHTML=PR.map(p=>{const s=sel[p.id],P=pp(p,s.s);return `<div class="prod rv"><div class="pa">${p.r?`<span class="ribbon">${p.r}</span>`:''}${pimg(p)}</div><div class="pi"><h4>${p.n}</h4><div class="pr">${off?`$${(P*(1-off/100)).toFixed(2).replace(/\.00$/,'')}<s>$${P}</s><span class="mp">${off}% member price</span>`:`$${P}`}</div><div class="sz" aria-label="${p.ps?'Format':'Size'}">${p.sz.map((z,i)=>`<button aria-pressed="${i===s.s}" data-p="${p.id}" data-s="${i}">${z}</button>`).join('')}</div><button class="btn b1 add" data-add="${p.id}">Add to saddlebag</button></div></div>`}).join('')};
@@ -1932,33 +1944,51 @@ if(paused)setPause(true);show(0);
  const rbBox=document.getElementById('tvrb'),crit=document.getElementById('tvcrit'),qz=document.getElementById('tvq'),bdg=document.getElementById('tvbadge');
  let ses=null,tick=null;
  const ding=()=>{try{const A=window.AudioContext||window.webkitAudioContext,a=new A(),t=a.currentTime;[784,1047,1319].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.12,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.35);o.connect(g).connect(a.destination);o.start(t+i*.09);o.stop(t+i*.09+.4)});setTimeout(()=>a.close(),900)}catch(e){}};
+ const fmt=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+ const left2=()=>ses&&ses.end!=null?ses.end-ses.w:null;
  const rbBar=()=>{if(!window.RB){rbBox.style.display='none';return}const k=RB.kid();
   if(!k){rbBox.innerHTML=`<a href="rewards.html"><span class="tvrbin">⭐</span><span><b>Earn sheriff stars!</b><small>${RB.authed()?'Pick who\'s watching to collect stars.':'Log in to collect stars for every episode.'}</small></span></a>`;return}
   const l=RB.lvOf(k.stars),nx=RB.next(k),left=RB.capLeft(k);
-  const msg=!cur?'':ses&&ses.done?(ses.res||''):RB.credited(cur)?'Stars already earned for this one today.':!left?'All of today\'s stars are earned! Time for a real-life field trip.':ses&&ses.shown?'You saw it! Keep watching to earn your stars.':'Watch for a critter on the sheriff badge!';
-  rbBox.innerHTML=`<a href="rewards.html#kid">${RB.avatar(k,44)}<span><b>${esc(k.name)} · ${k.stars} ⭐</b><small>${esc(RB.LV[l].n)}${nx?' · '+nx.need+' to '+esc(RB.LV[nx.lv].n):''}</small></span></a>${nx?`<div class="tvrbbar"><i style="width:${Math.max(4,nx.pct*100)}%"></i></div>`:''}<div class="tvrbm">${msg}${ses&&!ses.done?`<i class="tvrbp" title="Watch progress"><i style="width:${ses.need?Math.min(100,ses.w/ses.need*100):0}%"></i></i>`:''}</div>`};
+  const msg=!cur||!ses?'':ses.res&&!ses.shown?ses.res:ses.stop?(ses.stop):ses.skip?'Stars for this part are already earned today. Next critter coming up!':ses.shown?'You saw it! Remember it for the check.':'Watch for a critter on the sheriff badge!';
+  const cd=ses&&!ses.stop&&ses.end!=null,pct=cd?Math.min(100,(ses.w-ses.st)/(ses.end-ses.st)*100):0;
+  rbBox.innerHTML=`<a href="rewards.html#kid">${RB.avatar(k,44)}<span><b>${esc(k.name)} · ${k.stars} ⭐</b><small>${esc(RB.LV[l].n)}${nx?' · '+nx.need+' to '+esc(RB.LV[nx.lv].n):''}</small></span></a>${nx?`<div class="tvrbbar"><i style="width:${Math.max(4,nx.pct*100)}%"></i></div>`:''}<div class="tvrbm">${cd?`<div class="tvrbcd"><span>${ses.skip?'Next round in':'Critter check in'}</span><b id="tvrbt">${fmt(left2())}</b></div><i class="tvrbp" title="Time to the next check"><i style="width:${pct}%"></i></i>`:''}${msg}${ses&&ses.n?`<small class="tvrbn">Critters spotted this episode: ${'⭐'.repeat(Math.min(ses.n,8))}</small>`:''}</div>`;cdShow()};
+ // a critter check every 5 minutes of play (30 seconds in demo mode); several per episode, each pays 10 stars
+ const tvcd=document.getElementById('tvck');
+ const cdShow=()=>{const on=!!(ses&&!ses.stop&&ses.end!=null&&!qz.classList.contains('on'));tvcd.classList.toggle('on',on);if(!on)return;
+  const t=left2();tvcd.querySelector('b').textContent=fmt(t);tvcd.classList.toggle('soon',!ses.skip&&t<=10);tvcd.querySelector('small').textContent=ses.skip?'next round':'critter check';
+  const tb=document.getElementById('tvrbt');if(tb)tb.textContent=fmt(t);const pb=rbBox.querySelector('.tvrbp i');if(pb)pb.style.width=Math.min(100,(ses.w-ses.st)/(ses.end-ses.st)*100)+'%'};
+ const capMsg='All of today\'s stars are earned! Time for a real-life field trip.';
+ // set up round r: it ends at the next 5-minute mark (or just before the episode ends); the critter shows up somewhere in its middle
+ const round=r=>{const L=ses.L,st=ses.w,D=ses.D;ses.r=r;ses.st=st;ses.shown=false;ses.asked=false;ses.skip=false;
+  if(!RB.kid()||RB.capLeft()<=0){ses.stop=capMsg;ses.end=null;return}
+  let end=st+L;if(D){const rest=D-ses.pos()-8;if(rest<Math.min(90,L*.6)){ses.stop='Last stretch! Enjoy the rest of the show.';ses.end=null;return}end=st+Math.min(L,rest)}
+  ses.end=end;ses.at=st+(end-st)*(.2+Math.random()*.5);ses.c=RB.CR[Math.random()*RB.CR.length|0];ses.skip=RB.roundDone(ses.id,r)};
  const rbStart=id=>{ses=null;crit.classList.remove('on');qz.classList.remove('on');
-  if(window.RB&&RB.kid()&&RB.capLeft()>0&&!RB.credited(id)){const dm=RB.s.demo;ses={id,w:0,need:dm?30:0,at:dm?6+Math.random()*12:0,shown:false,done:false,c:RB.CR[Math.random()*RB.CR.length|0]}}
+  if(window.RB&&RB.kid()){ses={id,w:0,L:RB.s.demo?30:300,D:0,n:0,r:0,pos:()=>{try{return player&&player.getCurrentTime?player.getCurrentTime():ses.w}catch(e){return ses.w}}};
+   if(RB.capLeft()<=0){ses.stop=capMsg;ses.end=null}else{ses.end=null;ses.wait=true}}
   rbBar()};
- const showCrit=()=>{ses.shown=true;crit.firstElementChild.src=ses.c.img;crit.classList.add('on');ding();rbBar();setTimeout(()=>crit.classList.remove('on'),5000)};
- const rbTick=()=>{if(!ses||ses.done||document.hidden||qz.classList.contains('on'))return;
+ const showCrit=()=>{ses.shown=true;ses.res='';crit.firstElementChild.src=ses.c.img;crit.classList.add('on');ding();rbBar();setTimeout(()=>crit.classList.remove('on'),5000)};
+ const rbTick=()=>{if(!ses||ses.stop&&!ses.wait||document.hidden||qz.classList.contains('on'))return;
   const api=player&&player.getPlayerState;if(api&&player.getPlayerState()!==1)return; // without the API (blocked), count time the TV is open
-  if(!ses.need){const d=api&&player.getDuration?player.getDuration():0;if(api&&!d)return;const D=d||600;ses.need=Math.max(30,D*.8);ses.at=D*(.2+Math.random()*.5)}
-  ses.w++;if(!ses.shown&&ses.w>=ses.at)showCrit();
-  if(ses.shown&&ses.w>=ses.need&&!crit.classList.contains('on'))ask();
-  const pb=rbBox.querySelector('.tvrbp i');if(pb)pb.style.width=Math.min(100,ses.w/ses.need*100)+'%'};
- const ask=()=>{if(!ses||ses.done)return;try{player&&player.pauseVideo&&!ses.ended&&player.pauseVideo()}catch(e){}
+  if(ses.wait){const d=api&&player.getDuration?player.getDuration():0;if(api&&!d)return;ses.D=d||0;ses.wait=false;round(0);rbBar()}
+  if(ses.stop)return;
+  ses.w++;
+  if(ses.skip){if(ses.w>=ses.end){round(ses.r+1);rbBar()}else cdShow();return}
+  if(!ses.shown&&ses.w>=ses.at)showCrit();
+  if(ses.w>=ses.end&&!crit.classList.contains('on')){if(ses.shown)ask();else{round(ses.r+1);rbBar()}return}
+  cdShow()};
+ const ask=()=>{if(!ses||ses.asked)return;ses.asked=true;try{player&&player.pauseVideo&&!ses.ended&&player.pauseVideo()}catch(e){}
   const o=[ses.c,...RB.CR.filter(c=>c.k!==ses.c.k).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
   qz.innerHTML=`<div class="tvqb"><img class="tvqj" src="r/jk-think.webp" alt=""><h3>Which critter popped up on the sheriff badge?</h3><div class="tvqo">${o.map(c=>`<button data-c="${c.k}"><img src="${c.img}" alt=""><span>${esc(c.n)}</span></button>`).join('')}</div><div class="tvqr" aria-live="polite"></div></div>`;
-  qz.classList.add('on');setTimeout(()=>{const b=qz.querySelector('button');b&&b.focus()},80)};
- const resume=()=>{qz.classList.remove('on');rbBar();if(ses&&ses.ended)countdown();else try{player&&player.playVideo&&player.playVideo()}catch(e){}};
- qz.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(e.target.closest('.tvqgo')){resume();return}if(!b||!ses||ses.done)return;ses.done=true;
-  const r=qz.querySelector('.tvqr'),k=RB.kid();qz.querySelectorAll('button[data-c]').forEach(x=>{x.disabled=true;if(x.dataset.c===ses.c.k)x.classList.add('ok')});
-  if(b.dataset.c===ses.c.k){const a=RB.award(ses.id,(BY[ses.id]&&BY[ses.id].t)||tt.textContent);
-   ses.res=a.ok?`Yeehaw! +${RB.PER_EP} stars for spotting the ${esc(ses.c.n.toLowerCase())}.`:'Nice spotting!';r.innerHTML=`⭐ ${ses.res}`;ding();rbNav();
-   setTimeout(()=>{resume();if(a.ok&&a.to>a.from)RB.celebrate(a.to,k&&k.name)},1500)}
-  else{b.classList.add('no');ses.res='Oops! That wasn\'t it. Keep watching to try again next episode.';r.innerHTML=`${ses.res}<br><button class="btn b1 tvqgo">Keep watching</button>`}});
- bdg.onclick=()=>{if(crit.classList.contains('on')){RB.toast('You spotted it! Remember it for the end.');return}
+  qz.classList.add('on');cdShow();setTimeout(()=>{const b=qz.querySelector('button');b&&b.focus()},80)};
+ const resume=()=>{qz.classList.remove('on');if(ses&&!ses.ended){round(ses.r+1)}rbBar();if(ses&&ses.ended)countdown();else try{player&&player.playVideo&&player.playVideo()}catch(e){}};
+ qz.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(e.target.closest('.tvqgo')){resume();return}if(!b||!ses||ses.answered===ses.r+'')return;ses.answered=ses.r+'';
+  const r=qz.querySelector('.tvqr'),k=RB.kid(),nxt=ses.ended?'':` Next critter check in ${fmt(ses.L)}.`;qz.querySelectorAll('button[data-c]').forEach(x=>{x.disabled=true;if(x.dataset.c===ses.c.k)x.classList.add('ok')});
+  if(b.dataset.c===ses.c.k){const a=RB.award(ses.id,(BY[ses.id]&&BY[ses.id].t)||tt.textContent,ses.r);if(a.ok)ses.n++;
+   ses.res=a.ok?`Yeehaw! +${RB.PER_EP} stars for spotting the ${esc(ses.c.n.toLowerCase())}.`:'Nice spotting!';r.innerHTML=`⭐ ${ses.res}<small>${nxt}</small>`;ding();rbNav();
+   setTimeout(()=>{resume();if(a.ok&&a.to>a.from)RB.celebrate(a.to,k&&k.name)},1800)}
+  else{b.classList.add('no');ses.res='Oops! That wasn\'t it. No worries, keep watching for the next critter!';r.innerHTML=`${ses.res}<br><button class="btn b1 tvqgo">Keep watching</button>`}});
+ bdg.onclick=()=>{if(crit.classList.contains('on')){RB.toast('You spotted it! Remember it for the check.');return}
   const opts=POOL.filter(v=>v.id!==cur);if(!opts.length)return;const pk=opts[Math.random()*opts.length|0];
   bdg.classList.remove('pick');void bdg.offsetWidth;bdg.classList.add('pick');zap(pk.id);setTimeout(()=>{document.getElementById('tvosd').textContent='★ SHERIFF\'S PICK'},10)};
  const cov=id=>TH.has(id)?`r/th/${id}.webp`:'r/f-jurassic-px.webp';
@@ -1980,7 +2010,7 @@ if(paused)setPause(true);show(0);
  const play=(id,title,href)=>{stopCd();cur=id;rbStart(id);const v=BY[id];tt.textContent=title||(v&&v.t)||'Cowboy Jack';yl.href=href||('https://www.youtube.com/watch?v='+id);buildQueue(id);side();
   if(player&&player.loadVideoById){player.loadVideoById(id);return}
   vid.innerHTML='<div id="tvyt-p"></div>';
-  api().then(()=>{player=new YT.Player('tvyt-p',{videoId:id,host:'https://www.youtube.com',playerVars:Object.assign({autoplay:1,rel:0,playsinline:1,modestbranding:1},org?{origin:org}:{}),events:{onStateChange:e=>{if(e.data===0){if(ses&&ses.shown&&!ses.done){ses.ended=true;ask()}else countdown()}if(e.data===1)stopCd()}}})}).catch(()=>{player=null;plain(id)})};
+  api().then(()=>{player=new YT.Player('tvyt-p',{videoId:id,host:'https://www.youtube.com',playerVars:Object.assign({autoplay:1,rel:0,playsinline:1,modestbranding:1},org?{origin:org}:{}),events:{onStateChange:e=>{if(e.data===0){if(ses&&ses.shown&&!ses.asked&&!ses.stop){ses.ended=true;ask()}else countdown()}if(e.data===1)stopCd()}}})}).catch(()=>{player=null;plain(id)})};
  const open=(id,title,href)=>{last=document.activeElement;m.classList.add('on');clearInterval(tick);tick=setInterval(rbTick,1000);document.documentElement.style.overflow='hidden';play(id,title,href);setTimeout(()=>document.getElementById('tvx').focus(),50)};
  const close=()=>{stopCd();clearInterval(tick);tick=null;ses=null;crit.classList.remove('on');qz.classList.remove('on');m.classList.remove('on');rbRefresh();document.getElementById('tvhand').classList.remove('up','press');document.documentElement.style.overflow='';try{player&&player.destroy&&player.destroy()}catch(e){}player=null;setTimeout(()=>{if(!m.classList.contains('on'))vid.innerHTML=''},300);last&&last.focus&&last.focus()};
  const vo=document.getElementById('tvvosd');let voT=null;
@@ -2061,7 +2091,7 @@ if(paused)setPause(true);show(0);
 // Cowboy Jack Club strip
 const jcDraw=()=>{if(!window.RB)return;const tk=document.getElementById('jctk');document.getElementById('jcb').innerHTML=RB.badge(3,200);
  const k=RB.kid();
- if(k){const l=RB.lvOf(k.stars),nx=RB.next(k);tk.innerHTML=`<div class="kav">${RB.avatar(k,64)}<div><b>Howdy, ${esc(k.name)}!</b>${esc(RB.LV[l].n)} · ${k.stars} ⭐</div></div>${nx?`<div class="kbar"><i style="width:${Math.max(4,nx.pct*100)}%"></i></div><p>${nx.need} stars to ${esc(RB.LV[nx.lv].n)}. That's about ${nx.eps} episode${nx.eps>1?'s':''}!</p>`:'<p>You\'re a Junior Sheriff. Top of the trail!</p>'}<a class="btn b1" href="#watch">Watch and earn stars</a><span class="sm"><a href="rewards.html#kid">See my badges and rewards</a></span>`;return}
+ if(k){const l=RB.lvOf(k.stars),nx=RB.next(k);tk.innerHTML=`<div class="kav">${RB.avatar(k,64)}<div><b>Howdy, ${esc(k.name)}!</b>${esc(RB.LV[l].n)} · ${k.stars} ⭐</div></div>${nx?`<div class="kbar"><i style="width:${Math.max(4,nx.pct*100)}%"></i></div><p>${nx.need} stars to ${esc(RB.LV[nx.lv].n)}. That's about ${nx.mins} minutes of watching!</p>`:'<p>You\'re a Junior Sheriff. Top of the trail!</p>'}<a class="btn b1" href="#watch">Watch and earn stars</a><span class="sm"><a href="rewards.html#kid">See my badges and rewards</a></span>`;return}
  tk.innerHTML=`<div class="coin" aria-hidden="true"><div><b>+${RB.SIGNUP}</b><small>free stars</small></div></div><h3>Free stars for joining!</h3><p>Sign up free and your kid starts with ${RB.SIGNUP} sheriff stars. That's almost the first level!</p><a class="btn b1" href="rewards.html#join">${RB.authed()?'Pick who\'s watching':'Join free, get '+RB.SIGNUP+' stars'}</a><span class="sm">${RB.authed()?'':'Already a member? <a href="rewards.html#login">Log in</a>'}</span>`};
 {const fl=document.getElementById('jcfl'),E=['⭐','⭐','🌟','⭐','🤠','⭐','✨'];fl.innerHTML=Array.from({length:16},(_,i)=>`<span class="fl" style="left:${(i*6.3+Math.random()*4)%100}%;--s:${18+Math.random()*22|0}px;--d:${7+Math.random()*6}s;--w:${-Math.random()*12}s;--r:${(Math.random()*360-180)|0}deg;--h:${420+Math.random()*200|0}px">${E[i%E.length]}</span>`).join('')}
 jcDraw();

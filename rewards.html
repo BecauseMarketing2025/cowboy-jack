@@ -307,7 +307,7 @@ footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-
   <div>
    <span class="kick">Free for families · <span class="mock" style="font-size:12px">Concept program · demo data</span></span>
    <h1>Jack's Junior Deputies</h1>
-   <p>Kids earn sheriff stars for every Cowboy Jack episode they finish. Stars unlock games, printables, new buddies and bigger savings in the shop.</p>
+   <p>Kids earn sheriff stars for every 5 minutes of Cowboy Jack they watch. Stars unlock games, printables, new buddies and bigger savings in the shop.</p>
    <div class="cta"><a class="btn" href="#login">Parent log in</a><a class="btn b2" href="#how">How it works</a></div>
   </div>
   <div class="hart"><div class="bg" id="hbadge"></div><img class="jj" src="r/jack-jump.webp" alt="Cowboy Jack jumping"><div class="tag">Next badge: <b>Wrangler</b> ⭐</div></div>
@@ -318,8 +318,8 @@ footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-
   <p class="lede">No reading needed. Watching on our site, spotting the critter, and leveling up all work for little ones.</p>
   <div class="steps">
    <div class="step"><span class="n">1</span><div class="pic"><img src="r/jk-wave.webp" alt=""></div><h3>Watch an episode</h3><p>Pick any Cowboy Jack field trip and watch it on the site's cartoon TV.</p></div>
-   <div class="step"><span class="n">2</span><div class="pic"><div class="critdemo"><img class="tv" src="r/tv-frame.webp" alt=""><span class="cr"><img src="r/dino-green.webp" alt=""></span></div></div><h3>Spot the critter</h3><p>Sometime during the show a critter pops up on the TV's sheriff badge. At the end, tap the one you saw.</p></div>
-   <div class="step"><span class="n">3</span><div class="pic" id="stepbadge"></div><h3>Earn stars and level up</h3><p>Every episode earns 10 stars. New levels unlock badges, buddies, frames, games, printables and shop savings.</p></div>
+   <div class="step"><span class="n">2</span><div class="pic"><div class="critdemo"><img class="tv" src="r/tv-frame.webp" alt=""><span class="cr"><img src="r/dino-green.webp" alt=""></span></div></div><h3>Spot the critter</h3><p>Every 5 minutes a critter pops up on the TV's sheriff badge. When the countdown hits zero, tap the one you saw.</p></div>
+   <div class="step"><span class="n">3</span><div class="pic" id="stepbadge"></div><h3>Earn stars and level up</h3><p>Each critter you spot earns 10 stars, and long episodes have several. New levels unlock badges, buddies, frames, games, printables and shop savings.</p></div>
   </div>
  </div></section>
 
@@ -335,7 +335,7 @@ footer.ft .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-
   <p class="lede">Junior Deputies rewards kids for watching good content. It never punishes them for taking a break.</p>
   <div class="par">
    <div><svg viewBox="0 0 36 36" fill="none" stroke="#2F9BEA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="12" r="6"/><path d="M6 32c2-7 6-10 12-10s10 3 12 10"/></svg><h4>Parent-owned accounts</h4><p>You sign up and give consent. Kids get a nickname profile with no personal info.</p></div>
-   <div><svg viewBox="0 0 36 36" fill="none" stroke="#E5412D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="13"/><path d="M18 10v8l5 4"/></svg><h4>You set the limit</h4><p>Choose how many episodes earn stars each day. After that, Jack suggests a real-life field trip.</p></div>
+   <div><svg viewBox="0 0 36 36" fill="none" stroke="#E5412D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="13"/><path d="M18 10v8l5 4"/></svg><h4>You set the limit</h4><p>Choose how many 5-minute critter checks earn stars each day. After that, Jack suggests a real-life field trip.</p></div>
    <div><svg viewBox="0 0 36 36" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26l8-8 6 6 10-12"/><path d="M24 12h6v6"/></svg><h4>Levels never go down</h4><p>Badges, buddies and unlocks are kept forever. Missing a week costs nothing.</p></div>
    <div><svg viewBox="0 0 36 36" fill="none" stroke="#E8A317" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4l12 5v8c0 8-5 13-12 15C11 30 6 25 6 17V9z"/><path d="M13 18l4 4 7-8"/></svg><h4>Your data, your call</h4><p>Download or delete your family's data any time from the parent dashboard.</p></div>
   </div>
@@ -418,8 +418,8 @@ function home(){
  $('#ladder').innerHTML=R.LV.map((l,i)=>{
   const un=R.U.filter(u=>u.lv===i),bd=R.B.find(b=>b.lv===i),fr=R.F.find(f=>f.lv===i);
   const shop=[l.off?l.off+'% off':'',l.ship?'free shipping':''].filter(Boolean).join(' + ')||'Shop perks start at level 2';
-  const eps=Math.ceil(l.s/R.PER_EP);
-  return`<div class="lv"><div class="hd">${R.badge(i,64)}<div><small>Level ${i+1} · ${l.s?l.s+' stars (about '+eps+' episodes)':'Start here'}</small><h3>${esc(l.n)}</h3></div></div>
+  const eps=Math.ceil(l.s/R.PER_EP),hrs=eps*R.CHECK_MIN/60,tm=hrs<1?Math.round(hrs*60)+' minutes':(Math.round(hrs*2)/2)+' hours';
+  return`<div class="lv"><div class="hd">${R.badge(i,64)}<div><small>Level ${i+1} · ${l.s?l.s+' stars (about '+tm+' of watching)':'Start here'}</small><h3>${esc(l.n)}</h3></div></div>
   <div class="shop">${shop}</div><ul>${un.map(u=>`<li>${esc(u.ty)}: ${esc(u.t)}${u.soon?' (coming soon)':''}</li>`).join('')}${bd?`<li>Buddy: ${esc(bd.n)}</li>`:''}${fr?`<li>Frame: ${esc(fr.n)}</li>`:''}<li>The ${esc(l.n)} badge</li></ul></div>`}).join('');
 }
 $('#fill').onclick=()=>{$('#le').value=R.DEMO_EMAIL;$('#lp').value=R.DEMO_PW;$('#le').focus()};
@@ -495,13 +495,13 @@ function kidV(){
   <div><h1>Howdy, ${esc(k.name)}!</h1><div class="lvl">${R.badge(l,40)} Level ${l+1}: ${esc(R.LV[l].n)}</div>
    ${nx?`<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(nx.pct*100)}" aria-label="Progress to ${esc(R.LV[nx.lv].n)}"><i style="width:0" data-w="${Math.max(4,nx.pct*100)}%"></i><span>${nx.need} stars to ${esc(R.LV[nx.lv].n)}</span></div><div class="sub">That's about ${nx.eps} more episode${nx.eps>1?'s':''}.</div>`:'<div class="sub">Top level! You\'re a Junior Sheriff. 🤠</div>'}</div>
   <div class="stars"><b>${k.stars}</b><small>⭐ stars</small></div></div>
- <div class="watchcta"><img src="r/jk-wave.webp" alt=""><div><h3>${left?`Watch & earn ⭐`:'All of today\'s stars earned!'}</h3><p>${left?`${left} more episode${left>1?'s':''} can earn stars today. Spot the critter on the sheriff badge!`:'Time for a real-life field trip. Come back tomorrow for more stars.'}</p></div><a class="btn" href="index.html#watch">${left?'Pick an episode':'Browse episodes'}</a></div>
+ <div class="watchcta"><img src="r/jk-wave.webp" alt=""><div><h3>${left?`Watch & earn ⭐`:'All of today\'s stars earned!'}</h3><p>${left?`${left} more critter check${left>1?'s':''} (about ${left*R.CHECK_MIN} minutes) can earn stars today. Spot the critter on the sheriff badge!`:'Time for a real-life field trip. Come back tomorrow for more stars.'}</p></div><a class="btn" href="index.html#watch">${left?'Pick an episode':'Browse episodes'}</a></div>
  <div class="kgrid">
   <div style="display:grid;gap:22px;align-content:start">
    <div class="panel"><h2>My badges</h2><p>Earn a new sheriff badge at every level.</p><div class="badges">${R.LV.map((x,i)=>`<div class="${i<=l?'on':''}">${R.badge(i,76,i>l)}${esc(x.n)}</div>`).join('')}</div></div>
    ${mailPanel(k,l)}
    <div class="panel"><h2>Unlocked for me</h2><p>Printables, games and members-only shows.</p><div class="unl">${unl}</div></div>
-   <div class="panel"><h2>My passport stamps</h2><p>Episodes you finished and spotted the critter.</p><div class="stamps">${k.eps.length?k.eps.slice(0,12).map(e=>`<div class="stamp"><img src="r/th/${esc(e.id)}.webp" alt="" loading="lazy" onerror="this.src='r/f-jurassic-px.webp'"><span>${esc(e.t)}</span><i>+10<br>⭐</i></div>`).join(''):'<p style="color:var(--soft)">No stamps yet. Watch your first episode!</p>'}</div></div>
+   <div class="panel"><h2>My passport stamps</h2><p>Episodes where you spotted a critter.</p><div class="stamps">${k.eps.length?k.eps.slice(0,12).map(e=>`<div class="stamp"><img src="r/th/${esc(e.id)}.webp" alt="" loading="lazy" onerror="this.src='r/f-jurassic-px.webp'"><span>${esc(e.t)}</span><i>+10<br>⭐</i></div>`).join(''):'<p style="color:var(--soft)">No stamps yet. Watch your first episode!</p>'}</div></div>
   </div>
   <div style="display:grid;gap:22px;align-content:start">
    <div class="panel"><h2>My Cameos</h2><p>Personal video messages from Cowboy Jack.</p><div class="cams">${cams.map((c,i)=>`<button class="cam" data-cam="${i}" aria-label="Play ${esc(c.t)}"><img src="${c.th}" alt=""><span class="pl"></span><span class="ct"><b>${esc(c.t)}</b>${esc(c.o)} · ${esc(c.d)}</span></button>`).join('')}<a class="camnew" href="index.html#cameo-book"><span>+</span>${cams.length?'Book another Cameo':'Book a birthday Cameo from Jack'}</a></div></div>
@@ -511,7 +511,7 @@ function kidV(){
    <div class="panel shopc"><h2>Family shop perk</h2>${p&&(p.off||p.ship)?`<div class="big">${[p.off?p.off+'% off':'',p.ship?'free shipping':''].filter(Boolean).join(' + ')}</div><p>Applied automatically at checkout for your family.</p>`:`<div class="big">Level 2 unlocks 5% off</div><p>Shop savings start at Trail Buddy and stack as you go.</p>`}<a class="btn" href="index.html#shop" style="margin-top:10px">Visit the shop</a></div>
   </div>
  </div>
- <div class="democ"><b>Demo controls</b><button class="btn sm b3" id="d10">+10 stars (finish an episode)</button><button class="btn sm b2" id="dlv">Jump to next level</button>${(k.mail||[]).some(m=>m.st==='s')?'<button class="btn sm b2" id="drep">Jack replies now</button>':''}</div>`;
+ <div class="democ"><b>Demo controls</b><button class="btn sm b3" id="d10">+10 stars (pass a critter check)</button><button class="btn sm b2" id="dlv">Jump to next level</button>${(k.mail||[]).some(m=>m.st==='s')?'<button class="btn sm b2" id="drep">Jack replies now</button>':''}</div>`;
  requestAnimationFrame(()=>setTimeout(()=>{const i=$('#kd .bar i');if(i)i.style.width=i.dataset.w},60));
  $('#kd').onclick=e=>{const t=e.target.closest('[data-t]');if(t){lookTab=t.dataset.t;kidV();return}
   const b=e.target.closest('[data-b]');if(b&&!b.disabled){R.setKid(k.id,{buddy:b.dataset.b});kidV();return}
@@ -534,8 +534,8 @@ function parentV(){
  <h1>Parent dashboard</h1><p style="color:var(--soft);margin:6px 0 0">Signed in as ${esc(s.auth.name)} (${esc(s.auth.email)}). <span class="mock">Demo data</span></p>
  <div class="pgrid">
   ${s.kids.map(k=>{const l=R.lvOf(k.stars);return`<div class="panel kc"><div class="top">${R.avatar(k,72)}<div><h3>${esc(k.name)}</h3><div class="meta">Level ${l+1}: ${esc(R.LV[l].n)}</div></div></div>
-   <div class="kst"><div><b>${k.stars}</b><small>stars</small></div><div><b>${wk(k)}</b><small>episodes this week</small></div><div><b>${R.todayN(k)}/${k.limit}</b><small>earned today</small></div></div>
-   <div class="lim"><div><b>Daily star limit</b><br><small style="color:var(--soft);font-weight:600">Episodes that earn stars per day</small></div><div class="stp"><button data-dec="${k.id}" aria-label="Fewer episodes for ${esc(k.name)}">−</button><b>${k.limit}</b><button data-inc="${k.id}" aria-label="More episodes for ${esc(k.name)}">+</button></div></div>
+   <div class="kst"><div><b>${k.stars}</b><small>stars</small></div><div><b>${wk(k)}</b><small>episodes this week</small></div><div><b>${R.todayN(k)}/${k.limit}</b><small>checks today</small></div></div>
+   <div class="lim"><div><b>Daily star limit</b><br><small style="color:var(--soft);font-weight:600">Critter checks per day (5 min each)</small></div><div class="stp"><button data-dec="${k.id}" aria-label="Fewer checks for ${esc(k.name)}">−</button><b>${k.limit}</b><button data-inc="${k.id}" aria-label="More checks for ${esc(k.name)}">+</button></div></div>
    <div class="acts"><button class="btn sm b3" data-open="${k.id}">Open ${esc(k.name)}'s page</button><button class="lnk" data-del="${k.id}">Delete ${esc(k.name)}'s data</button></div></div>`}).join('')}
   ${(()=>{const P=[];s.kids.forEach(k=>(k.mail||[]).forEach(m=>{if(m.st==='p')P.push([k,m])}));return`<div class="panel" style="grid-column:1/-1"><h2>Video mail waiting for your OK</h2><p style="color:var(--soft);margin:0 0 12px">Nothing goes to Cowboy Jack until you approve it. Videos are only seen by Jack's team, used to make a reply, and deleted after.</p>${P.length?`<div class="pend">${P.map(([k,m])=>`<div class="m">${m.th?`<img class="th" src="${m.th}" alt="">`:'<span class="th"></span>'}<span><b>${esc(k.name)}: ${esc(m.t)}</b><small>Recorded ${fmtD(m.d)}</small></span><span class="acts"><button class="btn sm" data-ok="${k.id}|${m.id}">OK, send to Jack</button><button class="lnk" data-no="${k.id}|${m.id}">Delete</button></span></div>`).join('')}</div>`:'<p style="margin:0;font-weight:700">Nothing waiting right now.</p>'}</div>`})()}
   <div class="panel"><h2>Add a kid</h2><p>Nickname only. No birthday, photo or real name needed.</p><form class="f" id="ak"><label>Nickname<input type="text" id="akn" maxlength="16" required></label><button class="btn sm" type="submit">Add profile</button></form></div>
@@ -543,20 +543,20 @@ function parentV(){
  <div class="pgrid">
   <div class="panel shopc"><h2>Family shop perk</h2><div class="big">${p&&(p.off||p.ship)?[p.off?p.off+'% off':'',p.ship?'free shipping':''].filter(Boolean).join(' + '):'No perk yet'}</div><p>Based on your highest kid's level (${p?esc(R.LV[p.lv].n):'none'}). Applied automatically in the cart when you're logged in.</p><a class="btn" href="index.html#shop" style="margin-top:10px">Shop now</a></div>
   <div class="panel"><h2>Settings</h2>
-   <div class="tog"><div><b>Demo mode</b><small>An episode counts after 30 seconds of watching, so you can try the program quickly.</small></div><label class="sw"><input type="checkbox" id="dm" ${s.demo?'checked':''} aria-label="Demo mode"><i></i></label></div>
+   <div class="tog"><div><b>Demo mode</b><small>Critter checks come every 30 seconds instead of every 5 minutes, so you can try the program quickly.</small></div><label class="sw"><input type="checkbox" id="dm" ${s.demo?'checked':''} aria-label="Demo mode"><i></i></label></div>
    <div class="tog"><div><b>Parent consent</b><small>Given ${esc((s.acct&&s.acct.consent)||R.today())}</small></div><span class="lockt" style="color:#1F8A4C">✓ On file</span></div>
    <div class="tog"><div><b>Your family's data</b><small>Download a copy, or reset everything.</small></div><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm b2" id="dd">Download</button><button class="lnk" id="rs">Delete all</button></span></div>
   </div>
  </div>`;
  $('#pd').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.inc||b.dataset.dec){const id=b.dataset.inc||b.dataset.dec,k=s.kids.find(x=>x.id===id);R.setKid(id,{limit:Math.max(1,Math.min(10,k.limit+(b.dataset.inc?1:-1)))});parentV();return}
+  if(b.dataset.inc||b.dataset.dec){const id=b.dataset.inc||b.dataset.dec,k=s.kids.find(x=>x.id===id);R.setKid(id,{limit:Math.max(1,Math.min(12,k.limit+(b.dataset.inc?1:-1)))});parentV();return}
   if(b.dataset.ok||b.dataset.no){const [kid,mid]=(b.dataset.ok||b.dataset.no).split('|'),k=s.kids.find(x=>x.id===kid);if(!k)return;
    if(b.dataset.ok){const m=k.mail.find(x=>x.id===mid);m.st='s';m.ra=Date.now()+20000;R.save();R.toast(`Sent to Cowboy Jack! ${esc(k.name)} will see his reply on their page.`)}else{k.mail=k.mail.filter(x=>x.id!==mid);R.save();R.toast('Video deleted.')}parentV();return}
   if(b.dataset.open){R.pick(b.dataset.open);go('#kid');return}
   if(b.dataset.del){const k=s.kids.find(x=>x.id===b.dataset.del);if(b.dataset.sure){R.delKid(k.id);R.toast(esc(k.name)+'\'s data was deleted.');parentV()}else{b.dataset.sure=1;b.textContent='Tap again to delete '+k.name+' for good';}return}
   if(b.id==='dd'){const blob=new Blob([JSON.stringify({account:s.auth,kids:s.kids},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cowboy-jack-family-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return}
   if(b.id==='rs'){if(b.dataset.sure){R.reset();go('#home');route()}else{b.dataset.sure=1;b.textContent='Tap again to delete everything'}return}};
- $('#dm').onchange=e=>{s.demo=e.target.checked;R.save();R.toast(s.demo?'Demo mode on: episodes count after 30 seconds.':'Demo mode off: kids need to watch most of the episode.')};
+ $('#dm').onchange=e=>{s.demo=e.target.checked;R.save();R.toast(s.demo?'Demo mode on: a critter check every 30 seconds.':'Demo mode off: a critter check every 5 minutes.')};
  $('#ak').onsubmit=e=>{e.preventDefault();const n=$('#akn').value.trim();if(!n)return;R.addKid(n);parentV();R.toast(`${esc(n)} joined with ${R.SIGNUP} free stars ⭐`)};
 }
 route();
