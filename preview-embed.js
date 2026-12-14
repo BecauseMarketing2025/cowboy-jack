@@ -1,7 +1,7 @@
 /*
   Because Marketing — client preview custom element for Wix
   Tag name:   cowboy-jack-preview (or leave Wix's default tag)
-  Server URL: https://bedheadmarketing.github.io/cowboy-jack/preview-embed.js
+  Server URL: https://becausemarketing2025.github.io/cowboy-jack/preview-embed.js
 
   Shows the Cowboy Jack concept site
   inside a framed preview with page + device switching.
@@ -11,7 +11,7 @@
     height  optional, e.g. 900 or 90vh (default: full screen height)
 */
 (function () {
-  const BASE = "https://bedheadmarketing.github.io/cowboy-jack/";
+  const BASE = "https://becausemarketing2025.github.io/cowboy-jack/";
   const ICONS = {
     desktop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
     tablet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg>',
